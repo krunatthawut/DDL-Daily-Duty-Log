@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FF6A00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ระบบบันทึกเวร ม.1/9 | โรงเรียนพิมานพิทยาสรรค์</title>
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ======================= FONTS (รายงาน) =======================
+   วางไฟล์ THSarabunIT๙ ไว้ที่ fonts/THSarabunIT9.ttf และ fonts/THSarabunIT9-Bold.ttf
+   ถ้าเครื่องมีฟอนต์ติดตั้งอยู่แล้วจะใช้ของเครื่องก่อน / ถ้าไม่มีจะใช้ Sarabun แทน */
+@font-face{font-family:'SarabunIT9';src:local('TH SarabunIT๙'),local('TH SarabunIT๙ Regular'),local('THSarabunIT๙'),url('fonts/THSarabunIT9.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'SarabunIT9';src:local('TH SarabunIT๙ Bold'),local('THSarabunIT๙-Bold'),url('fonts/THSarabunIT9-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+/* สำรอง: เมื่อเครื่องไม่มี TH SarabunIT๙ ใช้ Sarabun (OFL) ที่ย่อขนาดให้ใกล้เคียง 16pt ของ TH SarabunIT๙ */
+@font-face{font-family:'SarabunAlt';src:url('fonts/sarabun-thai-400-normal.woff2') format('woff2');font-weight:400;size-adjust:72%;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'SarabunAlt';src:url('fonts/sarabun-latin-400-normal.woff2') format('woff2');font-weight:400;size-adjust:72%;unicode-range:U+0000-00FF,U+2000-206F,U+20AC;font-display:swap}
+@font-face{font-family:'SarabunAlt';src:url('fonts/sarabun-thai-700-normal.woff2') format('woff2');font-weight:700;size-adjust:72%;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'SarabunAlt';src:url('fonts/sarabun-latin-700-normal.woff2') format('woff2');font-weight:700;size-adjust:72%;unicode-range:U+0000-00FF,U+2000-206F,U+20AC;font-display:swap}
+/* ฟอนต์หน้าเว็บสำรองแบบออฟไลน์ (กรณีโหลด Google Fonts ไม่ได้) */
+@font-face{font-family:'SarabunLocal';src:url('fonts/sarabun-thai-400-normal.woff2') format('woff2');font-weight:400;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'SarabunLocal';src:url('fonts/sarabun-thai-700-normal.woff2') format('woff2');font-weight:600 700;unicode-range:U+0E01-0E5B,U+200C-200D,U+25CC;font-display:swap}
+
+/* ======================= TOKENS ======================= */
+:root{
+  --o50:#FFF7ED;--o100:#FFEDD5;--o200:#FED7AA;--o300:#FDBA74;--o400:#FF9A3C;--o500:#FF6A00;--o600:#EA5200;--o700:#C2410C;
+  --ink:#2A1506;--ink2:#6B4A35;--ink3:#9C7B66;
+  --ok:#15803D;--ok-bg:#DCFCE7;--bad:#DC2626;--bad-bg:#FEE2E2;--abs:#9F1239;--abs-bg:#FFE4E6;
+  --biz:#1D4ED8;--biz-bg:#DBEAFE;--sick:#6D28D9;--sick-bg:#EDE9FE;--oth:#475569;--oth-bg:#E2E8F0;
+  --r-sm:12px;--r:20px;--r-lg:28px;
+  --glass:linear-gradient(140deg,rgba(255,255,255,.86),rgba(255,255,255,.62));
+  --sh-sm:0 2px 3px -1px rgba(0,0,0,.10),0 1px 0 0 rgba(25,28,33,.02),0 0 0 1px rgba(25,28,33,.06);
+  --sh-md:0 0 0 1px rgba(0,0,0,.04),0 1px 1px -.5px rgba(0,0,0,.06),0 3px 3px -1.5px rgba(0,0,0,.06),0 6px 6px -3px rgba(0,0,0,.06),0 12px 12px -6px rgba(0,0,0,.06),0 24px 24px -12px rgba(0,0,0,.06);
+  --sh-lg:0 2.8px 2.2px rgba(0,0,0,.034),0 6.7px 5.3px rgba(0,0,0,.048),0 12.5px 10px rgba(0,0,0,.06),0 22.3px 17.9px rgba(0,0,0,.072),0 41.8px 33.4px rgba(0,0,0,.086),0 100px 80px rgba(0,0,0,.12);
+  --ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Sarabun','SarabunLocal','Noto Sans Thai',system-ui,sans-serif;font-size:16px;line-height:1.55;color:var(--ink);background:#FF7A1A;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,h4,.ff-h{font-family:'Prompt','Sarabun',sans-serif;line-height:1.25;margin:0;letter-spacing:-.005em}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+img{max-width:100%;display:block}
+svg[viewBox="0 0 24 24"]{width:20px;height:20px;flex:0 0 auto}
+.sec-title svg{width:22px;height:22px}.badge svg{width:14px;height:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ======================= BACKGROUND ======================= */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:radial-gradient(120% 80% at 10% 0%,#FFC27A 0%,rgba(255,194,122,0) 55%),
+             radial-gradient(90% 70% at 100% 20%,#FF5A1F 0%,rgba(255,90,31,0) 60%),
+             linear-gradient(165deg,#FFB051 0%,#FF7A1A 42%,#FF5300 100%)}
+.bg i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;will-change:transform}
+.bg i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:#FFE0A8;animation:float1 22s var(--ease) infinite alternate}
+.bg i:nth-child(2){width:38vmax;height:38vmax;right:-10vmax;top:30vh;background:#FF3D00;opacity:.45;animation:float2 26s var(--ease) infinite alternate}
+.bg i:nth-child(3){width:30vmax;height:30vmax;left:20vw;bottom:-14vmax;background:#FFD166;opacity:.5;animation:float1 30s var(--ease) infinite alternate-reverse}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 40%);}
+@keyframes float1{to{transform:translate(6vmax,4vmax) scale(1.08)}}
+@keyframes float2{to{transform:translate(-5vmax,-6vmax) scale(.95)}}
+
+/* ======================= GLASS ======================= */
+.glass{position:relative;background:var(--glass);border-radius:var(--r);box-shadow:var(--sh-md),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);isolation:isolate}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(255,154,60,.45) 45%,rgba(255,255,255,.35));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:linear-gradient(118deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,.12) 28%,rgba(255,255,255,0) 42%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.94)}}
+.glass-dark{background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.08));color:#fff;
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px rgba(255,255,255,.25),0 10px 30px -12px rgba(120,30,0,.35)}
+
+/* ======================= LAYOUT ======================= */
+.topbar{position:sticky;top:0;z-index:40;padding:10px 14px 8px;padding-top:max(10px,env(safe-area-inset-top))}
+.topbar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;flex:1}
+.brand img{width:44px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(90,25,0,.35))}
+.brand b{display:block;font-family:Prompt;font-size:16px;color:#fff;line-height:1.2;text-shadow:0 1px 2px rgba(120,30,0,.35)}
+.brand small{display:block;font-size:12px;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.userchip{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-radius:99px;font-size:13px;color:#fff;max-width:52vw}
+.userchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+main{max-width:1100px;margin:0 auto;padding:6px 14px calc(120px + var(--safe-b))}
+.page{animation:pageIn .45s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px) scale(.995)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:14px}
+@media(min-width:860px){.g2{grid-template-columns:1.25fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}}
+.card{padding:18px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card-h h3{font-size:17px;display:flex;align-items:center;gap:8px}
+.muted{color:var(--ink2)}.small{font-size:13px}.tiny{font-size:12px}
+.row{display:flex;align-items:center;gap:10px}.wrap{flex-wrap:wrap}.between{justify-content:space-between}.grow{flex:1;min-width:0}
+.sec-title{color:#fff;font-family:Prompt;font-size:18px;margin:22px 4px 10px;display:flex;align-items:center;gap:8px;text-shadow:0 1px 2px rgba(120,30,0,.3)}
+.hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,106,0,.25),transparent);margin:14px 0}
+
+/* ======================= NAV ======================= */
+.nav{position:fixed;left:50%;bottom:calc(12px + var(--safe-b));transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:2px;
+  padding:6px;border-radius:30px;width:min(520px,calc(100% - 20px))}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border-radius:22px;text-decoration:none;font-size:11.5px;color:var(--ink2);font-weight:600;
+  transition:background .3s var(--ease),color .3s,transform .2s var(--spring);min-height:52px;justify-content:center}
+.nav a svg{width:22px;height:22px}
+.nav a.on{color:var(--o600);background:linear-gradient(180deg,rgba(255,237,213,.95),rgba(255,247,237,.7));box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.06)}
+.nav a:active{transform:scale(.94)}
+.nav a.fab{flex:0 0 64px;height:64px;margin:-22px 2px 0;border-radius:50%;color:#fff;background:linear-gradient(180deg,#FF9A3C,#FF5A00);
+  box-shadow:0 0 0 4px rgba(255,255,255,.85),0 10px 24px -6px rgba(255,80,0,.7),inset 0 2px 0 rgba(255,255,255,.55);font-size:0}
+.nav a.fab svg{width:28px;height:28px}
+.nav a.fab.on{background:linear-gradient(180deg,#FF8A1F,#E84A00)}
+
+/* ======================= BUTTONS ======================= */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border:0;border-radius:14px;cursor:pointer;
+  font-weight:600;font-family:Prompt,Sarabun;font-size:15px;text-decoration:none;white-space:nowrap;overflow:hidden;
+  transition:transform .18s var(--spring),box-shadow .25s,filter .2s,background .25s;user-select:none}
+.btn svg{width:18px;height:18px;flex:0 0 auto}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible,.chip:focus-visible,.nav a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px rgba(255,106,0,.55)}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.btn-p{color:#fff;background:linear-gradient(180deg,#FF9433 0%,#FF6A00 55%,#F25500 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(0,0,0,.08),0 8px 18px -8px rgba(230,80,0,.75)}
+.btn-p::before{content:"";position:absolute;left:0;right:0;top:0;height:52%;border-radius:14px 14px 40% 40%/14px 14px 10px 10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.06));pointer-events:none}
+.btn-p::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transition:left .7s var(--ease)}
+.btn-p:hover::after{left:130%}
+.btn-p:hover{filter:brightness(1.04) saturate(1.05)}
+.btn-g{color:var(--o700);background:linear-gradient(180deg,#fff,#FFF4EA);box-shadow:var(--sh-sm),inset 0 1px 0 #fff}
+.btn-g:hover{background:#fff}
+.btn-w{color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(255,255,255,.35)}
+.btn-d{color:#fff;background:linear-gradient(180deg,#F87171,#DC2626);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px -6px rgba(220,38,38,.6)}
+.btn-line{color:#fff;background:linear-gradient(180deg,#22D36B,#06B04F);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px -8px rgba(6,176,79,.7)}
+.btn-sm{min-height:36px;padding:6px 12px;font-size:13.5px;border-radius:11px}
+.btn-icon{width:40px;min-height:40px;padding:0;border-radius:12px}
+.btn-block{width:100%}
+.btn-lg{min-height:54px;font-size:17px;border-radius:17px}
+
+/* ======================= FORM ======================= */
+label.f{display:block;font-size:13.5px;font-weight:600;color:var(--ink2);margin:0 0 5px}
+.inp{width:100%;min-height:46px;padding:10px 14px;border-radius:13px;border:1px solid rgba(255,138,51,.35);background:rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.05);transition:border .2s,box-shadow .2s;font-size:16px}
+.inp:focus{outline:none;border-color:var(--o500);box-shadow:0 0 0 4px rgba(255,106,0,.18)}
+textarea.inp{min-height:84px;resize:vertical}
+.fgrid{display:grid;gap:12px}
+@media(min-width:620px){.fgrid.c2{grid-template-columns:1fr 1fr}.fgrid.c3{grid-template-columns:repeat(3,1fr)}}
+.hint{font-size:12.5px;color:var(--ink3);margin-top:4px}
+.switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:500}
+.switch input{appearance:none;width:46px;height:28px;border-radius:99px;background:#E7D7CB;position:relative;transition:background .25s;cursor:pointer;margin:0;flex:0 0 auto}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .3s var(--spring)}
+.switch input:checked{background:linear-gradient(180deg,#FF9433,#FF6A00)}
+.switch input:checked::after{transform:translateX(18px)}
+
+/* ======================= BADGES / CHIPS ======================= */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap;line-height:1.4}
+.b-o{background:var(--o100);color:var(--o700)}
+.b-w{background:rgba(255,255,255,.25);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.s-ปฏิบัติ{background:var(--ok-bg);color:var(--ok)}.s-ไม่ปฏิบัติ{background:var(--bad-bg);color:var(--bad)}.s-ขาด{background:var(--abs-bg);color:var(--abs)}
+.s-ลากิจ{background:var(--biz-bg);color:var(--biz)}.s-ลาป่วย{background:var(--sick-bg);color:var(--sick)}.s-อื่น{background:var(--oth-bg);color:var(--oth)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+@media(min-width:620px){.chips{grid-template-columns:repeat(6,1fr)}}
+.chip{min-height:42px;border-radius:12px;border:1px solid rgba(255,138,51,.28);background:rgba(255,255,255,.75);cursor:pointer;font-weight:600;font-size:14px;color:var(--ink2);
+  transition:all .25s var(--ease);padding:6px 4px}
+.chip:hover{background:#fff}
+.chip.on{color:#fff;border-color:transparent;transform:translateY(-1px)}
+.chip.on[data-v="ปฏิบัติ"]{background:linear-gradient(180deg,#22C55E,#15803D);box-shadow:0 6px 14px -6px rgba(21,128,61,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.chip.on[data-v="ไม่ปฏิบัติ"]{background:linear-gradient(180deg,#F87171,#DC2626);box-shadow:0 6px 14px -6px rgba(220,38,38,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.chip.on[data-v="ขาด"]{background:linear-gradient(180deg,#E11D48,#9F1239);box-shadow:0 6px 14px -6px rgba(159,18,57,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.chip.on[data-v="ลากิจ"]{background:linear-gradient(180deg,#60A5FA,#1D4ED8);box-shadow:0 6px 14px -6px rgba(29,78,216,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.chip.on[data-v="ลาป่วย"]{background:linear-gradient(180deg,#A78BFA,#6D28D9);box-shadow:0 6px 14px -6px rgba(109,40,217,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.chip.on[data-v="อื่น ๆ"]{background:linear-gradient(180deg,#94A3B8,#475569);box-shadow:0 6px 14px -6px rgba(71,85,105,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* ======================= AVATAR ======================= */
+.av{position:relative;flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Prompt;font-weight:600;color:#fff;font-size:16px;
+  background:linear-gradient(140deg,#FFB25B,#FF6A00);box-shadow:0 0 0 2px #fff,0 4px 10px -4px rgba(200,70,0,.6)}
+.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff}
+.av.lg{width:64px;height:64px;font-size:21px}.av.sm{width:34px;height:34px;font-size:13px}
+.av .crown{position:absolute;top:-9px;right:-6px;width:22px;height:22px;border-radius:50%;background:linear-gradient(180deg,#FFE08A,#FFB800);display:grid;place-items:center;
+  box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.25);z-index:2}
+.av .crown svg{width:13px;height:13px;color:#7A4A00}
+.av .crown.dep{background:linear-gradient(180deg,#FFD4B0,#FF9A3C)}
+
+/* ======================= HERO ======================= */
+.hero{padding:22px;overflow:hidden}
+.hero .date{font-family:Prompt;font-size:clamp(22px,5vw,30px);font-weight:700;line-height:1.2;color:#D94800}
+.hero .glow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,80,.55),rgba(255,170,80,0) 70%);z-index:-1}
+.status-big{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px;border-radius:18px}
+.status-big .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex:0 0 auto;color:#fff}
+.status-big .ic svg{width:28px;height:28px}
+.st-done{background:linear-gradient(135deg,rgba(220,252,231,.9),rgba(255,255,255,.7))}.st-done .ic{background:linear-gradient(180deg,#22C55E,#15803D);box-shadow:0 8px 18px -8px #15803D}
+.st-pend{background:linear-gradient(135deg,rgba(255,237,213,.95),rgba(255,255,255,.7))}.st-pend .ic{background:linear-gradient(180deg,#FF9A3C,#FF5A00);box-shadow:0 8px 18px -8px #FF5A00}
+.st-off{background:linear-gradient(135deg,rgba(219,234,254,.9),rgba(255,255,255,.7))}.st-off .ic{background:linear-gradient(180deg,#60A5FA,#1D4ED8)}
+.pulse{animation:pulse 2s var(--ease) infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,106,0,.45)}50%{box-shadow:0 0 0 10px rgba(255,106,0,0)}}
+
+/* team strip */
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mem{display:flex;align-items:center;gap:10px;padding:10px;border-radius:16px;background:rgba(255,255,255,.62);box-shadow:var(--sh-sm)}
+.mem .nm{font-weight:600;font-size:14px;line-height:1.3}
+.mem .meta{font-size:12px;color:var(--ink3)}
+
+/* week strip */
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.wd{text-align:center;padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.55);text-decoration:none;transition:transform .2s var(--spring);box-shadow:var(--sh-sm)}
+.wd:active{transform:scale(.95)}
+.wd b{display:block;font-family:Prompt;font-size:15px}
+.wd small{display:block;font-size:11.5px;color:var(--ink3)}
+.wd .dot{width:26px;height:26px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;color:#fff}
+.wd .dot svg{width:15px;height:15px}
+.wd.today{background:linear-gradient(180deg,#fff,#FFF1E3);box-shadow:0 0 0 2px var(--o400),var(--sh-sm)}
+.d-done{background:linear-gradient(180deg,#22C55E,#15803D)}.d-pending{background:linear-gradient(180deg,#FF9A3C,#FF5A00)}.d-missed{background:linear-gradient(180deg,#F87171,#DC2626)}
+.d-holiday{background:linear-gradient(180deg,#60A5FA,#1D4ED8)}.d-future,.d-off,.d-weekend{background:#E5D5C8}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{padding:14px;border-radius:18px;background:rgba(255,255,255,.66);box-shadow:var(--sh-sm)}
+.kpi .v{font-family:Prompt;font-size:28px;font-weight:700;line-height:1.1}
+.kpi .l{font-size:12.5px;color:var(--ink2)}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+  background:conic-gradient(from -90deg,#FF5A00 0,#FFB347 calc(var(--p)*1%),rgba(255,106,0,.12) 0);
+  -webkit-mask:radial-gradient(circle 47px,transparent 98%,#000 100%);mask:radial-gradient(circle 47px,transparent 98%,#000 100%)}
+.ringwrap{position:relative;width:120px;height:120px;flex:0 0 auto}
+.ringwrap .lbl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:Prompt;font-weight:700;font-size:26px;line-height:1}
+.ringwrap .lbl small{display:block;font-size:11px;font-weight:500;color:var(--ink2);font-family:Sarabun}
+.bar{height:8px;border-radius:9px;background:rgba(255,106,0,.13);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#FF5A00,#FFB347);transition:width .8s var(--ease)}
+
+/* list */
+.list{display:flex;flex-direction:column;gap:8px}
+.li{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.62);text-decoration:none;box-shadow:var(--sh-sm);transition:transform .2s var(--spring),background .2s}
+.li:hover{background:rgba(255,255,255,.85)}.li:active{transform:scale(.985)}
+.li .dbox{width:52px;text-align:center;flex:0 0 auto;border-radius:13px;padding:5px 0;background:linear-gradient(180deg,#FFF1E3,#FFE2C6);color:var(--o700)}
+.li .dbox b{display:block;font-family:Prompt;font-size:20px;line-height:1.1}.li .dbox small{font-size:11px}
+.thumbs{display:flex}.thumbs img{width:44px;height:44px;border-radius:11px;object-fit:cover;box-shadow:0 0 0 2px #fff;background:#FFE7D1}
+.thumbs img+img{margin-left:-14px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;border-radius:18px;scrollbar-width:none;margin-bottom:14px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;min-height:40px;padding:8px 14px;border-radius:14px;border:0;background:transparent;font-weight:600;cursor:pointer;color:rgba(255,255,255,.95);display:flex;align-items:center;gap:6px;font-size:14.5px;transition:all .25s var(--ease)}
+.tab svg{width:17px;height:17px}
+.tab.on{background:linear-gradient(180deg,#fff,#FFF1E3);color:var(--o700);box-shadow:var(--sh-sm)}
+.tabs.light .tab{color:var(--ink2)}.tabs.light .tab.on{background:linear-gradient(180deg,#FF9433,#FF6A00);color:#fff}
+
+/* record form */
+.rec-mem{padding:14px;border-radius:18px;background:rgba(255,255,255,.62);box-shadow:var(--sh-sm);transition:box-shadow .3s}
+.rec-mem.err{box-shadow:0 0 0 2px var(--bad),var(--sh-sm);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.photos{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:620px){.photos{grid-template-columns:1fr 1fr}}
+.slot{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,237,213,.6));
+  border:2px dashed rgba(255,106,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;transition:border-color .2s,background .2s}
+.slot.drag{border-color:var(--o500);background:rgba(255,237,213,.95)}
+.slot.has{border:0;padding:0;box-shadow:var(--sh-md)}
+.slot img.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot .num{position:absolute;top:10px;left:10px;z-index:2}
+.slot .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.slot .rm{position:absolute;top:10px;right:10px;z-index:2}
+.slot .ph-ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#FF9A3C,#FF5A00);box-shadow:0 10px 20px -8px rgba(255,80,0,.7)}
+.slot .ph-ic svg{width:28px;height:28px}
+.sticky-submit{position:sticky;bottom:calc(92px + var(--safe-b));z-index:30;margin-top:16px}
+.submit-bar{display:flex;align-items:center;gap:12px;padding:10px;border-radius:22px}
+.prog{display:flex;flex-direction:column;gap:2px;font-size:12.5px;font-weight:600;color:var(--ink2);padding-left:6px;white-space:nowrap}
+.prog span{display:flex;align-items:center;gap:5px}.prog span::before{content:"";width:8px;height:8px;border-radius:50%;background:#E5D2C4}
+.prog span.done{color:var(--ok)}.prog span.done::before{background:var(--ok)}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .h{text-align:center;font-size:12px;font-weight:700;color:var(--ink3);padding:4px 0}
+.cd{aspect-ratio:1;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:600;font-size:14px;text-decoration:none;
+  background:rgba(255,255,255,.5);position:relative;transition:transform .2s var(--spring)}
+.cd:active{transform:scale(.92)}
+.cd.x{background:transparent;box-shadow:none}
+.cd.wk{color:var(--ink3);background:rgba(255,255,255,.25)}
+.cd .pip{width:7px;height:7px;border-radius:50%}
+.cd.today{box-shadow:0 0 0 2px var(--o500)}
+.cd.done{background:linear-gradient(180deg,rgba(220,252,231,.95),rgba(255,255,255,.8))}
+.cd.missed{background:linear-gradient(180deg,rgba(254,226,226,.95),rgba(255,255,255,.75))}
+.cd.holiday{background:linear-gradient(180deg,rgba(219,234,254,.95),rgba(255,255,255,.75))}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--ink2);margin-top:12px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+/* day detail */
+.note-box{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,247,237,.95);color:#7C3A0A}
+.note-box svg{width:18px;height:18px;flex:0 0 auto;margin-top:2px;color:var(--o600)}
+.nav a[hidden]{display:none}
+.lv{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.lv-ยอดเยี่ยม{background:#DCFCE7;color:#15803D}.lv-ดีเลิศ{background:#ECFCCB;color:#3F6212}.lv-ดี{background:#FEF9C3;color:#A16207}.lv-ปานกลาง{background:#FFEDD5;color:#C2410C}.lv-กำลังพัฒนา{background:#FEE2E2;color:#B91C1C}.lv-ไม่มีข้อมูล{background:#F1F5F9;color:#64748B}
+.ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ph-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;cursor:zoom-in;background:#FFE7D1;box-shadow:var(--sh-md)}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border-radius:16px;background:rgba(255,255,255,.6);box-shadow:var(--sh-sm)}
+table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.tbl th{text-align:left;font-weight:700;color:var(--o700);background:rgba(255,237,213,.8);padding:10px;white-space:nowrap;position:sticky;top:0}
+.tbl td{padding:9px 10px;border-top:1px solid rgba(255,138,51,.14);vertical-align:middle}
+.tbl tr:hover td{background:rgba(255,255,255,.6)}
+.tbl .c{text-align:center}
+
+/* modal / sheet */
+.ov{position:fixed;inset:0;z-index:90;background:rgba(60,20,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;
+  animation:fade .25s ease both;padding:0}
+@media(min-width:700px){.ov{align-items:center;padding:20px}}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + var(--safe-b));animation:sheetIn .45s var(--ease) both;
+  background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,247,240,.95))}
+@media(min-width:700px){.sheet{border-radius:28px;animation-name:popIn}}
+@keyframes sheetIn{from{transform:translateY(100%)}}
+@keyframes popIn{from{transform:scale(.94);opacity:0}}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:#E5D2C4;margin:-8px auto 12px}
+@media(min-width:700px){.sheet .grab{display:none}}
+.sheet h3{font-size:19px;margin-bottom:14px}
+.sheet .foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.lightbox{position:fixed;inset:0;z-index:95;background:rgba(15,5,0,.9);display:grid;place-items:center;padding:16px;animation:fade .2s both;cursor:zoom-out}
+.lightbox img{max-height:90vh;border-radius:14px;box-shadow:var(--sh-lg)}
+
+/* toast */
+.toasts{position:fixed;left:50%;transform:translateX(-50%);top:calc(76px + env(safe-area-inset-top,0px));z-index:99;display:flex;flex-direction:column;gap:8px;width:min(440px,calc(100% - 24px));pointer-events:none}
+.toast{padding:12px 16px;border-radius:16px;font-weight:600;font-size:14.5px;display:flex;gap:10px;align-items:center;animation:toastIn .45s var(--spring) both;pointer-events:auto;
+  background:rgba(255,255,255,.96);box-shadow:var(--sh-lg)}
+.toast svg{width:20px;height:20px;flex:0 0 auto}
+.toast.ok svg{color:var(--ok)}.toast.err svg{color:var(--bad)}.toast.err{color:#7F1D1D}
+@keyframes toastIn{from{opacity:0;transform:translateY(-12px) scale(.96)}}
+
+/* loading */
+.skel{border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.45) 25%,rgba(255,255,255,.85) 50%,rgba(255,255,255,.45) 75%);background-size:200% 100%;animation:sk 1.3s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.busy{position:fixed;inset:0;z-index:98;display:grid;place-items:center;background:rgba(60,20,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:fade .2s both}
+.busy .box{padding:26px 30px;text-align:center;min-width:240px}
+.spin{width:46px;height:46px;border-radius:50%;margin:0 auto 12px;border:4px solid rgba(255,106,0,.18);border-top-color:var(--o500);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steps{padding:14px 16px;border-radius:16px;background:rgba(255,247,237,.95);margin-bottom:12px}.steps ol{margin:0;padding-left:20px;font-size:14px;line-height:1.8;color:var(--ink2)}
+.success-ic{width:86px;height:86px;border-radius:50%;margin:4px auto 14px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#22C55E,#15803D);
+  box-shadow:0 0 0 8px rgba(34,197,94,.15),0 18px 30px -12px rgba(21,128,61,.8);animation:pop .6s var(--spring) both}
+.success-ic svg{width:46px;height:46px;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .3s ease forwards}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+.empty{text-align:center;padding:26px 10px;color:var(--ink2)}
+.empty svg{width:42px;height:42px;color:var(--o400);margin:0 auto 8px}
+.demo-flag{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:60;font-size:11px;padding:3px 9px;border-radius:99px;background:#7C2D12;color:#fff;opacity:.85;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bg i{animation:none}}
+
+/* ======================= REPORT / PRINT ======================= */
+#print-root{display:none}
+body.preview{overflow:hidden}
+body.preview #print-root{display:block;position:fixed;inset:0;z-index:120;overflow:auto;background:#5B4A40;padding:70px 0 40px}
+.pv-bar{position:fixed;top:0;left:0;right:0;z-index:2;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));
+  background:rgba(40,20,10,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
+.pv-bar .t{font-family:Prompt;font-size:14px}
+.rp-zoom{zoom:var(--z,1)}
+.pv-hint{font-size:12px;opacity:.75}
+.rp-page{width:21cm;min-height:29.7cm;margin:0 auto 18px;padding:2.5cm 2cm 2cm 3cm;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.45);position:relative}
+.rp-page .scr-no{position:absolute;top:1.2cm;right:2cm;font-size:16pt}
+.rp{font-family:'SarabunIT9','TH SarabunIT๙','TH Sarabun New','THSarabunNew','SarabunAlt',sans-serif;font-size:16pt;line-height:1.3;color:#000}
+.rp *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp p{margin:0}
+.rp b,.rp .b{font-weight:700}
+.rp .c{text-align:center}.rp .r{text-align:right}
+.rp .rp-head{text-align:center;margin-bottom:8pt}
+.rp .logo{width:2.4cm;height:auto;margin:0 auto 6pt;display:block}
+.rp .t{font-weight:700;text-align:center}
+.rp .sec{background:#DCE6F2;font-weight:700;padding:2pt 8pt;margin:14pt 0 6pt;break-after:avoid;page-break-after:avoid}
+.rp .sub{font-weight:700;margin-top:6pt;break-after:avoid}
+.rp .kv{margin:1pt 0}
+.rp .para{text-indent:2.5cm;text-align:justify;text-justify:inter-character;margin-top:4pt}
+.rp .cap{font-weight:700;margin-top:6pt;break-after:avoid}
+.rp table.t{width:100%;border-collapse:collapse;font-size:16pt;line-height:1.15;margin:3pt 0}
+.rp table.t th{background:#1F3864;color:#fff;font-weight:700;border:.5pt solid #1F3864;padding:2pt 4pt;text-align:center;vertical-align:middle}
+.rp table.t td{border:.5pt solid #8EA2C0;padding:1pt 5pt;vertical-align:middle}
+.rp table.t td.c{text-align:center}
+.rp table.t tr.grp td{background:#DCE6F2;color:#1F3864;font-weight:700}
+.rp table.t tr.sum td{background:#1F3864;color:#fff;font-weight:700;border-color:#1F3864}
+.rp thead{display:table-header-group}
+.rp tr{page-break-inside:avoid;break-inside:avoid}
+.rp ul.bl{margin:2pt 0 2pt 1cm;padding:0}.rp ul.bl li{margin:0}
+.rp .dots{border-bottom:1pt dotted #000;height:20pt}
+.rp .asof{margin-top:10pt}
+.rp .sig{display:grid;grid-template-columns:1fr 1fr;gap:8pt;margin-top:30pt;text-align:center;page-break-inside:avoid;break-inside:avoid}
+.rp .sig.one{grid-template-columns:1fr;width:60%;margin:28pt auto 0}
+.rp .sig.three{grid-template-columns:1fr 1fr 1fr;gap:4pt}.rp .sig.three div{overflow-wrap:anywhere}
+.rp .sig div{line-height:1.45}
+.rp .photo2{display:grid;grid-template-columns:1fr 1fr;gap:.4cm;margin-top:6pt}
+.rp .photo2 img{width:100%;height:5.8cm;object-fit:cover;border:.5pt solid #8EA2C0;display:block}
+.rp .photo2 .pc{text-align:center}
+.rp-page.pb{page-break-before:always;break-before:page}
+@media print{
+  html,body{background:#fff!important;height:auto!important;overflow:visible!important}
+  body>*:not(#print-root){display:none!important}
+  body.preview #print-root,#print-root{display:block!important;position:static!important;overflow:visible!important;padding:0!important;background:#fff!important}
+  .pv-bar{display:none!important}
+  .rp-zoom{zoom:1!important}
+  .rp-page{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
+  .rp-page .scr-no{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="topbar">
+  <div class="in glass-dark">
+    <a class="brand" href="#/">
+      <img src="logo.png" alt="ตราโรงเรียนพิมานพิทยาสรรค์" width="44" height="48">
+      <div style="min-width:0"><b id="hdrTitle">บันทึกเวร ม.1/9</b><small id="hdrSub">โรงเรียนพิมานพิทยาสรรค์</small></div>
+    </a>
+    <div id="userSlot"></div>
+  </div>
+</header>
+
+<main id="app" aria-live="polite"></main>
+
+<nav class="nav glass" aria-label="เมนูหลัก">
+  <a href="#/" data-r="home"><svg data-i="home"></svg>หน้าหลัก</a>
+  <a href="#/roster" data-r="roster"><svg data-i="users"></svg>ตารางเวร</a>
+  <a href="#/record" data-r="record" class="fab" aria-label="บันทึกเวร"><svg data-i="pen"></svg>บันทึก</a>
+  <a href="#/history" data-r="history"><svg data-i="calendar"></svg>ประวัติ</a>
+  <a href="#/admin" data-r="admin"><svg data-i="shield"></svg>ครู</a>
+</nav>
+
+<div class="toasts" id="toasts" role="status"></div>
+<div id="print-root"></div>
+
+<script>
+/* =====================================================================
+   ตั้งค่า: แก้ API_URL ให้เป็น URL ของ Web App ที่ได้จากการ Deploy Apps Script
+   ถ้ายังไม่ใส่ ระบบจะทำงานในโหมดสาธิต (ข้อมูลจำลอง ไม่บันทึกจริง)
+   ===================================================================== */
+const CONFIG = {
+  API_URL: 'https://script.google.com/macros/s/AKfycbx94qubhc7ayJhmJFkCDeiOGQfe8pZZz2JWyMtahyIfo2lTvg6KnPiJ3Lg12ReLAIOs1w/exec',
+  LOGO: 'logo.png',
+  PROFILE_BASE: './profiles/'
+};
+const DEMO = !/^https:\/\/script\.google\.com\//.test(CONFIG.API_URL) || /[?&]demo=1/.test(location.search);
+
+/* ======================= ICONS ======================= */
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+  calendar:'<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+  shield:'<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>', x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  chevL:'<path d="m15 18-6-6 6-6"/>', chevR:'<path d="m9 18 6-6-6-6"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>',
+  refresh:'<path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
+  crown:'<path d="m3 7 4.5 4L12 4l4.5 7L21 7l-2 12H5z"/>',
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M7 15v-4M12 15V7M17 15v-6"/>',
+  bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M14 9l2 2"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  sparkle:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+  hourglass:'<path d="M6 2h12M6 22h12M7 2v4a5 5 0 0 0 10 0V2M7 22v-4a5 5 0 0 1 10 0v4"/>',
+  alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+  download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'
+};
+const ic = (n, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
+function hydrateIcons(root=document){ root.querySelectorAll('svg[data-i]').forEach(s=>{ s.outerHTML = ic(s.dataset.i); }); }
+
+/* ======================= UTILS ======================= */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2 = n => String(n).padStart(2,'0');
+const DAYS = ['วันอาทิตย์','วันจันทร์','วันอังคาร','วันพุธ','วันพฤหัสบดี','วันศุกร์','วันเสาร์'];
+const DAYS_S = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+const TH_M = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const TH_MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const STATUSES = ['ปฏิบัติ','ไม่ปฏิบัติ','ขาด','ลากิจ','ลาป่วย','อื่น ๆ'];
+const sCls = s => 's-' + String(s).split(' ')[0];
+const pd = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d, 12); };
+const ymd = d => `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const addD = (s, n) => { const d = pd(s); d.setDate(d.getDate()+n); return ymd(d); };
+const dayName = s => DAYS[pd(s).getDay()];
+const isWeekend = s => [0,6].includes(pd(s).getDay());
+const bkkToday = () => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function thDate(s, mode='long'){
+  if(!s) return '';
+  const d = pd(s), y = d.getFullYear()+543;
+  if(mode==='short') return `${d.getDate()} ${TH_MS[d.getMonth()]} ${String(y).slice(-2)}`;
+  if(mode==='day') return `${DAYS[d.getDay()]}ที่ ${d.getDate()} ${TH_M[d.getMonth()]} พ.ศ. ${y}`;
+  return `${d.getDate()} ${TH_M[d.getMonth()]} พ.ศ. ${y}`;
+}
+const shortName = n => String(n||'').replace(/^(เด็กชาย|เด็กหญิง|ด\.ช\.|ด\.ญ\.|นาย|นางสาว|นาง)\s*/,'');
+const initials = n => { const s = shortName(n).trim(); return /^[เแโใไ]/.test(s) ? s.slice(0,2) : s.slice(0,1); };
+const pct = (a,b) => b ? Math.round(a/b*100) : 0;
+/* ร้อยละการปฏิบัติ = ปฏิบัติ ÷ (ทั้งหมด − ลากิจ − ลาป่วย) × 100 (ไม่นำการลาที่ได้รับอนุญาตมาคิด) */
+const rateOf = (c, total) => { const d = (total||0) - (c['ลากิจ']||0) - (c['ลาป่วย']||0); return d > 0 ? (c['ปฏิบัติ']||0) / d * 100 : null; };
+const f1 = v => v === null || v === undefined ? '-' : (Math.round(v*10)/10).toString();
+const f2 = v => v === null || v === undefined ? '-' : v.toFixed(2);
+const LEVELS = [['ยอดเยี่ยม',90,'ร้อยละ 90.00 ขึ้นไป'],['ดีเลิศ',80,'ร้อยละ 80.00 - 89.99'],['ดี',70,'ร้อยละ 70.00 - 79.99'],['ปานกลาง',60,'ร้อยละ 60.00 - 69.99'],['กำลังพัฒนา',-1,'ต่ำกว่าร้อยละ 60.00']];
+const levelOf = p => p === null || p === undefined ? 'ไม่มีข้อมูล' : LEVELS.find(l => p >= l[1])[0];
+const lvBadge = p => `<span class="lv lv-${levelOf(p)}">${levelOf(p)}</span>`;
+function sumCounts(sessions){ const c = {}; STATUSES.forEach(x=>c[x]=0); let total = 0; sessions.forEach(s => { STATUSES.forEach(x => c[x] += s.counts[x]||0); total += s.total; }); return { c, total, rate: rateOf(c, total) }; }
+const thNum = s => String(s).replace(/\d/g, d => '๐๑๒๓๔๕๖๗๘๙'[d]);
+const store = {
+  get(k, d=null){ try{ const v = localStorage.getItem('duty19_'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('duty19_'+k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem('duty19_'+k); }catch(e){} }
+};
+function photoUrl(id, w=1000){
+  if(!id) return '';
+  if(/^(data:|https?:|blob:)/.test(id)) return id;
+  return `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+}
+function photoFallback(img){ const id = img.dataset.id; if(id && !img.dataset.fb){ img.dataset.fb = 1; img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w1000`; } }
+function profileUrl(p, px=200){
+  if(!p) return '';
+  const m = String(p).match(/^https:\/\/lh3\.googleusercontent\.com\/d\/([^=/?]+)/);
+  if(m) return `https://lh3.googleusercontent.com/d/${m[1]}=s${px}-c`;
+  const g = String(p).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([\w-]{20,})/);
+  if(g) return `https://lh3.googleusercontent.com/d/${g[1]}=s${px}-c`;
+  if(/^(https?:|data:)/.test(p)) return p;
+  const base = (S.boot?.settings?.profileBase) || CONFIG.PROFILE_BASE;
+  return base.replace(/\/?$/,'/') + p;
+}
+function avatar(st, size=''){
+  const crown = st.role==='หัวหน้าเวร' ? `<span class="crown" title="หัวหน้าเวร">${ic('crown')}</span>` : st.role==='รองหัวหน้าเวร' ? `<span class="crown dep" title="รองหัวหน้าเวร">${ic('star')}</span>` : '';
+  const src = profileUrl(st.profile);
+  return `<span class="av ${size}">${esc(initials(st.name))}${src?`<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`:''}${crown}</span>`;
+}
+function roleBadge(role){
+  if(role==='หัวหน้าเวร') return `<span class="badge b-o">${ic('crown')} หัวหน้าเวร</span>`.replace('<svg','<svg style="width:13px;height:13px"');
+  if(role==='รองหัวหน้าเวร') return `<span class="badge" style="background:#FFF4E5;color:#B45309">รองหัวหน้า</span>`;
+  return '';
+}
+
+/* ======================= TOAST / MODAL / BUSY ======================= */
+function toast(msg, type='ok', ms=3200){
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = ic(type==='ok'?'check':type==='err'?'alert':'bell') + `<span>${esc(msg)}</span>`;
+  $('#toasts').appendChild(el);
+  setTimeout(()=>{ el.style.transition='opacity .3s, transform .3s'; el.style.opacity=0; el.style.transform='translateY(8px)'; setTimeout(()=>el.remove(),300); }, ms);
+}
+let busyEl = null;
+function busy(on, text='กำลังดำเนินการ…'){
+  if(on){
+    if(!busyEl){ busyEl = document.createElement('div'); busyEl.className='busy'; busyEl.innerHTML = `<div class="box glass"><div class="spin"></div><div class="ff-h" id="busyTxt"></div><div class="tiny muted" style="margin-top:4px">กรุณาอย่าปิดหน้านี้</div></div>`; document.body.appendChild(busyEl); }
+    $('#busyTxt', busyEl).textContent = text;
+  } else if(busyEl){ busyEl.remove(); busyEl = null; }
+}
+function modal(html, {onOpen, wide}={}){
+  const ov = document.createElement('div');
+  ov.className = 'ov';
+  ov.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" ${wide?'style="max-width:820px"':''}><div class="grab"></div>${html}</div>`;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if(e.key==='Escape') close(); };
+  ov.addEventListener('click', e => { if(e.target===ov || e.target.closest('[data-close]')) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(ov);
+  const first = ov.querySelector('input,select,textarea'); if(first && matchMedia('(pointer:fine)').matches) first.focus();
+  onOpen && onOpen(ov, close);
+  return { el: ov, close };
+}
+function confirmBox(title, text, okLabel='ยืนยัน', danger=true){
+  return new Promise(res => {
+    const m = modal(`<h3>${esc(title)}</h3><p class="muted" style="margin:0">${text}</p>
+      <div class="foot"><button class="btn btn-g" data-close>ยกเลิก</button><button class="btn ${danger?'btn-d':'btn-p'}" id="cfOk">${esc(okLabel)}</button></div>`);
+    $('#cfOk', m.el).onclick = () => { m.close(); res(true); };
+    m.el.addEventListener('click', e => { if(e.target===m.el || e.target.closest('[data-close]')) res(false); });
+  });
+}
+function lightbox(src){
+  const el = document.createElement('div'); el.className='lightbox';
+  el.innerHTML = `<img src="${esc(src)}" alt="ภาพประกอบ">`;
+  el.onclick = () => el.remove();
+  document.body.appendChild(el);
+}
+
+/* ======================= STATE & API ======================= */
+const S = {
+  boot: store.get('boot'),
+  auth: store.get('auth'),
+  rangeCache: new Map(),
+  route: '', params: {}
+};
+const READS = new Set(['bootstrap','getRange','adminData','getLogs','me','ping']);
+async function api(action, payload={}, opt={}){
+  if(DEMO) { await new Promise(r=>setTimeout(r, 180)); return Demo.handle(action, JSON.parse(JSON.stringify({ ...payload, token: S.auth?.token }))); }
+  const body = JSON.stringify({ action, token: S.auth?.token, ...payload });
+  let lastErr;
+  const retries = opt.retry ?? (READS.has(action) ? 1 : 0);
+  for(let attempt=0; attempt <= retries; attempt++){
+    const ctrl = new AbortController();
+    const timer = setTimeout(()=>ctrl.abort(), opt.timeout || 90000);
+    try{
+      const res = await fetch(CONFIG.API_URL, { method:'POST', body, signal: ctrl.signal, redirect:'follow' });
+      const j = await res.json();
+      if(!j.ok){
+        if(/SESSION_EXPIRED/.test(j.error)){ setAuth(null); throw new Error('หมดเวลาการเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่'); }
+        const e = new Error(j.error); e.server = true; throw e;
+      }
+      return j.data;
+    }catch(e){
+      lastErr = e;
+      if(e.server || /หมดเวลาการเข้าสู่ระบบ/.test(e.message)) throw e;
+      if(e.name === 'AbortError') lastErr = new Error('การเชื่อมต่อใช้เวลานานเกินไป กรุณาลองใหม่');
+      else lastErr = new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่');
+    }finally{ clearTimeout(timer); }
+    await new Promise(r=>setTimeout(r, 700));
+  }
+  throw lastErr;
+}
+function setAuth(a){
+  S.auth = a;
+  a ? store.set('auth', a) : store.del('auth');
+  renderUser();
+}
+async function loadBoot(force){
+  const fresh = await api('bootstrap', {}, { retry: 2 });
+  S.boot = fresh; store.set('boot', fresh);
+  applyBrand();
+  return fresh;
+}
+async function getRange(from, to, force=false){
+  const k = from+'|'+to;
+  const hit = S.rangeCache.get(k);
+  if(hit && !force && Date.now()-hit.t < 60000) return hit.d;
+  const d = await api('getRange', { from, to });
+  S.rangeCache.set(k, { t: Date.now(), d });
+  return d;
+}
+const today = () => bkkToday();
+const students = () => (S.boot?.students || []).filter(s => s.active !== false);
+const teamOf = day => { const rank = {'หัวหน้าเวร':0,'รองหัวหน้าเวร':1,'สมาชิก':2}; return students().filter(s=>s.day===day).sort((a,b)=>(rank[a.role]??2)-(rank[b.role]??2)); };
+const holidayOf = d => (S.boot?.holidays||[]).find(h=>h.date===d);
+const termOf = d => (S.boot?.terms||[]).find(t => t.start<=d && d<=t.end);
+const curTerm = () => termOf(today()) || S.boot?.term || (S.boot?.terms||[]).find(t=>t.active) || {};
+const className = () => curTerm().className || S.boot?.settings?.className || 'ม.1/9';
+function dayState(d, map){
+  if(isWeekend(d)) return 'weekend';
+  if(holidayOf(d)) return 'holiday';
+  if(map[d]) return 'done';
+  if(d > today()) return 'future';
+  if(!termOf(d)) return 'off';
+  return d === today() ? 'pending' : 'missed';
+}
+function schoolDays(from, to){
+  const out = []; let d = from;
+  while(d <= to){ if(!isWeekend(d) && !holidayOf(d) && termOf(d)) out.push(d); d = addD(d, 1); }
+  return out;
+}
+function applyBrand(){
+  const s = S.boot?.settings || {};
+  $('#hdrTitle').textContent = 'บันทึกเวร ' + className();
+  $('#hdrSub').textContent = s.schoolName || 'โรงเรียนพิมานพิทยาสรรค์';
+  document.title = `ระบบบันทึกเวร ${className()} | ${s.schoolName||''}`;
+}
+function renderUser(){
+  const a = S.auth;
+  // นักเรียนที่เข้าสู่ระบบจะไม่เห็นเมนู "ครู" (แทนที่ด้วยเมนู "บัญชี" เพื่อให้ปุ่มบันทึกอยู่กึ่งกลาง)
+  const isStu = a?.user?.type === 'student';
+  const navAdmin = $('.nav a[data-r="admin"]');
+  if(navAdmin) navAdmin.hidden = isStu;
+  let navAcc = $('.nav a[data-r="account"]');
+  if(!navAcc){
+    navAcc = document.createElement('a');
+    navAcc.href = '#'; navAcc.dataset.r = 'account'; navAcc.dataset.act = 'account';
+    navAcc.innerHTML = ic('user') + 'บัญชี';
+    $('.nav').appendChild(navAcc);
+  }
+  navAcc.hidden = !isStu;
+  $('#userSlot').innerHTML = a ? `<div class="userchip glass-dark" style="box-shadow:none;background:rgba(255,255,255,.2)">
+      <span>${a.user.type==='admin'?'ครู ':''}${esc(shortName(a.user.name))}</span>
+      <button class="btn btn-w btn-icon btn-sm" style="width:34px;min-height:34px;border-radius:50%" data-act="logout" aria-label="ออกจากระบบ">${ic('logout')}</button></div>`
+    : `<a class="btn btn-w btn-sm" href="#/record">${ic('user')} เข้าสู่ระบบ</a>`;
+}
+
+/* ======================= ROUTER ======================= */
+const ROUTES = { home: pgHome, roster: pgRoster, history: pgHistory, day: pgDay, record: pgRecord, admin: pgAdmin };
+function parseHash(){
+  const h = location.hash.replace(/^#\/?/, '');
+  const [path, qs] = h.split('?');
+  const parts = path.split('/').filter(Boolean);
+  const params = Object.fromEntries(new URLSearchParams(qs||''));
+  return { name: parts[0] || 'home', arg: parts[1], params };
+}
+async function router(){
+  $$('.ov,.lightbox').forEach(x => x.remove());
+  const r = parseHash();
+  S.route = r.name; S.params = r.params; S.arg = r.arg;
+  $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (r.name==='day'?'history':r.name)));
+  const fn = ROUTES[r.name] || pgHome;
+  const app = $('#app');
+  app.innerHTML = `<div class="page">${skeleton()}</div>`;
+  window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  try{ await fn(app, r); }
+  catch(e){ console.error(e); app.innerHTML = `<div class="page glass card empty">${ic('alert')}<h3>เกิดข้อผิดพลาด</h3><p class="muted">${esc(e.message)}</p><button class="btn btn-p" onclick="router()">${ic('refresh')} ลองใหม่</button></div>`; }
+}
+function skeleton(){ return `<div class="grid"><div class="skel" style="height:190px"></div><div class="skel" style="height:110px"></div><div class="skel" style="height:240px"></div></div>`; }
+function view(app, html){ app.innerHTML = `<div class="page">${html}</div>`; }
+
+/* ======================= PAGE: HOME ======================= */
+async function pgHome(app){
+  const t = today(), term = curTerm();
+  const from = term.start && term.start <= t ? term.start : addD(t, -60);
+  const d = await getRange(from, t);
+  const map = Object.fromEntries(d.sessions.map(s => [s.date, s]));
+  const day = dayName(t), team = teamOf(day), ses = map[t], st = dayState(t, map);
+  const hol = holidayOf(t);
+  // week
+  const dow = pd(t).getDay(), mon = addD(t, dow===0 ? 1 : dow===6 ? 2 : 1-dow);
+  const week = [0,1,2,3,4].map(i => addD(mon, i));
+  // term stats
+  const due = schoolDays(from, t);
+  const done = due.filter(x => map[x]).length;
+  const sumT = sumCounts(d.sessions);
+  const rate = sumT.rate === null ? 0 : Math.round(sumT.rate);
+  const recent = d.sessions.slice(-6).reverse();
+
+  let statusHtml;
+  if(st==='done') statusHtml = `<div class="status-big st-done"><div class="ic">${ic('check')}</div><div class="grow"><div class="ff-h" style="font-size:18px">บันทึกเวรเรียบร้อยแล้ว</div>
+      <div class="small muted">ปฏิบัติ ${ses.counts['ปฏิบัติ']}/${ses.total} คน • บันทึกโดย ${esc(shortName(ses.byName))} เวลา ${esc((ses.updated||'').slice(11,16))} น.</div></div>
+      <a class="btn btn-g btn-sm" href="#/day/${t}">ดู</a></div>`;
+  else if(st==='holiday') statusHtml = `<div class="status-big st-off"><div class="ic">${ic('sun')}</div><div><div class="ff-h" style="font-size:18px">วันหยุด: ${esc(hol.name)}</div><div class="small muted">ไม่มีการทำเวรวันนี้</div></div></div>`;
+  else if(st==='weekend' || st==='off') statusHtml = `<div class="status-big st-off"><div class="ic">${ic('sun')}</div><div><div class="ff-h" style="font-size:18px">${st==='weekend'?'วันหยุดสุดสัปดาห์':'อยู่นอกช่วงภาคเรียน'}</div><div class="small muted">ไม่มีการทำเวรในวันนี้</div></div></div>`;
+  else statusHtml = `<div class="status-big st-pend"><div class="ic pulse">${ic('hourglass')}</div><div class="grow"><div class="ff-h" style="font-size:18px">ยังไม่ได้บันทึกเวรวันนี้</div>
+      <div class="small muted">หัวหน้าเวร: ${esc(team[0] ? shortName(team[0].name) : '-')}</div></div>
+      <a class="btn btn-p" href="#/record">${ic('pen')} บันทึก</a></div>`;
+
+  const meU = S.auth?.user?.type === 'student' ? (students().find(x => x.id === S.auth.user.id) || S.auth.user) : null;
+  let mineHtml = '';
+  if(meU){
+    const mine = d.records.filter(r => r.id === meU.id);
+    const mc = {}; STATUSES.forEach(x => mc[x] = 0); mine.forEach(r => mc[r.status]++);
+    const mr = rateOf(mc, mine.length);
+    const isMyDay = meU.day === day && st === 'pending';
+    const canRec = meU.role === 'หัวหน้าเวร' || (meU.role === 'รองหัวหน้าเวร' && String(S.boot.settings.allowDeputy) === 'true');
+    mineHtml = `<section class="glass card" style="margin-top:14px"><div class="row" style="gap:14px">${avatar(meU,'lg')}
+      <div class="grow"><div class="ff-h" style="font-size:17px">${esc(shortName(meU.name))}</div><div class="small muted">เวร${esc(meU.day.replace('วัน',''))} · ${esc(meU.role)}</div></div>
+      <div style="text-align:right"><div class="ff-h" style="font-size:24px;color:var(--o600)">${f1(mr)}%</div>${lvBadge(mr)}</div></div>
+      <div class="row wrap" style="gap:6px;margin-top:12px">${STATUSES.filter(x=>mc[x]).map(x=>`<span class="badge ${sCls(x)}">${x} ${mc[x]}</span>`).join('') || '<span class="tiny muted">ยังไม่มีผลการทำเวรในภาคเรียนนี้</span>'}</div>
+      ${isMyDay && canRec ? `<a class="btn btn-p btn-block" style="margin-top:12px" href="#/record">${ic('pen')} วันนี้เป็นเวรของคุณ บันทึกผลได้เลย</a>` : ''}</section>`;
+  }
+  view(app, `
+  <div class="grid g2">
+    <section class="glass hero">
+      <div class="glow"></div>
+      <div class="row between wrap" style="gap:6px"><span class="tiny muted">เวรทำความสะอาดห้องเรียน ${esc(className())}</span>
+        <span class="badge b-o">${ic('calendar')} ภาคเรียนที่ ${esc(term.sem||'-')}/${esc(term.year||'-')}</span></div>
+      <div class="date" style="margin-top:10px">${esc(thDate(t,'day'))}</div>
+      ${statusHtml}
+    </section>
+    <section class="glass card">
+      <div class="card-h"><h3>${ic('chart')} ภาพรวมภาคเรียน</h3></div>
+      <div class="row" style="gap:18px">
+        <div class="ringwrap"><div class="ring" style="--p:${rate}"></div><div class="lbl"><div>${sumT.rate===null?'-':rate+'%'}<small>อัตราปฏิบัติ</small></div></div></div>
+        <div class="grow">
+          <div class="small muted">บันทึกแล้ว</div><div class="ff-h" style="font-size:22px">${done} <span class="small muted">/ ${due.length} วัน</span></div>
+          <div class="bar" style="margin:6px 0 10px"><i style="width:${pct(done,due.length)}%"></i></div>
+          <div class="small muted">ยังไม่บันทึก <b style="color:var(--bad)">${due.length-done}</b> วัน · ${lvBadge(sumT.rate)}</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  ${mineHtml}
+  <h2 class="sec-title">${ic('calendar')} สัปดาห์นี้</h2>
+  <div class="week">
+    ${week.map(w => { const s = dayState(w, map); return `<a class="wd ${w===t?'today':''}" href="#/day/${w}">
+      <b>${DAYS_S[pd(w).getDay()]}</b><small>${pd(w).getDate()} ${TH_MS[pd(w).getMonth()]}</small>
+      <div class="dot d-${s}">${s==='done'?ic('check'):s==='missed'?ic('x'):s==='holiday'?ic('sun'):s==='pending'?ic('clock'):''}</div></a>`; }).join('')}
+  </div>
+
+  <h2 class="sec-title">${ic('users')} ทีมเวร${esc(day)}</h2>
+  <section class="glass card">
+    ${team.length ? `<div class="team">${team.map(m => `<div class="mem">${avatar(m)}<div class="grow"><div class="nm">${esc(shortName(m.name))}</div><div class="meta">เลขที่ ${esc(m.no)}</div></div></div>`).join('')}</div>`
+      : `<div class="empty">${ic('sun')}<div>วันนี้ไม่มีเวร</div></div>`}
+  </section>
+
+  <h2 class="sec-title">${ic('list')} บันทึกล่าสุด</h2>
+  <section class="list">${recent.length ? recent.map(sessionItem).join('') : `<div class="glass card empty">${ic('list')}<div>ยังไม่มีบันทึก</div></div>`}</section>
+  `);
+}
+function sessionItem(s){
+  const d = pd(s.date);
+  const r = Math.round(rateOf(s.counts, s.total) ?? 0);
+  return `<a class="li" href="#/day/${s.date}">
+    <div class="dbox"><b>${d.getDate()}</b><small>${TH_MS[d.getMonth()]}</small></div>
+    <div class="grow"><div class="ff-h" style="font-size:15.5px">${esc(s.day)}</div>
+      <div class="tiny muted">ปฏิบัติ ${s.counts['ปฏิบัติ']}/${s.total} • โดย ${esc(shortName(s.byName))}</div>
+      <div class="bar" style="margin-top:6px;max-width:220px"><i style="width:${r}%"></i></div></div>
+    <div class="thumbs">${[s.photo1,s.photo2].filter(Boolean).map(p=>`<img src="${esc(photoUrl(p,200))}" data-id="${esc(p)}" onerror="photoFallback(this)" alt="" loading="lazy">`).join('')}</div>
+  </a>`;
+}
+
+/* ======================= PAGE: ROSTER ======================= */
+async function pgRoster(app){
+  const sel = S.params.d || (isWeekend(today()) ? 'วันจันทร์' : dayName(today()));
+  const days = DAYS.slice(1,6);
+  const render = cur => {
+    const team = teamOf(cur);
+    view(app, `
+    <h2 class="sec-title" style="margin-top:6px">${ic('users')} ตารางเวรทำความสะอาด ${esc(className())}</h2>
+    <div class="tabs glass-dark">${days.map(d=>`<button class="tab ${d===cur?'on':''}" data-day="${d}">${d.replace('วัน','')}<span class="badge ${d===cur?'b-o':'b-w'}" style="padding:1px 7px">${teamOf(d).length}</span></button>`).join('')}</div>
+    <section class="glass card">
+      <div class="card-h"><h3>${esc(cur)}</h3><span class="tiny muted row" style="gap:4px">${ic('crown').replace('<svg','<svg style="width:14px;height:14px;color:#D97706"')} หัวหน้าเวรอยู่ลำดับแรก</span></div>
+      <div class="list">${team.map((m,i)=>`<div class="li" style="cursor:default">${avatar(m, 'lg')}
+        <div class="grow"><div class="ff-h" style="font-size:16px">${esc(m.name)}</div>
+        <div class="small muted">เลขที่ ${esc(m.no)} • รหัส ${esc(m.id)}</div><div style="margin-top:4px">${roleBadge(m.role)}</div></div>
+        <span class="ff-h" style="font-size:24px;color:var(--o300)">${i+1}</span></div>`).join('') || '<div class="empty">ไม่มีสมาชิก</div>'}</div>
+    </section>`);
+    $$('[data-day]', app).forEach(b => b.onclick = () => render(b.dataset.day));
+  };
+  render(sel);
+}
+
+/* ======================= PAGE: HISTORY (calendar) ======================= */
+async function pgHistory(app){
+  let ym = S.params.m || today().slice(0,7);
+  const draw = async () => {
+    const [y, m] = ym.split('-').map(Number);
+    const first = `${y}-${p2(m)}-01`, last = ymd(new Date(y, m, 0, 12));
+    const d = await getRange(first, last);
+    const map = Object.fromEntries(d.sessions.map(s => [s.date, s]));
+    const pad = pd(first).getDay();
+    const cells = [];
+    for(let i=0;i<pad;i++) cells.push('<div class="cd x"></div>');
+    for(let x=first; x<=last; x=addD(x,1)){
+      const s = dayState(x, map);
+      const cls = s==='weekend'?'wk':s;
+      const pip = s==='done' ? `<span class="pip" style="background:${(rateOf(map[x].counts,map[x].total)??100)>=80?'#16A34A':'#F59E0B'}"></span>` : s==='missed'?'<span class="pip" style="background:#DC2626"></span>':s==='holiday'?'<span class="pip" style="background:#2563EB"></span>':'<span class="pip"></span>';
+      cells.push(`<a class="cd ${cls} ${x===today()?'today':''}" href="#/day/${x}" aria-label="${thDate(x,'day')}">${pd(x).getDate()}${pip}</a>`);
+    }
+    const prev = ymd(new Date(y, m-2, 1, 12)).slice(0,7), next = ymd(new Date(y, m, 1, 12)).slice(0,7);
+    const sm = sumCounts(d.sessions);
+    view(app, `
+    <div class="grid g2">
+      <section class="glass card">
+        <div class="card-h"><button class="btn btn-g btn-icon" data-m="${prev}" aria-label="เดือนก่อน">${ic('chevL')}</button>
+          <h3 style="justify-content:center">${TH_M[m-1]} ${y+543}</h3>
+          <button class="btn btn-g btn-icon" data-m="${next}" aria-label="เดือนถัดไป">${ic('chevR')}</button></div>
+        <div class="cal">${DAYS_S.map(x=>`<div class="h">${x}</div>`).join('')}${cells.join('')}</div>
+        <div class="legend"><span><i style="background:#16A34A"></i>บันทึกแล้ว</span><span><i style="background:#F59E0B"></i>ปฏิบัติไม่ถึง 80%</span><span><i style="background:#DC2626"></i>ไม่ได้บันทึก</span><span><i style="background:#2563EB"></i>วันหยุด</span></div>
+      </section>
+      <section class="glass card">
+        <div class="card-h"><h3>${ic('chart')} สรุปเดือนนี้</h3></div>
+        <div class="kpis" style="grid-template-columns:1fr 1fr">
+          <div class="kpi"><div class="v">${d.sessions.length}</div><div class="l">วันที่บันทึก</div></div>
+          <div class="kpi"><div class="v" style="color:var(--ok)">${f1(sm.rate)}%</div><div class="l">อัตราการปฏิบัติ · ${lvBadge(sm.rate)}</div></div>
+        </div>
+        <div class="list" style="margin-top:12px;max-height:420px;overflow:auto">${d.sessions.slice().reverse().map(sessionItem).join('') || '<div class="empty">ยังไม่มีบันทึกในเดือนนี้</div>'}</div>
+      </section>
+    </div>`);
+    $$('[data-m]', app).forEach(b => b.onclick = () => { ym = b.dataset.m; history.replaceState(null,'',`#/history?m=${ym}`); draw(); });
+  };
+  await draw();
+}
+
+/* ======================= PAGE: DAY DETAIL ======================= */
+async function pgDay(app, r){
+  const date = r.arg;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||'')) { location.hash = '#/history'; return; }
+  const d = await getRange(date, date);
+  const ses = d.sessions[0];
+  const recs = d.records;
+  const isAdmin = S.auth?.user?.type === 'admin';
+  const team = teamOf(dayName(date));
+  const st = dayState(date, ses ? {[date]:ses} : {});
+  let body;
+  if(ses){
+    body = `
+    <section class="glass card">
+      <div class="card-h"><h3>${ic('image')} ภาพประกอบ</h3><span class="badge b-o">${ses.counts['ปฏิบัติ']}/${ses.total} ปฏิบัติ</span></div>
+      <div class="ph-grid">${[ses.photo1, ses.photo2].map((p,i)=> p ? `<img src="${esc(photoUrl(p))}" data-id="${esc(p)}" onerror="photoFallback(this)" data-zoom alt="ภาพที่ ${i+1}" loading="lazy">` : `<div class="skel" style="aspect-ratio:4/3"></div>`).join('')}</div>
+      ${ses.note ? `<div class="note-box small">${ic('edit')}<span>${esc(ses.note)}</span></div>`:''}
+    </section>
+    <section class="glass card">
+      <div class="card-h"><h3>${ic('users')} ผลการปฏิบัติหน้าที่</h3></div>
+      <div class="list">${recs.map(x => { const stu = students().find(s=>s.id===x.id) || x; return `<div class="li" style="cursor:default">${avatar({...stu, role:x.role})}
+        <div class="grow"><div style="font-weight:600">${esc(shortName(x.name))}</div><div class="tiny muted">เลขที่ ${esc(x.no)}${x.remark?' • '+esc(x.remark):''}</div></div>
+        <span class="badge ${sCls(x.status)}">${esc(x.status)}</span></div>`; }).join('')}</div>
+      <div class="hr"></div>
+      <div class="tiny muted">บันทึกโดย ${esc(ses.byName)} • ${esc(ses.updated)}${ses.line?` • ไลน์: ${esc(ses.line)}`:''}</div>
+    </section>`;
+  } else {
+    const msg = st==='holiday' ? `วันหยุด: ${esc(holidayOf(date).name)}` : st==='weekend' ? 'วันหยุดสุดสัปดาห์' : st==='future' ? 'ยังไม่ถึงวันทำเวร' : 'ยังไม่มีการบันทึกเวร';
+    body = `<section class="glass card"><div class="empty">${ic(st==='holiday'||st==='weekend'?'sun':'hourglass')}<h3>${msg}</h3></div>
+      ${team.length && !isWeekend(date) ? `<div class="team">${team.map(m=>`<div class="mem">${avatar(m)}<div class="grow"><div class="nm">${esc(shortName(m.name))}</div><div class="meta">เลขที่ ${esc(m.no)}</div></div></div>`).join('')}</div>`:''}</section>`;
+  }
+  view(app, `
+    <div class="row between" style="margin:6px 2px 12px">
+      <a class="btn btn-w btn-sm" href="#/history?m=${date.slice(0,7)}">${ic('chevL')} ปฏิทิน</a>
+      <div class="row">
+        ${isAdmin ? `<a class="btn btn-g btn-sm" href="#/record?date=${date}">${ic('edit')} ${ses?'แก้ไข':'บันทึกแทน'}</a>` : ''}
+        ${isAdmin && ses ? `<button class="btn btn-line btn-sm" data-act="resend" data-date="${date}">${ic('send')} ไลน์</button><button class="btn btn-d btn-sm btn-icon" data-act="delSession" data-date="${date}" aria-label="ลบ">${ic('trash')}</button>` : ''}
+      </div>
+    </div>
+    <div class="glass card" style="margin-bottom:14px"><div class="ff-h" style="font-size:22px;color:var(--o600)">${esc(thDate(date,'day'))}</div>
+      <div class="small muted">เวรทำความสะอาด ${esc(ses?.className || className())}${ses?` • ภาคเรียนที่ ${esc(ses.sem)}/${esc(ses.year)}`:''}</div></div>
+    <div class="grid g2">${body}</div>`);
+  $$('[data-zoom]', app).forEach(img => img.onclick = () => lightbox(img.src));
+}
+
+/* ======================= PAGE: RECORD ======================= */
+async function pgRecord(app){
+  const a = S.auth;
+  if(!a) return renderStudentLogin(app);
+  const isAdmin = a.user.type === 'admin';
+  const t = today();
+  const set = S.boot.settings;
+  let date = S.params.date || t;
+  if(!isAdmin){
+    const me = students().find(s => s.id === a.user.id) || a.user;
+    const back = +set.headBackdateDays || 0;
+    const canRole = me.role==='หัวหน้าเวร' || (me.role==='รองหัวหน้าเวร' && String(set.allowDeputy)==='true');
+    // หา "วันเวรล่าสุดของฉัน" ภายในช่วงที่อนุญาต
+    if(!S.params.date){ for(let i=0;i<=back;i++){ const x = addD(t,-i); if(dayName(x)===me.day){ date = x; break; } } }
+    const reason = !canRole ? `บัญชีนี้มีบทบาท “${esc(me.role)}” ซึ่งไม่มีสิทธิ์บันทึก (เฉพาะหัวหน้าเวร${String(set.allowDeputy)==='true'?' และรองหัวหน้าเวร':''})`
+      : dayName(date)!==me.day ? `คุณรับผิดชอบเวร<b>${esc(me.day)}</b> วันนี้คือ${esc(dayName(t))} จึงยังไม่สามารถบันทึกได้`
+      : holidayOf(date) ? `วันนี้เป็นวันหยุด: ${esc(holidayOf(date).name)}` : '';
+    if(reason){
+      return view(app, `<section class="glass card" style="max-width:560px;margin:10px auto">
+        <div class="row" style="gap:14px">${avatar(me,'lg')}<div><div class="ff-h" style="font-size:18px">${esc(me.name)}</div><div class="small muted">${esc(me.day)} • ${esc(me.role)}</div></div></div>
+        <div class="status-big st-off" style="margin-top:16px"><div class="ic">${ic('clock')}</div><div class="small">${reason}</div></div>
+        <div class="row wrap" style="margin-top:16px"><button class="btn btn-g" data-act="chpw">${ic('key')} เปลี่ยนรหัสผ่าน</button><a class="btn btn-p" href="#/">${ic('home')} หน้าหลัก</a></div></section>`);
+    }
+  }
+  return renderRecordForm(app, date, isAdmin);
+}
+
+function renderStudentLogin(app){
+  view(app, `
+  <section class="glass card" style="max-width:460px;margin:14px auto;padding:26px">
+    <div style="text-align:center;margin-bottom:16px">
+      <img src="${CONFIG.LOGO}" alt="" style="width:88px;height:auto;margin:0 auto 10px;filter:drop-shadow(0 6px 12px rgba(150,50,0,.25))">
+      <h2 style="font-size:22px">เข้าสู่ระบบหัวหน้าเวร</h2>
+      <p class="small muted" style="margin:4px 0 0">ใช้รหัสประจำตัวนักเรียน • รหัสผ่านเริ่มต้นคือรหัสประจำตัว</p>
+    </div>
+    <form id="fLogin" class="fgrid" autocomplete="on">
+      <div><label class="f" for="lid">รหัสประจำตัวนักเรียน</label><input class="inp" id="lid" name="username" inputmode="numeric" autocomplete="username" required placeholder="เช่น 22751"></div>
+      <div><label class="f" for="lpw">รหัสผ่าน</label><input class="inp" id="lpw" name="password" type="password" autocomplete="current-password" required></div>
+      <button class="btn btn-p btn-lg btn-block" type="submit">${ic('check')} เข้าสู่ระบบ</button>
+    </form>
+    <div class="hr"></div>
+    <a class="btn btn-g btn-block" href="#/admin">${ic('shield')} สำหรับครูที่ปรึกษา</a>
+  </section>`);
+  $('#fLogin').onsubmit = async e => {
+    e.preventDefault();
+    busy(true, 'กำลังเข้าสู่ระบบ…');
+    try{
+      const r = await api('studentLogin', { id: $('#lid').value.trim(), password: $('#lpw').value });
+      setAuth({ token: r.token, user: r.user });
+      busy(false);
+      toast('ยินดีต้อนรับ ' + shortName(r.user.name));
+      if(r.mustChange) setTimeout(()=>changePassword(true), 400);
+      router();
+    }catch(err){ busy(false); toast(err.message, 'err'); }
+  };
+}
+
+async function renderRecordForm(app, date, isAdmin){
+  const day = dayName(date);
+  const team = teamOf(day);
+  const d = await getRange(date, date, true);
+  const ses = d.sessions[0];
+  const recMap = Object.fromEntries(d.records.map(r => [r.id, r]));
+  const set = S.boot.settings;
+  const needPhotos = Math.min(2, +set.requirePhotos || 0);
+  const F = { date, status: {}, remark: {}, photos: [null, null], keep: [ses?.photo1||'', ses?.photo2||''], note: ses?.note || '' };
+  team.forEach(m => { F.status[m.id] = recMap[m.id]?.status || ''; F.remark[m.id] = recMap[m.id]?.remark || ''; });
+
+  if(isWeekend(date) && !isAdmin) return view(app, `<div class="glass card empty">${ic('sun')}<h3>วันหยุด ไม่มีเวร</h3></div>`);
+
+  view(app, `
+  <section class="glass card" style="margin-bottom:14px">
+    <div class="row between wrap">
+      <div><div class="tiny muted">${ses ? 'แก้ไขบันทึกเวร' : 'บันทึกเวรประจำวัน'}</div>
+        <div class="ff-h" style="font-size:21px;color:var(--o600)">${esc(thDate(date,'day'))}</div>
+        <div class="small muted">ผู้บันทึก: ${esc(S.auth.user.name)}${isAdmin?' (ครู)':''}</div></div>
+      ${isAdmin ? `<div><label class="f" for="rDate">เลือกวันที่</label><input type="date" class="inp" id="rDate" value="${date}" style="min-width:180px"></div>` : (ses ? '<span class="badge s-ปฏิบัติ">บันทึกแล้ว • แก้ไขได้</span>' : '')}
+    </div>
+  </section>
+  ${!team.length ? `<div class="glass card empty">${ic('users')}<h3>ไม่มีสมาชิกเวร${esc(day)}</h3></div>` : `
+  <div class="row between" style="margin:4px 2px 10px">
+    <h2 class="sec-title" style="margin:0">${ic('users')} สมาชิกเวร (${team.length})</h2>
+    <button class="btn btn-w btn-sm" id="allOk">${ic('check')} ปฏิบัติทุกคน</button>
+  </div>
+  <div class="list" id="mems">
+    ${team.map(m => `<div class="rec-mem" data-id="${esc(m.id)}">
+      <div class="row" style="margin-bottom:10px">${avatar(m)}<div class="grow"><div style="font-weight:700">${esc(shortName(m.name))}</div><div class="tiny muted">เลขที่ ${esc(m.no)} • ${esc(m.id)} ${m.role!=='สมาชิก'?'• '+esc(m.role):''}</div></div></div>
+      <div class="chips" role="radiogroup" aria-label="สถานะของ ${esc(m.name)}">${STATUSES.map(s=>`<button type="button" class="chip ${F.status[m.id]===s?'on':''}" role="radio" aria-checked="${F.status[m.id]===s}" data-v="${s}">${s}</button>`).join('')}</div>
+      <input class="inp rmk" style="margin-top:8px;min-height:40px;font-size:15px;${F.status[m.id]==='อื่น ๆ'||F.remark[m.id]?'':'display:none'}" placeholder="ระบุรายละเอียด" value="${esc(F.remark[m.id])}" maxlength="300">
+    </div>`).join('')}
+  </div>
+
+  <h2 class="sec-title">${ic('camera')} ภาพประกอบ (${needPhotos} ภาพ)</h2>
+  <div class="photos">${[0,1].map(i => `<div class="slot" data-slot="${i}"></div>`).join('')}</div>
+
+  <h2 class="sec-title">${ic('edit')} หมายเหตุเพิ่มเติม</h2>
+  <section class="glass card"><textarea class="inp" id="rNote" maxlength="500" placeholder="(ไม่บังคับ) เช่น ทำความสะอาดพัดลม เช็ดกระจก">${esc(F.note)}</textarea></section>
+
+  <div class="sticky-submit glass submit-bar">
+    <div class="prog"><span id="pgS"></span><span id="pgP"></span></div>
+    <button class="btn btn-p btn-lg grow" id="btnSubmit">${ic('check')} ${ses?'บันทึกการแก้ไข':'บันทึกเวร'}</button>
+  </div>
+  `}`);
+
+  if(isAdmin) $('#rDate').onchange = e => { location.hash = '#/record?date=' + e.target.value; };
+  if(!team.length) return;
+  const updateProg = () => {
+    const ns = team.filter(m => F.status[m.id]).length, np = [0,1].filter(i => F.photos[i] || F.keep[i]).length;
+    const a = $('#pgS', app), b = $('#pgP', app); if(!a) return;
+    a.textContent = `สถานะ ${ns}/${team.length} คน`; a.classList.toggle('done', ns === team.length);
+    b.textContent = `ภาพ ${np}/${needPhotos}`; b.classList.toggle('done', np >= needPhotos);
+  };
+
+  // status chips
+  $$('.rec-mem', app).forEach(card => {
+    const id = card.dataset.id, rmk = $('.rmk', card);
+    card.addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if(!b) return;
+      F.status[id] = b.dataset.v;
+      $$('.chip', card).forEach(c => { c.classList.toggle('on', c===b); c.setAttribute('aria-checked', c===b); });
+      card.classList.remove('err');
+      rmk.style.display = (b.dataset.v !== 'ปฏิบัติ' || rmk.value) ? '' : 'none';
+      rmk.placeholder = b.dataset.v==='อื่น ๆ' ? 'ระบุรายละเอียด (จำเป็น)' : 'หมายเหตุ (ไม่บังคับ)';
+      if(b.dataset.v==='อื่น ๆ') rmk.focus();
+      if(navigator.vibrate) navigator.vibrate(8);
+      updateProg();
+    });
+    rmk.oninput = () => { F.remark[id] = rmk.value; };
+  });
+  $('#allOk').onclick = () => { $$('.rec-mem', app).forEach(c => { const b = $('.chip[data-v="ปฏิบัติ"]', c); b.click(); }); };
+  $('#rNote').oninput = e => F.note = e.target.value;
+
+  // photo slots
+  const drawSlot = i => {
+    setTimeout(updateProg);
+    const el = $(`.slot[data-slot="${i}"]`, app);
+    const src = F.photos[i]?.dataUrl || (F.keep[i] ? photoUrl(F.keep[i]) : '');
+    el.classList.toggle('has', !!src);
+    if(src){
+      el.innerHTML = `<img class="pv" src="${esc(src)}" ${F.keep[i]&&!F.photos[i]?`data-id="${esc(F.keep[i])}" onerror="photoFallback(this)"`:''} alt="ภาพที่ ${i+1}">
+        <span class="badge b-o num">ภาพที่ ${i+1}${F.photos[i]?` • ${Math.round(F.photos[i].size/1024)} KB`:''}</span>
+        <button class="btn btn-d btn-icon btn-sm rm" aria-label="ลบภาพ">${ic('x')}</button>`;
+      $('.rm', el).onclick = () => { F.photos[i] = null; F.keep[i] = ''; drawSlot(i); };
+      $('.pv', el).onclick = () => lightbox(src);
+    } else {
+      el.innerHTML = `<span class="badge b-o num">ภาพที่ ${i+1}</span><div class="ph-ic">${ic('image')}</div>
+        <div class="small muted" style="text-align:center">ถ่ายรูป เลือกจากคลังภาพ หรือไฟล์<br><span class="tiny">(ลากไฟล์มาวางได้)</span></div>
+        <div class="acts">
+          <label class="btn btn-p btn-sm">${ic('camera')} ถ่ายรูป<input type="file" accept="image/*" capture="environment" class="sr"></label>
+          <label class="btn btn-g btn-sm">${ic('image')} คลังภาพ<input type="file" accept="image/*" class="sr"></label>
+          <label class="btn btn-g btn-sm">${ic('folder')} ไฟล์<input type="file" accept="image/*,.heic,.heif,.jpg,.jpeg,.png,.webp" class="sr"></label>
+        </div>`;
+      $$('input[type=file]', el).forEach(inp => inp.onchange = () => inp.files[0] && takeFile(i, inp.files[0]));
+    }
+  };
+  const takeFile = async (i, file) => {
+    const el = $(`.slot[data-slot="${i}"]`, app);
+    el.innerHTML = `<div class="spin"></div><div class="small muted">กำลังปรับขนาดภาพ…</div>`;
+    try{ F.photos[i] = await compressImage(file); }
+    catch(e){ toast(e.message, 'err'); }
+    drawSlot(i);
+  };
+  [0,1].forEach(i => {
+    drawSlot(i);
+    const el = $(`.slot[data-slot="${i}"]`, app);
+    el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag'); });
+    el.addEventListener('dragleave', () => el.classList.remove('drag'));
+    el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('drag'); const f = e.dataTransfer.files[0]; if(f) takeFile(i, f); });
+  });
+
+  $('#btnSubmit').onclick = async () => {
+    // validate
+    let bad = null;
+    team.forEach(m => {
+      const card = $(`.rec-mem[data-id="${CSS.escape(m.id)}"]`, app);
+      const ok = F.status[m.id] && !(F.status[m.id]==='อื่น ๆ' && !String(F.remark[m.id]||'').trim());
+      card.classList.toggle('err', !ok);
+      if(!ok && !bad) bad = card;
+    });
+    if(bad){ bad.scrollIntoView({behavior:'smooth', block:'center'}); return toast('กรุณาเลือกสถานะให้ครบทุกคน (และระบุรายละเอียดเมื่อเลือก “อื่น ๆ”)', 'err', 4500); }
+    const have = [0,1].filter(i => F.photos[i] || F.keep[i]).length;
+    if(have < needPhotos){ $('.photos', app).scrollIntoView({behavior:'smooth', block:'center'}); return toast(`กรุณาแนบรูปภาพให้ครบ ${needPhotos} ภาพ`, 'err'); }
+    busy(true, 'กำลังอัปโหลดภาพและบันทึกข้อมูล…');
+    try{
+      const res = await api('submitDuty', {
+        date: F.date,
+        records: team.map(m => ({ id: m.id, status: F.status[m.id], remark: F.remark[m.id]||'' })),
+        note: F.note,
+        photos: [0,1].map(i => F.photos[i] ? { data: F.photos[i].dataUrl, mime: 'image/jpeg' } : (F.keep[i] ? { keep: true } : { remove: true }))
+      }, { retry: 0, timeout: 180000 });
+      busy(false);
+      S.rangeCache.clear();
+      showSuccess(res);
+    }catch(e){ busy(false); toast(e.message, 'err', 6000); }
+  };
+}
+
+function showSuccess(res){
+  const duty = res.duty, line = res.line || {};
+  const mode = line.mode || S.boot.settings.notifyMode;
+  const shareText = duty.date === today() ? 'เวรวันนี้' : 'เวร ' + duty.date;
+  const shareUrl = 'https://line.me/R/share?text=' + encodeURIComponent(shareText);
+  let lineHtml = '';
+  if(mode==='push' && line.sent) lineHtml = `<div class="status-big st-done" style="margin-top:0"><div class="ic" style="background:linear-gradient(180deg,#22D36B,#06B04F)">${ic('send')}</div><div class="small"><b>ส่งการ์ดแจ้งเตือนเข้ากลุ่มไลน์แล้ว</b><br>ทุกคนในกลุ่มจะเห็นผลการทำเวรทันที</div></div>`;
+  else if(mode==='push') lineHtml = `<div class="status-big st-pend" style="margin-top:0"><div class="ic">${ic('alert')}</div><div class="small"><b>บันทึกสำเร็จ แต่ส่งไลน์อัตโนมัติไม่สำเร็จ</b><br>${esc(line.error||'')}<br>กดปุ่มด้านล่างแล้วเลือกกลุ่มห้อง ระบบจะตอบเป็นการ์ดให้</div></div>
+      <a class="btn btn-line btn-block" style="margin-top:10px" href="${shareUrl}" target="_blank" rel="noopener">${ic('send')} ส่ง “${shareText}” เข้ากลุ่มไลน์</a>`;
+  else if(mode==='reply') lineHtml = `<div class="steps"><div class="ff-h" style="font-size:15px;margin-bottom:8px">ขั้นตอนสุดท้าย: แจ้งผลในกลุ่มไลน์ห้องเรียน</div>
+      <ol><li>กดปุ่ม <b>แจ้งเตือนเข้ากลุ่มไลน์</b></li><li>เลือกกลุ่มห้อง ${esc(className())} แล้วกดส่ง</li><li>บอทจะตอบกลับเป็นการ์ดผลการทำเวรพร้อมภาพ</li></ol></div>
+      <a class="btn btn-line btn-lg btn-block" href="${shareUrl}" target="_blank" rel="noopener">${ic('send')} แจ้งเตือนเข้ากลุ่มไลน์</a>`;
+  const m = modal(`<div style="text-align:center"><div class="success-ic">${ic('check')}</div>
+    <h3 style="margin-bottom:4px">บันทึกเวรเรียบร้อยแล้ว</h3>
+    <p class="muted small" style="margin:0 0 14px">${esc(thDate(duty.date,'day'))} • ปฏิบัติ ${duty.counts['ปฏิบัติ']}/${duty.total} คน</p></div>
+    ${lineHtml}
+    <div class="foot" style="justify-content:center"><a class="btn btn-g" href="#/day/${duty.date}" data-close>ดูรายละเอียด</a><a class="btn btn-p" href="#/" data-close>${ic('home')} หน้าหลัก</a></div>`);
+}
+/* ======================= IMAGE COMPRESSION ======================= */
+async function compressImage(file, maxDim=1600, quality=0.82){
+  if(!/^image\//.test(file.type) && !/\.(heic|heif|jpe?g|png|webp)$/i.test(file.name)) throw new Error('กรุณาเลือกไฟล์รูปภาพ');
+  let bmp;
+  try{ bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch(e){
+    bmp = await new Promise((res, rej) => { const img = new Image(); img.onload = () => res(img); img.onerror = () => rej(new Error('ไม่สามารถอ่านไฟล์ภาพนี้ได้ (ไฟล์ HEIC ให้เลือกผ่าน “คลังภาพ” หรือแปลงเป็น JPG)')); img.src = URL.createObjectURL(file); });
+  }
+  const w = bmp.width, h = bmp.height, s = Math.min(1, maxDim / Math.max(w, h));
+  const cv = document.createElement('canvas'); cv.width = Math.round(w*s); cv.height = Math.round(h*s);
+  const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+  const dataUrl = cv.toDataURL('image/jpeg', quality);
+  return { dataUrl, size: Math.round((dataUrl.length - 23) * 3 / 4) };
+}
+
+/* ======================= AUTH ACTIONS ======================= */
+async function logout(){
+  try{ await api('logout', {}, { retry: 0 }); }catch(e){}
+  setAuth(null); toast('ออกจากระบบแล้ว'); location.hash = '#/';
+  router();
+}
+function changePassword(first=false){
+  const m = modal(`<h3>${ic('key').replace('<svg','<svg style="width:20px;height:20px;vertical-align:-3px"')} ${first?'ตั้งรหัสผ่านใหม่ (แนะนำ)':'เปลี่ยนรหัสผ่าน'}</h3>
+    ${first?'<p class="small muted" style="margin-top:-6px">ตอนนี้ใช้รหัสผ่านเริ่มต้นอยู่ เพื่อความปลอดภัยควรเปลี่ยน</p>':''}
+    <form class="fgrid" id="fPw"><div><label class="f">รหัสผ่านเดิม</label><input class="inp" type="password" id="pwOld" required autocomplete="current-password"></div>
+    <div><label class="f">รหัสผ่านใหม่ (อย่างน้อย 4 ตัว)</label><input class="inp" type="password" id="pwNew" minlength="4" required autocomplete="new-password"></div>
+    <div class="foot"><button type="button" class="btn btn-g" data-close>${first?'ไว้ภายหลัง':'ยกเลิก'}</button><button class="btn btn-p">บันทึก</button></div></form>`);
+  $('#fPw', m.el).onsubmit = async e => {
+    e.preventDefault(); busy(true);
+    try{ await api('changePassword', { oldPassword: $('#pwOld', m.el).value, newPassword: $('#pwNew', m.el).value }); busy(false); m.close(); toast('เปลี่ยนรหัสผ่านแล้ว'); }
+    catch(err){ busy(false); toast(err.message, 'err'); }
+  };
+}
+
+/* ======================= PAGE: ADMIN ======================= */
+const ADMIN_TABS = [
+  ['overview','chart','ภาพรวม'], ['records','list','บันทึกเวร'], ['students','users','นักเรียน'],
+  ['terms','calendar','ภาคเรียน/วันหยุด'], ['report','printer','รายงาน PDF'], ['settings','sliders','ตั้งค่า & ไลน์'], ['logs','clock','ประวัติใช้งาน']
+];
+async function pgAdmin(app, r){
+  if(S.auth?.user?.type === 'student') return view(app, `<section class="glass card empty" style="max-width:480px;margin:14px auto">${ic('shield')}<h3>หน้านี้สำหรับครูที่ปรึกษาเท่านั้น</h3>
+    <p class="muted small">ขณะนี้เข้าสู่ระบบในฐานะนักเรียน หากเป็นครูที่ปรึกษา กรุณาออกจากระบบก่อน</p><div class="row" style="justify-content:center"><a class="btn btn-g" href="#/">${ic('home')} หน้าหลัก</a><button class="btn btn-p" data-act="logout">${ic('logout')} ออกจากระบบ</button></div></section>`);
+  if(S.auth?.user?.type !== 'admin') return renderAdminLogin(app);
+  const tab = r.arg || 'overview';
+  view(app, `<div class="tabs glass-dark" role="tablist">${ADMIN_TABS.map(([k,i,l])=>`<a class="tab ${k===tab?'on':''}" href="#/admin/${k}" role="tab" style="text-decoration:none">${ic(i)} ${l}</a>`).join('')}</div><div id="adm">${skeleton()}</div>`);
+  const on = $('.tab.on', app); on && on.scrollIntoView({ inline:'center', block:'nearest' });
+  const box = $('#adm', app);
+  if(!S.admin || tab==='students' || tab==='terms' || tab==='settings') S.admin = await api('adminData');
+  await ({ overview: admOverview, records: admRecords, students: admStudents, terms: admTerms, report: admReport, settings: admSettings, logs: admLogs }[tab] || admOverview)(box);
+}
+function renderAdminLogin(app){
+  view(app, `<section class="glass card" style="max-width:440px;margin:14px auto;padding:26px">
+    <div style="text-align:center;margin-bottom:14px"><div class="success-ic" style="background:linear-gradient(180deg,#FF9A3C,#FF5A00);box-shadow:0 0 0 8px rgba(255,106,0,.15),0 18px 30px -12px rgba(255,80,0,.8);width:74px;height:74px">${ic('shield').replace('<svg','<svg style="stroke-dasharray:none;stroke-dashoffset:0;width:38px;height:38px"')}</div>
+      <h2 style="font-size:22px">ผู้ดูแลระบบ</h2><p class="small muted" style="margin:4px 0 0">สำหรับครูที่ปรึกษาเท่านั้น</p></div>
+    <form id="fAd" class="fgrid"><div><label class="f" for="au">ชื่อผู้ใช้</label><input class="inp" id="au" autocomplete="username" autocapitalize="off" required></div>
+    <div><label class="f" for="ap">รหัสผ่าน</label><input class="inp" id="ap" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-p btn-lg btn-block">${ic('check')} เข้าสู่ระบบ</button></form>
+    ${DEMO?'<p class="tiny muted" style="text-align:center;margin-top:10px">โหมดสาธิต: nattawut / ps19@2569</p>':''}</section>`);
+  $('#fAd').onsubmit = async e => {
+    e.preventDefault(); busy(true, 'กำลังเข้าสู่ระบบ…');
+    try{ const r = await api('adminLogin', { username: $('#au').value.trim(), password: $('#ap').value }); setAuth({ token: r.token, user: r.user }); busy(false); S.admin = null; toast('ยินดีต้อนรับ ' + r.user.name); router(); }
+    catch(err){ busy(false); toast(err.message, 'err'); }
+  };
+}
+function termSelect(id, val){
+  const terms = (S.admin?.terms || S.boot.terms || []).slice().reverse();
+  return `<select class="inp" id="${id}">${terms.map(t => `<option value="${t.year}/${t.sem}" ${val===t.year+'/'+t.sem?'selected':''}>ภาคเรียนที่ ${t.sem}/${t.year} (${thDate(t.start,'short')} – ${thDate(t.end,'short')})</option>`).join('')}</select>`;
+}
+const findTerm = key => (S.admin?.terms || S.boot.terms).find(t => t.year+'/'+t.sem === key);
+
+/* ---- overview ---- */
+async function admOverview(box){
+  const ct = curTerm();
+  let key = S.params.term || (ct.year ? ct.year+'/'+ct.sem : '');
+  const draw = async () => {
+    const term = findTerm(key) || ct;
+    if(!term.start){ box.innerHTML = `<div class="glass card empty">กรุณาเพิ่มภาคเรียนก่อน</div>`; return; }
+    const to = term.end < today() ? term.end : today();
+    const d = await getRange(term.start, term.end);
+    const map = Object.fromEntries(d.sessions.map(s=>[s.date,s]));
+    const due = schoolDays(term.start, to);
+    const missing = due.filter(x => !map[x]);
+    const sm = sumCounts(d.sessions);
+    const per = studentStats(d.records);
+    box.innerHTML = `
+      <section class="glass card" style="margin-bottom:14px"><div class="row wrap between"><div class="grow" style="min-width:240px"><label class="f">ภาคเรียน</label>${termSelect('ovTerm', key)}</div>
+        <a class="btn btn-p" href="#/admin/report">${ic('printer')} ออกรายงาน PDF</a></div></section>
+      <div class="kpis" style="margin-bottom:14px">
+        <div class="kpi glass"><div class="v">${d.sessions.length}<span class="small muted"> / ${due.length}</span></div><div class="l">วันที่บันทึกแล้ว</div></div>
+        <div class="kpi glass"><div class="v" style="color:var(--ok)">${f1(sm.rate)}%</div><div class="l">อัตราการปฏิบัติ (ไม่นับการลา) · ${lvBadge(sm.rate)}</div></div>
+        <div class="kpi glass"><div class="v" style="color:var(--bad)">${missing.length}</div><div class="l">วันที่ยังไม่บันทึก</div></div>
+        <div class="kpi glass"><div class="v">${students().length}</div><div class="l">นักเรียนในตารางเวร</div></div>
+      </div>
+      ${missing.length ? `<section class="glass card" style="margin-bottom:14px"><div class="card-h"><h3>${ic('alert')} วันที่ยังไม่ได้บันทึก</h3><span class="tiny muted">แตะเพื่อบันทึกแทน</span></div>
+        <div class="row wrap" style="gap:6px">${missing.map(x=>`<a class="badge s-ไม่ปฏิบัติ" style="text-decoration:none;padding:6px 10px" href="#/record?date=${x}">${DAYS_S[pd(x).getDay()]} ${thDate(x,'short')}</a>`).join('')}</div></section>` : ''}
+      <section class="glass card"><div class="card-h"><h3>${ic('users')} สรุปรายบุคคล</h3></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>เลขที่</th><th>ชื่อ-นามสกุล</th><th>วันเวร</th>${STATUSES.map(s=>`<th class="c">${s}</th>`).join('')}<th class="c">รวม</th><th style="min-width:120px">อัตราปฏิบัติ</th><th>ระดับ</th></tr></thead>
+        <tbody>${per.map(p=>`<tr><td class="c">${esc(p.no)}</td><td>${esc(p.name)}</td><td>${esc(p.day.replace('วัน',''))}</td>${STATUSES.map(s=>`<td class="c">${p.c[s]||'-'}</td>`).join('')}<td class="c"><b>${p.total}</b></td>
+          <td><div class="row" style="gap:6px"><div class="bar grow"><i style="width:${p.rate??0}%"></i></div><span class="tiny" style="width:40px">${f1(p.rate)}%</span></div></td><td>${lvBadge(p.rate)}</td></tr>`).join('')}</tbody></table></div></section>`;
+    $('#ovTerm', box).onchange = e => { key = e.target.value; draw(); };
+  };
+  await draw();
+}
+function studentStats(records){
+  const by = {};
+  students().forEach(s => by[s.id] = { id:s.id, no:s.no, name:s.name, day:s.day, c:{}, total:0 });
+  records.forEach(r => { const o = by[r.id] || (by[r.id] = { id:r.id, no:r.no, name:r.name, day:'', c:{}, total:0 }); o.c[r.status] = (o.c[r.status]||0)+1; o.total++; });
+  return Object.values(by).map(o => ({ ...o, rate: rateOf(o.c, o.total) })).sort((a,b) => (+a.no||999) - (+b.no||999));
+}
+
+/* ---- records ---- */
+async function admRecords(box){
+  let ym = S.params.m || today().slice(0,7);
+  const draw = async () => {
+    const [y,m] = ym.split('-').map(Number);
+    const first = `${y}-${p2(m)}-01`, last = ymd(new Date(y, m, 0, 12));
+    const d = await getRange(first, last, true);
+    box.innerHTML = `<section class="glass card">
+      <div class="row wrap between" style="margin-bottom:12px"><div class="row"><label class="f" style="margin:0">เดือน</label><input type="month" class="inp" id="rcM" value="${ym}" style="width:auto"></div>
+        <a class="btn btn-p" href="#/record?date=${today()}">${ic('plus')} บันทึก/บันทึกแทน</a></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>วันที่</th><th>ผู้บันทึก</th>${STATUSES.map(s=>`<th class="c">${s}</th>`).join('')}<th>ไลน์</th><th></th></tr></thead><tbody>
+      ${d.sessions.slice().reverse().map(s=>`<tr><td><a href="#/day/${s.date}" style="font-weight:700;color:var(--o700)">${esc(s.day.replace('วัน',''))} ${thDate(s.date,'short')}</a></td><td class="small">${esc(shortName(s.byName))}</td>
+        ${STATUSES.map(x=>`<td class="c">${s.counts[x]||'-'}</td>`).join('')}<td class="tiny muted" style="max-width:150px">${esc(s.line||'-')}</td>
+        <td><div class="row" style="gap:4px;justify-content:flex-end"><a class="btn btn-g btn-sm btn-icon" href="#/record?date=${s.date}" aria-label="แก้ไข">${ic('edit')}</a>
+        <button class="btn btn-line btn-sm btn-icon" data-act="resend" data-date="${s.date}" aria-label="ส่งไลน์ซ้ำ">${ic('send')}</button>
+        <button class="btn btn-d btn-sm btn-icon" data-act="delSession" data-date="${s.date}" aria-label="ลบ">${ic('trash')}</button></div></td></tr>`).join('') || `<tr><td colspan="10" class="c muted" style="padding:24px">ไม่มีบันทึกในเดือนนี้</td></tr>`}
+      </tbody></table></div></section>`;
+    $('#rcM', box).onchange = e => { ym = e.target.value; draw(); };
+  };
+  await draw();
+}
+
+/* ---- students ---- */
+async function admStudents(box){
+  const list = S.admin.students;
+  const days = DAYS.slice(1,6);
+  box.innerHTML = `<section class="glass card">
+    <div class="row wrap between" style="margin-bottom:12px"><div class="tiny muted">ทั้งหมด ${list.length} คน • หัวหน้า/รองหัวหน้ามีได้วันละ 1 คน (ระบบปรับให้อัตโนมัติ)</div>
+      <div class="row wrap"><button class="btn btn-g" data-act="importProfiles">${ic('image')} ดึงรูปโปรไฟล์จาก Drive</button><button class="btn btn-p" data-act="editStudent">${ic('plus')} เพิ่มนักเรียน</button></div></div>
+    ${days.map(d => { const t = list.filter(s=>s.day===d); return `<div style="margin-bottom:16px"><div class="ff-h" style="margin:4px 2px 8px;color:var(--o700)">${d} <span class="tiny muted">(${t.length} คน)</span></div>
+      <div class="list">${t.sort((a,b)=>({'หัวหน้าเวร':0,'รองหัวหน้าเวร':1}[a.role]??2)-({'หัวหน้าเวร':0,'รองหัวหน้าเวร':1}[b.role]??2)).map(s=>`<div class="li" style="cursor:default;${s.active?'':'opacity:.55'}">${avatar(s)}
+        <div class="grow"><div style="font-weight:600">${esc(s.name)}</div><div class="tiny muted">เลขที่ ${esc(s.no)} • ${esc(s.id)} ${s.hasPassword?'• ตั้งรหัสผ่านแล้ว':'• รหัสผ่านเริ่มต้น'}${s.active?'':' • ระงับ'}</div><div style="margin-top:3px">${roleBadge(s.role)}</div></div>
+        <button class="btn btn-g btn-sm" data-act="editStudent" data-id="${esc(s.id)}">${ic('edit')} แก้ไข</button></div>`).join('') || '<div class="tiny muted">-</div>'}</div></div>`; }).join('')}
+    ${list.filter(s=>!days.includes(s.day)).length ? `<div class="tiny" style="color:var(--bad)">มีนักเรียนที่ยังไม่ได้กำหนดวันเวร: ${list.filter(s=>!days.includes(s.day)).map(s=>esc(s.name)).join(', ')}</div>`:''}
+  </section>`;
+}
+function editStudent(id){
+  const s = S.admin.students.find(x => x.id === id) || { active: true, role: 'สมาชิก', day: 'วันจันทร์' };
+  const isNew = !id;
+  const m = modal(`<h3>${isNew?'เพิ่มนักเรียน':'แก้ไขข้อมูลนักเรียน'}</h3>
+    <form id="fSt" class="fgrid">
+      ${!isNew?`<div class="row">${avatar(s,'lg')}<div><label class="btn btn-g btn-sm">${ic('camera')} เปลี่ยนรูปโปรไฟล์<input type="file" accept="image/*" class="sr" id="stPic"></label><div class="hint">หรือใส่ชื่อไฟล์/URL ในช่องโปรไฟล์</div></div></div>`:''}
+      <div class="fgrid c3"><div><label class="f">เลขที่</label><input class="inp" name="no" value="${esc(s.no||'')}" inputmode="numeric"></div>
+        <div><label class="f">รหัสประจำตัว *</label><input class="inp" name="id" value="${esc(s.id||'')}" required inputmode="numeric"></div>
+        <div><label class="f">โปรไฟล์ (ไฟล์/URL)</label><input class="inp" name="profile" value="${esc(s.profile||'')}" placeholder="เช่น 29.png"></div></div>
+      <div><label class="f">ชื่อ-นามสกุล *</label><input class="inp" name="name" value="${esc(s.name||'')}" required></div>
+      <div class="fgrid c2"><div><label class="f">วันที่รับผิดชอบ</label><select class="inp" name="day">${DAYS.slice(1,6).map(d=>`<option ${s.day===d?'selected':''}>${d}</option>`).join('')}</select></div>
+        <div><label class="f">บทบาท</label><select class="inp" name="role">${['หัวหน้าเวร','รองหัวหน้าเวร','สมาชิก'].map(d=>`<option ${s.role===d?'selected':''}>${d}</option>`).join('')}</select></div></div>
+      <label class="switch"><input type="checkbox" name="active" ${s.active!==false?'checked':''}> เปิดใช้งาน (ปิด = ระงับ/ย้ายออก)</label>
+      <div class="foot" style="justify-content:space-between">
+        <div class="row">${!isNew?`<button type="button" class="btn btn-d btn-sm" id="stDel">${ic('trash')} ลบ</button><button type="button" class="btn btn-g btn-sm" id="stPw">${ic('key')} รีเซ็ตรหัสผ่าน</button>`:''}</div>
+        <div class="row"><button type="button" class="btn btn-g" data-close>ยกเลิก</button><button class="btn btn-p">บันทึก</button></div></div>
+    </form>`);
+  const f = $('#fSt', m.el);
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(f));
+    busy(true);
+    try{ await api('saveStudent', { student: { ...fd, active: f.active.checked, origId: id || '' } }); await refreshAdmin(); busy(false); m.close(); toast('บันทึกข้อมูลนักเรียนแล้ว'); router(); }
+    catch(err){ busy(false); toast(err.message, 'err'); }
+  };
+  if(!isNew){
+    $('#stDel', m.el).onclick = async () => { if(!await confirmBox('ลบนักเรียน', `ต้องการลบ <b>${esc(s.name)}</b> ออกจากตารางเวร? (ประวัติการทำเวรเดิมยังอยู่)`, 'ลบ')) return;
+      busy(true); try{ await api('deleteStudent', { id }); await refreshAdmin(); busy(false); m.close(); toast('ลบแล้ว'); router(); }catch(err){ busy(false); toast(err.message,'err'); } };
+    $('#stPw', m.el).onclick = async () => {
+      const pw = prompt('กำหนดรหัสผ่านใหม่ (เว้นว่าง = กลับเป็นค่าเริ่มต้น คือรหัสประจำตัว)', '');
+      if(pw === null) return;
+      busy(true); try{ await api('resetStudentPassword', { id, password: pw }); busy(false); toast('รีเซ็ตรหัสผ่านแล้ว'); }catch(err){ busy(false); toast(err.message,'err'); } };
+    $('#stPic', m.el).onchange = async e => {
+      const file = e.target.files[0]; if(!file) return;
+      busy(true, 'กำลังอัปโหลดรูปโปรไฟล์…');
+      try{ const c = await compressImage(file, 400, .85); const r = await api('uploadProfile', { id, data: c.dataUrl, mime: 'image/jpeg' }); f.profile.value = r.url; await refreshAdmin(); busy(false); toast('อัปโหลดรูปแล้ว'); }
+      catch(err){ busy(false); toast(err.message,'err'); }
+    };
+  }
+}
+async function refreshAdmin(){ S.admin = await api('adminData'); await loadBoot(true); S.rangeCache.clear(); }
+
+/* ---- terms & holidays ---- */
+async function admTerms(box){
+  const terms = S.admin.terms.slice().reverse(), hol = S.admin.holidays.slice().reverse();
+  box.innerHTML = `<div class="grid g2">
+    <section class="glass card"><div class="card-h"><h3>${ic('calendar')} ภาคเรียน / ปีการศึกษา</h3><button class="btn btn-p btn-sm" data-act="editTerm">${ic('plus')} เพิ่ม</button></div>
+      <p class="tiny muted" style="margin-top:-6px">เมื่อขึ้นปีการศึกษาใหม่ ให้เพิ่มภาคเรียนใหม่และแก้ชื่อชั้น (เช่น ม.2/9) ข้อมูลเดิมยังเก็บไว้ครบ</p>
+      <div class="list">${terms.map(t=>`<div class="li" style="cursor:default"><div class="dbox"><b>${t.sem}</b><small>${t.year}</small></div>
+        <div class="grow"><div style="font-weight:700">ภาคเรียนที่ ${t.sem}/${t.year} ${t.active?'<span class="badge s-ปฏิบัติ">ปัจจุบัน</span>':''}</div><div class="tiny muted">${thDate(t.start,'short')} – ${thDate(t.end,'short')} • ${esc(t.className||'-')}</div></div>
+        <button class="btn btn-g btn-sm btn-icon" data-act="editTerm" data-key="${t.year}/${t.sem}" aria-label="แก้ไข">${ic('edit')}</button></div>`).join('') || '<div class="empty">ยังไม่มีภาคเรียน</div>'}</div></section>
+    <section class="glass card"><div class="card-h"><h3>${ic('sun')} วันหยุด (ไม่ต้องทำเวร)</h3><button class="btn btn-p btn-sm" data-act="editHoliday">${ic('plus')} เพิ่ม</button></div>
+      <div class="list" style="max-height:520px;overflow:auto">${hol.map(h=>`<div class="li" style="cursor:default"><div class="dbox"><b>${pd(h.date).getDate()}</b><small>${TH_MS[pd(h.date).getMonth()]}</small></div>
+        <div class="grow"><div style="font-weight:600">${esc(h.name)}</div><div class="tiny muted">${thDate(h.date,'day')}</div></div>
+        <button class="btn btn-g btn-sm btn-icon" data-act="editHoliday" data-date="${h.date}" aria-label="แก้ไข">${ic('edit')}</button></div>`).join('') || '<div class="empty">ยังไม่มีวันหยุด</div>'}</div></section></div>`;
+}
+function editTerm(key){
+  const t = S.admin.terms.find(x => x.year+'/'+x.sem === key) || { year: String(new Date().getFullYear()+543), sem: '1', className: className(), active: false };
+  const m = modal(`<h3>${key?'แก้ไขภาคเรียน':'เพิ่มภาคเรียน'}</h3><form class="fgrid" id="fT">
+    <div class="fgrid c3"><div><label class="f">ปีการศึกษา (พ.ศ.)</label><input class="inp" name="year" value="${esc(t.year)}" required inputmode="numeric" maxlength="4"></div>
+    <div><label class="f">ภาคเรียน</label><select class="inp" name="sem">${['1','2','3'].map(x=>`<option ${t.sem===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    <div><label class="f">ชั้นเรียน</label><input class="inp" name="className" value="${esc(t.className||'')}" placeholder="ม.1/9"></div></div>
+    <div class="fgrid c2"><div><label class="f">วันเปิดภาคเรียน</label><input type="date" class="inp" name="start" value="${esc(t.start||'')}" required></div>
+    <div><label class="f">วันปิดภาคเรียน</label><input type="date" class="inp" name="end" value="${esc(t.end||'')}" required></div></div>
+    <label class="switch"><input type="checkbox" name="active" ${t.active?'checked':''}> ตั้งเป็นภาคเรียนปัจจุบัน</label>
+    <div class="foot" style="justify-content:space-between"><div>${key?`<button type="button" class="btn btn-d btn-sm" id="tDel">${ic('trash')} ลบ</button>`:''}</div>
+    <div class="row"><button type="button" class="btn btn-g" data-close>ยกเลิก</button><button class="btn btn-p">บันทึก</button></div></div></form>`);
+  const f = $('#fT', m.el);
+  f.onsubmit = async e => { e.preventDefault(); const fd = Object.fromEntries(new FormData(f)); busy(true);
+    try{ await api('saveTerm', { term: { ...fd, active: f.active.checked, origKey: key||'' } }); await refreshAdmin(); busy(false); m.close(); toast('บันทึกภาคเรียนแล้ว'); router(); }catch(err){ busy(false); toast(err.message,'err'); } };
+  if(key) $('#tDel', m.el).onclick = async () => { if(!await confirmBox('ลบภาคเรียน', 'ลบเฉพาะข้อมูลภาคเรียน (บันทึกเวรไม่ถูกลบ)', 'ลบ')) return; busy(true);
+    try{ await api('deleteTerm', { key }); await refreshAdmin(); busy(false); m.close(); router(); }catch(err){ busy(false); toast(err.message,'err'); } };
+}
+function editHoliday(date){
+  const h = S.admin.holidays.find(x => x.date === date) || {};
+  const m = modal(`<h3>${date?'แก้ไขวันหยุด':'เพิ่มวันหยุด'}</h3><form class="fgrid" id="fH">
+    <div><label class="f">วันที่</label><input type="date" class="inp" name="date" value="${esc(h.date||'')}" required></div>
+    <div><label class="f">ชื่อวันหยุด / กิจกรรม</label><input class="inp" name="name" value="${esc(h.name||'')}" required placeholder="เช่น วันพ่อแห่งชาติ, สอบกลางภาค"></div>
+    <div class="foot" style="justify-content:space-between"><div>${date?`<button type="button" class="btn btn-d btn-sm" id="hDel">${ic('trash')} ลบ</button>`:''}</div>
+    <div class="row"><button type="button" class="btn btn-g" data-close>ยกเลิก</button><button class="btn btn-p">บันทึก</button></div></div></form>`);
+  const f = $('#fH', m.el);
+  f.onsubmit = async e => { e.preventDefault(); busy(true);
+    try{ await api('saveHoliday', { holiday: { ...Object.fromEntries(new FormData(f)), origDate: date||'' } }); await refreshAdmin(); busy(false); m.close(); toast('บันทึกแล้ว'); router(); }catch(err){ busy(false); toast(err.message,'err'); } };
+  if(date) $('#hDel', m.el).onclick = async () => { busy(true); try{ await api('deleteHoliday', { date }); await refreshAdmin(); busy(false); m.close(); router(); }catch(err){ busy(false); toast(err.message,'err'); } };
+}
+
+/* ---- settings ---- */
+async function admSettings(box){
+  const s = S.admin.settings, L = S.admin.line;
+  const fld = (k, label, hint='', type='text') => `<div><label class="f">${label}</label><input class="inp" name="${k}" type="${type}" value="${esc(s[k]??'')}">${hint?`<div class="hint">${hint}</div>`:''}</div>`;
+  box.innerHTML = `<div class="grid g2">
+  <section class="glass card"><div class="card-h"><h3>${ic('sliders')} ข้อมูลทั่วไป</h3></div>
+    <form class="fgrid" id="fS">
+      ${fld('schoolName','ชื่อโรงเรียน')}
+      <div class="fgrid c2">${fld('className','ชั้น (ย่อ)')}${fld('classFullName','ชั้น (เต็ม ใช้ในรายงาน)')}</div>
+      <div class="fgrid c2">${fld('advisor1','ครูที่ปรึกษาคนที่ 1')}${fld('advisor2','ครูที่ปรึกษาคนที่ 2')}</div>
+      <div class="fgrid c2">${fld('signer3Name','ชื่อผู้บริหารที่ลงนามท้ายรายงาน','เว้นว่าง = เว้นจุดไว้เขียนเอง')}${fld('signer3Position','ตำแหน่งผู้บริหาร')}</div>
+      <div class="fgrid c2">${fld('province','จังหวัด')}${fld('reportFooter','ข้อความท้ายกระดาษรายงาน')}</div>
+      ${fld('profileFolderId','ID โฟลเดอร์รูปโปรไฟล์ (Google Drive)','ไฟล์ตั้งชื่อตามเลขที่ เช่น 1.png แล้วกด “ดึงรูปโปรไฟล์จาก Drive” ในแท็บนักเรียน')}
+      <div class="fgrid c2">${fld('headBackdateDays','หัวหน้าบันทึกย้อนหลังได้ (วัน)','0 = เฉพาะวันนี้','number')}
+        <div><label class="f">จำนวนรูปที่ต้องแนบ</label><select class="inp" name="requirePhotos">${['0','1','2'].map(x=>`<option ${String(s.requirePhotos)===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+      <label class="switch"><input type="checkbox" name="allowDeputy" ${String(s.allowDeputy)==='true'?'checked':''}> ให้รองหัวหน้าเวรบันทึกแทนได้</label>
+      ${fld('webUrl','URL หน้าเว็บ (GitHub Pages)','ใช้ในปุ่ม “ดูรายละเอียด” ของการ์ดไลน์ เช่น https://username.github.io/duty-m1-9/')}
+      ${fld('profileBase','โฟลเดอร์รูปโปรไฟล์','เช่น ./profiles/ (ไฟล์ 29.png จะอยู่ที่ profiles/29.png)')}
+      <div class="hr"></div>
+      <div class="ff-h" style="color:var(--o700)">${ic('bell').replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px"')} การแจ้งเตือนไลน์</div>
+      <div><label class="f">โหมดแจ้งเตือน</label><select class="inp" name="notifyMode">
+        <option value="push" ${s.notifyMode==='push'?'selected':''}>อัตโนมัติ (Push): ส่งการ์ดทันทีหลังบันทึก ใช้โควตาข้อความ</option>
+        <option value="reply" ${s.notifyMode==='reply'?'selected':''}>ฟรี (Reply): หัวหน้าเวรกดส่งคำว่า “เวรวันนี้” บอทตอบเป็นการ์ด</option>
+        <option value="off" ${s.notifyMode==='off'?'selected':''}>ปิดการแจ้งเตือน</option></select>
+        <div class="hint">LINE นับ Push 1 ครั้ง = จำนวนสมาชิกในกลุ่ม (กลุ่ม 32 คน ≈ 32 ข้อความ) แพ็กเกจฟรีมีจำกัดต่อเดือน</div></div>
+      <div class="fgrid c2"><label class="switch"><input type="checkbox" name="reminderEnabled" ${String(s.reminderEnabled)==='true'?'checked':''}> เตือนเมื่อยังไม่บันทึก</label>${fld('reminderHour','เวลาเตือน (ชั่วโมง)','','number')}</div>
+      <div class="fgrid c2"><label class="switch"><input type="checkbox" name="morningEnabled" ${String(s.morningEnabled)==='true'?'checked':''}> ประกาศทีมเวรตอนเช้า</label>${fld('morningHour','เวลาประกาศ (ชั่วโมง)','','number')}</div>
+      <div><label class="f">Channel access token</label><input class="inp" name="lineToken" type="password" placeholder="${L.hasToken?'ตั้งค่าแล้ว ('+esc(L.tokenHint)+') (เว้นว่างถ้าไม่เปลี่ยน)':'วาง token จาก LINE Developers'}" autocomplete="off"></div>
+      <div><label class="f">Group ID</label><input class="inp" name="lineGroupId" value="${esc(L.groupId)}" placeholder="Cxxxxxxxx… (ได้อัตโนมัติเมื่อเชิญบอทเข้ากลุ่ม)"></div>
+      <div class="foot"><button class="btn btn-p btn-block">${ic('check')} บันทึกการตั้งค่า</button></div>
+    </form></section>
+
+  <div class="grid" style="align-content:start">
+    <section class="glass card"><div class="card-h"><h3>${ic('send')} เชื่อมต่อ LINE</h3><button class="btn btn-line btn-sm" data-act="testLine">${ic('send')} ทดสอบส่ง</button></div>
+      <div class="small"><b>Webhook URL</b> (ใส่ใน LINE Developers):</div>
+      <div class="row" style="margin:6px 0 12px"><input class="inp" readonly value="${esc(L.webhook || CONFIG.API_URL)}" id="whUrl" style="font-size:13px"><button class="btn btn-g btn-icon" data-act="copy" data-target="whUrl" aria-label="คัดลอก">${ic('copy')}</button></div>
+      <div class="small">ผูกกลุ่มด้วยการพิมพ์ในกลุ่มไลน์: <span class="badge b-o" style="font-size:14px">ตั้งค่ากลุ่มเวร ${esc(L.bindCode)}</span></div>
+      <div class="hint">คำสั่งในกลุ่ม: เวรวันนี้ • เวรพรุ่งนี้ • เวรเมื่อวาน • สรุปเวร • ตารางเวร • เวร 2026-12-14 • ไอดีกลุ่ม</div>
+      <div class="hr"></div>
+      <div class="row wrap"><a class="btn btn-g btn-sm" href="${esc(S.admin.sheetUrl)}" target="_blank" rel="noopener">${ic('link')} Google Sheets</a>
+      ${S.admin.driveFolder?`<a class="btn btn-g btn-sm" href="${esc(S.admin.driveFolder)}" target="_blank" rel="noopener">${ic('folder')} โฟลเดอร์รูป</a>`:''}
+      <button class="btn btn-g btn-sm" data-act="clearCache">${ic('refresh')} ล้างแคช</button></div></section>
+
+    <section class="glass card"><div class="card-h"><h3>${ic('shield')} ผู้ดูแลระบบ</h3><button class="btn btn-p btn-sm" data-act="editAdmin">${ic('plus')} เพิ่ม</button></div>
+      <div class="list">${S.admin.admins.map(a=>`<div class="li" style="cursor:default">${avatar({name:a.fullName})}<div class="grow"><div style="font-weight:600">${esc(a.fullName)}</div><div class="tiny muted">${esc(a.username)} • ${esc(a.position||'')}${a.active?'':' • ระงับ'}</div></div>
+        <button class="btn btn-g btn-sm btn-icon" data-act="editAdmin" data-u="${esc(a.username)}" aria-label="แก้ไข">${ic('edit')}</button></div>`).join('')}</div>
+      <button class="btn btn-g btn-block" style="margin-top:12px" data-act="chpw">${ic('key')} เปลี่ยนรหัสผ่านของฉัน</button></section>
+  </div></div>`;
+  const f = $('#fS', box);
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const fd = Object.fromEntries(new FormData(f));
+    ['allowDeputy','reminderEnabled','morningEnabled'].forEach(k => fd[k] = f[k].checked ? 'true' : 'false');
+    const lineToken = fd.lineToken; const lineGroupId = fd.lineGroupId; delete fd.lineToken; delete fd.lineGroupId;
+    busy(true);
+    try{ await api('saveSettings', { settings: fd, lineToken, lineGroupId }); await refreshAdmin(); busy(false); toast('บันทึกการตั้งค่าแล้ว'); router(); }
+    catch(err){ busy(false); toast(err.message,'err'); }
+  };
+}
+function editAdmin(u){
+  const a = S.admin.admins.find(x => x.username === u) || { active: true, position: 'ครูที่ปรึกษา' };
+  const m = modal(`<h3>${u?'แก้ไขผู้ดูแล':'เพิ่มผู้ดูแล'}</h3><form class="fgrid" id="fA">
+    <div class="fgrid c2"><div><label class="f">username</label><input class="inp" name="username" value="${esc(a.username||'')}" required autocapitalize="off"></div>
+    <div><label class="f">รหัสผ่าน ${u?'(เว้นว่าง = ไม่เปลี่ยน)':''}</label><input class="inp" type="password" name="password" ${u?'':'required'} autocomplete="new-password"></div></div>
+    <div><label class="f">ชื่อ-นามสกุล</label><input class="inp" name="fullName" value="${esc(a.fullName||'')}" required></div>
+    <div><label class="f">ตำแหน่ง</label><input class="inp" name="position" value="${esc(a.position||'')}"></div>
+    <label class="switch"><input type="checkbox" name="active" ${a.active!==false?'checked':''}> เปิดใช้งาน</label>
+    <div class="foot" style="justify-content:space-between"><div>${u?`<button type="button" class="btn btn-d btn-sm" id="aDel">${ic('trash')} ลบ</button>`:''}</div>
+    <div class="row"><button type="button" class="btn btn-g" data-close>ยกเลิก</button><button class="btn btn-p">บันทึก</button></div></div></form>`);
+  const f = $('#fA', m.el);
+  f.onsubmit = async e => { e.preventDefault(); busy(true);
+    try{ await api('saveAdmin', { admin: { ...Object.fromEntries(new FormData(f)), active: f.active.checked, origUsername: u||'' } }); await refreshAdmin(); busy(false); m.close(); toast('บันทึกแล้ว'); router(); }catch(err){ busy(false); toast(err.message,'err'); } };
+  if(u) $('#aDel', m.el).onclick = async () => { if(!await confirmBox('ลบผู้ดูแล', `ลบ ${esc(a.fullName)}?`, 'ลบ')) return; busy(true);
+    try{ await api('deleteAdmin', { username: u }); await refreshAdmin(); busy(false); m.close(); router(); }catch(err){ busy(false); toast(err.message,'err'); } };
+}
+
+/* ---- logs ---- */
+async function admLogs(box){
+  const logs = await api('getLogs');
+  box.innerHTML = `<section class="glass card"><div class="card-h"><h3>${ic('clock')} ประวัติการใช้งาน (300 รายการล่าสุด)</h3></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th>เวลา</th><th>ผู้ใช้</th><th>การกระทำ</th><th>รายละเอียด</th></tr></thead><tbody>
+    ${logs.map(l=>`<tr><td class="tiny" style="white-space:nowrap">${esc(l.time)}</td><td class="small">${esc(l.user)}</td><td class="small"><span class="badge b-o">${esc(l.action)}</span></td><td class="tiny muted">${esc(l.detail)}</td></tr>`).join('') || '<tr><td colspan="4" class="c muted" style="padding:20px">ไม่มีข้อมูล</td></tr>'}
+    </tbody></table></div></section>`;
+}
+
+/* ======================= REPORT (PDF) ======================= */
+async function admReport(box){
+  const ct = curTerm();
+  const t = today();
+  box.innerHTML = `<div class="grid g2"><section class="glass card"><div class="card-h"><h3>${ic('printer')} สร้างรายงาน PDF</h3></div>
+    <form class="fgrid" id="fR">
+      <div><label class="f">ประเภทรายงาน</label><select class="inp" name="type">
+        <option value="summary">รายงานสรุปผลการปฏิบัติหน้าที่เวร (ฉบับสมบูรณ์)</option>
+        <option value="daily">บันทึกการปฏิบัติหน้าที่เวรรายวัน พร้อมภาพประกอบ</option>
+        <option value="student">รายงานผลการปฏิบัติหน้าที่เวรรายบุคคล</option></select></div>
+      <div id="rStu" style="display:none"><label class="f">นักเรียน</label><select class="inp" name="sid">${students().slice().sort((a,b)=>a.no-b.no).map(s=>`<option value="${esc(s.id)}">${esc(s.no)}. ${esc(s.name)}</option>`).join('')}</select></div>
+      <div><label class="f">ช่วงเวลา</label><select class="inp" name="preset">
+        <option value="term">ภาคเรียนปัจจุบัน (${esc(ct.sem||'-')}/${esc(ct.year||'-')})</option><option value="month">เดือนนี้</option><option value="week">สัปดาห์นี้</option><option value="today">วันนี้</option><option value="custom">กำหนดเอง</option></select></div>
+      <div class="fgrid c2"><div><label class="f">ตั้งแต่</label><input type="date" class="inp" name="from" value="${ct.start||t}"></div><div><label class="f">ถึง</label><input type="date" class="inp" name="to" value="${ct.end && ct.end<t?ct.end:t}"></div></div>
+      <label class="switch"><input type="checkbox" name="thai"> ใช้เลขไทย</label>
+      <label class="switch"><input type="checkbox" name="sign" checked> ช่องลงนามครูที่ปรึกษา</label>
+      <label class="switch"><input type="checkbox" name="dir" checked> ช่องลงนามผู้บริหาร</label>
+      <button class="btn btn-p btn-lg btn-block">${ic('printer')} สร้างรายงาน</button>
+    </form></section>
+    <section class="glass card"><div class="card-h"><h3>${ic('list')} การบันทึกเป็นไฟล์ PDF</h3></div>
+      <ol class="small" style="padding-left:20px;margin:0;line-height:1.9">
+        <li>กด “สร้างรายงาน” ระบบจะแสดงตัวอย่างบนกระดาษ A4</li>
+        <li>กด “พิมพ์ / บันทึก PDF” แล้วเลือกปลายทาง <b>บันทึกเป็น PDF (Save as PDF)</b></li>
+        <li>ในหน้าต่างพิมพ์ ตั้งค่า “ส่วนหัวและส่วนท้าย (Headers and footers)” เป็น <b>ปิด</b></li>
+        <li>บน iPhone/iPad: ปุ่มแชร์ → พิมพ์ → ถ่างนิ้วที่ภาพตัวอย่าง → บันทึกลงไฟล์</li></ol>
+      <div class="hr"></div>
+      <div class="tiny muted">รูปแบบ: ฟอนต์ TH SarabunIT๙ 16 พอยต์ กระดาษ A4 ระยะขอบบน 2.5 ซม. ซ้าย 3 ซม. ขวา 2 ซม. ล่าง 2 ซม. มีเลขหน้ามุมขวาบนและข้อความท้ายกระดาษ (แสดงเมื่อพิมพ์ด้วย Chrome หรือ Edge)</div></section></div>`;
+  const f = $('#fR', box);
+  const sync = () => {
+    $('#rStu', box).style.display = f.type.value==='student' ? '' : 'none';
+    const p = f.preset.value; let a = f.from.value, b = f.to.value;
+    if(p==='term'){ a = ct.start || t; b = ct.end && ct.end < t ? ct.end : t; }
+    if(p==='month'){ a = t.slice(0,8)+'01'; b = t; }
+    if(p==='week'){ const dw = pd(t).getDay(); a = addD(t, dw===0?-6:1-dw); b = t; }
+    if(p==='today'){ a = b = t; }
+    if(p!=='custom'){ f.from.value = a; f.to.value = b; }
+  };
+  f.type.onchange = sync; f.preset.onchange = sync;
+  f.from.onchange = f.to.onchange = () => f.preset.value = 'custom';
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const o = { type: f.type.value, sid: f.sid.value, from: f.from.value, to: f.to.value, thai: f.thai.checked, sign: f.sign.checked, dir: f.dir.checked };
+    if(!o.from || !o.to || o.from > o.to) return toast('ช่วงวันที่ไม่ถูกต้อง', 'err');
+    busy(true, 'กำลังรวบรวมข้อมูลรายงาน…');
+    try{ const d = await getRange(o.from, o.to, true); busy(false); await openReport(buildReport(o, d), o); }
+    catch(err){ busy(false); toast(err.message, 'err'); }
+  };
+}
+
+/* ---------------- รายงานรูปแบบวิชาการ ---------------- */
+function buildReport(o, d){
+  const set = S.boot.settings;
+  const term = termOf(o.from) || termOf(o.to) || curTerm();
+  const clsShort = term.className || set.className || 'ม.1/9';
+  const clsFull = 'ชั้น' + String(set.classFullName || clsShort).replace(/^ชั้น/, '');
+  const school = set.schoolName || 'โรงเรียนพิมานพิทยาสรรค์';
+  const prov = set.province ? ` จังหวัด${set.province}` : '';
+  const termTxt = `ภาคเรียนที่ ${term.sem||'-'} ปีการศึกษา ${term.year||'-'}`;
+  const isWholeTerm = term.start && o.from <= term.start && o.to >= (term.end < today() ? term.end : today());
+  const rangeTxt = o.from === o.to ? thDate(o.from,'day') : `ระหว่างวันที่ ${thDate(o.from)} ถึงวันที่ ${thDate(o.to)}`;
+  const map = Object.fromEntries(d.sessions.map(s=>[s.date,s]));
+  const recBy = {}; d.records.forEach(r => (recBy[r.sid] ||= []).push(r));
+  const lastDay = o.to < today() ? o.to : today();
+  const due = schoolDays(o.from, lastDay);
+  const asOf = `ข้อมูล ณ วันที่ ${thDate(today())}`;
+  const leaveOf = c => (c['ลากิจ']||0) + (c['ลาป่วย']||0);
+  const head = (title, lines) => `<div class="rp-head"><img class="logo" src="${CONFIG.LOGO}" alt=""><p class="t">${title}</p>${lines.map(l=>`<p class="t">${l}</p>`).join('')}</div>`;
+  const sigBox = (name, pos, n=45) => `<div>ลงชื่อ${'.'.repeat(n)}<br>(${name ? esc(name) : '.'.repeat(n)})<br>${esc(pos)}</div>`;
+  const signatures = () => {
+    let h = '';
+    if(o.sign) h += `<div class="sig">${sigBox(set.advisor1,'ครูที่ปรึกษา')}${sigBox(set.advisor2,'ครูที่ปรึกษา')}</div>`;
+    if(o.dir) h += `<div class="sig one">${sigBox(set.signer3Name, set.signer3Position || 'ผู้อำนวยการ' + school)}</div>`;
+    return h;
+  };
+  const criteriaTable = () => `<table class="t"><thead><tr><th style="width:35%">ระดับคุณภาพ</th><th>ร้อยละการปฏิบัติหน้าที่</th></tr></thead>
+    <tbody>${LEVELS.map(l=>`<tr><td class="c">${l[0]}</td><td class="c">${l[2]}</td></tr>`).join('')}</tbody></table>`;
+  const pages = [];
+
+  /* ===== รายงานสรุปผล ===== */
+  if(o.type === 'summary'){
+    const all = sumCounts(d.sessions);
+    const days = DAYS.slice(1,6);
+    // ทีมเวร
+    const teams = days.map(day => {
+      const tm = teamOf(day);
+      const dd = due.filter(x => dayName(x) === day);
+      const ss = d.sessions.filter(s => s.day === day);
+      const sc = sumCounts(ss);
+      return { day, head: tm[0] ? tm[0].name : '-', n: tm.length, due: dd.length, rec: ss.length, recPct: dd.length ? ss.length/dd.length*100 : null, rate: sc.rate };
+    });
+    const ranked = teams.filter(x=>x.rate!==null).slice().sort((a,b)=>b.rate-a.rate);
+    teams.forEach(x => x.rank = x.rate===null ? '-' : ranked.findIndex(y=>y.day===x.day)+1);
+    // รายบุคคล
+    const per = studentStats(d.records);
+    const groups = days.map(day => ({ day, list: per.filter(p => p.day === day) }));
+    const others = per.filter(p => !days.includes(p.day) && p.total);
+    if(others.length) groups.push({ day: 'อื่น ๆ', list: others });
+    const counted = per.filter(p => p.rate !== null);
+    const dist = LEVELS.map(l => ({ lv: l[0], crit: l[2], n: counted.filter(p => levelOf(p.rate) === l[0]).length }));
+    const full = counted.filter(p => p.rate === 100);
+    const low = counted.filter(p => p.rate < 70).sort((a,b)=>a.rate-b.rate);
+    const stRows = STATUSES.map(st => ({ st, n: all.c[st] })).sort((a,b)=>b.n-a.n);
+    const totalTimes = all.total;
+    const noRec = due.filter(x => !map[x]);
+    const absent = all.c['ขาด'] + all.c['ไม่ปฏิบัติ'];
+
+    // ข้อความแปลผล
+    const p2txt = totalTimes ? `จากตารางพบว่า นักเรียนได้รับมอบหมายให้ปฏิบัติหน้าที่เวรรวมทั้งสิ้น ${totalTimes} ครั้ง ส่วนใหญ่${stRows[0].st==='ปฏิบัติ'?'ปฏิบัติหน้าที่':'มีสถานะ'+stRows[0].st} จำนวน ${stRows[0].n} ครั้ง คิดเป็นร้อยละ ${f2(stRows[0].n/totalTimes*100)}${stRows[1]&&stRows[1].n?` รองลงมาคือ ${stRows[1].st} จำนวน ${stRows[1].n} ครั้ง (ร้อยละ ${f2(stRows[1].n/totalTimes*100)})`:''}${stRows[2]&&stRows[2].n?` และ${stRows[2].st} จำนวน ${stRows[2].n} ครั้ง (ร้อยละ ${f2(stRows[2].n/totalTimes*100)})`:''} เมื่อคำนวณร้อยละการปฏิบัติหน้าที่โดยไม่นับการลา พบว่าภาพรวมอยู่ในระดับ${levelOf(all.rate)} (ร้อยละ ${f2(all.rate)})` : 'ยังไม่มีข้อมูลการบันทึกในช่วงเวลาดังกล่าว';
+    const p3txt = ranked.length ? `จากตารางพบว่า ทีมเวร${ranked[0].day}มีร้อยละการปฏิบัติหน้าที่สูงสุด (ร้อยละ ${f2(ranked[0].rate)})${ranked.length>1?` รองลงมาคือทีมเวร${ranked[1].day} (ร้อยละ ${f2(ranked[1].rate)})`:''}${ranked.length>2?` และทีมเวร${ranked[ranked.length-1].day}มีร้อยละการปฏิบัติหน้าที่ต่ำสุด (ร้อยละ ${f2(ranked[ranked.length-1].rate)})`:''} ส่วนการบันทึกผลของหัวหน้าเวร มีการบันทึก ${d.sessions.length} วัน จากวันทำการ ${due.length} วัน คิดเป็นร้อยละ ${f2(due.length?d.sessions.length/due.length*100:0)}` : 'ยังไม่มีข้อมูลเพียงพอสำหรับการเปรียบเทียบ';
+    const p5txt = counted.length ? `จากตารางพบว่า นักเรียนส่วนใหญ่มีผลการปฏิบัติหน้าที่อยู่ในระดับ${dist.slice().sort((a,b)=>b.n-a.n)[0].lv} นักเรียนที่มีผลการปฏิบัติหน้าที่ระดับ “ดีเลิศ” ขึ้นไป มีจำนวน ${dist[0].n+dist[1].n} คน คิดเป็นร้อยละ ${f2((dist[0].n+dist[1].n)/counted.length*100)} ของนักเรียนที่มีข้อมูลทั้งหมด` : '';
+
+    const nameList = arr => arr.map(p => `${esc(p.name)} (ร้อยละ ${f2(p.rate)})`);
+    const strengths = [];
+    if(all.rate !== null) strengths.push(`ภาพรวมการปฏิบัติหน้าที่เวรอยู่ในระดับ${levelOf(all.rate)} (ร้อยละ ${f2(all.rate)})`);
+    if(ranked.length) strengths.push(`ทีมเวร${ranked[0].day} มีร้อยละการปฏิบัติหน้าที่สูงสุด (ร้อยละ ${f2(ranked[0].rate)}) โดยมี ${esc(ranked[0].head)} เป็นหัวหน้าเวร`);
+    if(full.length) strengths.push(`นักเรียนที่ปฏิบัติหน้าที่ครบทุกครั้ง จำนวน ${full.length} คน คิดเป็นร้อยละ ${f2(full.length/counted.length*100)} ของนักเรียนที่มีข้อมูล`);
+    const issues = [];
+    if(low.length) issues.push(`นักเรียนที่มีร้อยละการปฏิบัติหน้าที่ต่ำกว่าร้อยละ 70.00 จำนวน ${low.length} คน ได้แก่ ${nameList(low).join(', ')}`);
+    if(absent) issues.push(`มีการขาดหรือไม่ปฏิบัติหน้าที่รวม ${absent} ครั้ง คิดเป็นร้อยละ ${f2(totalTimes?absent/totalTimes*100:0)} ของจำนวนครั้งทั้งหมด`);
+    if(noRec.length) issues.push(`วันทำการที่ไม่มีการบันทึกผล จำนวน ${noRec.length} วัน ได้แก่ ${noRec.map(x=>thDate(x,'short')).join(', ')}`);
+    if(!issues.length) issues.push('ไม่พบประเด็นที่ต้องพัฒนาเป็นพิเศษในช่วงเวลาดังกล่าว');
+    const sugg = [];
+    if(low.length || absent) sugg.push('ครูที่ปรึกษาควรติดตาม พูดคุย และให้คำแนะนำนักเรียนที่ปฏิบัติหน้าที่ต่ำกว่าเกณฑ์เป็นรายบุคคล และประสานผู้ปกครองในกรณีที่ขาดซ้ำ');
+    if(noRec.length) sugg.push('ควรกำกับให้หัวหน้าเวรบันทึกผลทุกวัน และมอบหมายให้รองหัวหน้าเวรบันทึกแทนในวันที่หัวหน้าเวรไม่มาเรียน');
+    sugg.push('ควรชื่นชมและเสริมแรงทางบวกแก่นักเรียนและทีมเวรที่ปฏิบัติหน้าที่ได้ดี เช่น ประกาศชมเชยหน้าชั้นเรียนหรือในกิจกรรมโฮมรูม');
+    sugg.push('ควรนำผลการบันทึกไปใช้ประกอบการประเมินคุณลักษณะอันพึงประสงค์ ด้านมีจิตสาธารณะ และการประเมินกิจกรรมพัฒนาผู้เรียน');
+
+    pages.push(`
+      ${head('รายงานสรุปผลการปฏิบัติหน้าที่เวรทำความสะอาดห้องเรียน', [clsFull, `${school}${prov} ${termTxt}`])}
+      ${isWholeTerm ? '' : `<p class="c">${rangeTxt}</p>`}
+
+      <div class="sec">ตอนที่ 1 ข้อมูลทั่วไป</div>
+      <p class="kv"><b>ขอบเขตการรายงาน</b> ${clsFull} ${termTxt} ${rangeTxt}</p>
+      <p class="kv"><b>จำนวนนักเรียน</b> ${students().length} คน&emsp;<b>จำนวนทีมเวร</b> 5 ทีม (วันจันทร์ถึงวันศุกร์)&emsp;<b>วันทำการ</b> ${due.length} วัน&emsp;<b>วันที่มีการบันทึก</b> ${d.sessions.length} วัน</p>
+      <p class="kv"><b>เครื่องมือ</b> ระบบบันทึกการปฏิบัติหน้าที่เวรออนไลน์ โดยหัวหน้าเวรประจำวันเป็นผู้บันทึกสถานะของสมาชิก 6 ลักษณะ ได้แก่ ปฏิบัติ ไม่ปฏิบัติ ขาด ลากิจ ลาป่วย และอื่น ๆ พร้อมแนบภาพถ่ายเป็นหลักฐานวันละ 2 ภาพ</p>
+      <p class="kv"><b>สถิติที่ใช้</b> ความถี่และร้อยละ โดยร้อยละการปฏิบัติหน้าที่ = จำนวนครั้งที่ปฏิบัติ × 100 ÷ (จำนวนครั้งที่ได้รับมอบหมาย − จำนวนครั้งที่ลากิจและลาป่วย)</p>
+      <p class="cap">เกณฑ์การแปลผลระดับคุณภาพ</p>
+      ${criteriaTable()}
+
+      <div class="sec">ตอนที่ 2 ผลการปฏิบัติหน้าที่ภาพรวม จำแนกตามสถานะ</div>
+      <table class="t"><thead><tr><th style="width:1.2cm">ที่</th><th>สถานะการปฏิบัติหน้าที่</th><th style="width:3.2cm">จำนวน (ครั้ง)</th><th style="width:2.6cm">ร้อยละ</th></tr></thead>
+      <tbody>${STATUSES.map((st,i)=>`<tr><td class="c">${i+1}</td><td>${st}</td><td class="c">${all.c[st]}</td><td class="c">${f2(totalTimes?all.c[st]/totalTimes*100:0)}</td></tr>`).join('')}
+      <tr class="sum"><td colspan="2" class="r">รวม</td><td class="c">${totalTimes}</td><td class="c">100.00</td></tr>
+      <tr class="sum"><td colspan="2" class="r">ร้อยละการปฏิบัติหน้าที่ (ไม่นับการลา)</td><td colspan="2" class="c">${f2(all.rate)} (${levelOf(all.rate)})</td></tr></tbody></table>
+      <p class="para">${p2txt}</p>
+
+      <div class="sec">ตอนที่ 3 ผลการปฏิบัติหน้าที่จำแนกตามทีมเวร</div>
+      <table class="t"><thead><tr><th style="width:1cm">ที่</th><th>ทีมเวร / หัวหน้าเวร</th><th style="width:1.5cm">สมาชิก (คน)</th><th style="width:1.7cm">วันทำการ</th><th style="width:1.6cm">บันทึก (วัน)</th><th style="width:1.9cm">ร้อยละ การปฏิบัติ</th><th style="width:2cm">ระดับ</th><th style="width:1.3cm">อันดับ</th></tr></thead>
+      <tbody>${teams.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${x.day}<br>${esc(x.head)}</td><td class="c">${x.n}</td><td class="c">${x.due}</td><td class="c">${x.rec}</td><td class="c">${f2(x.rate)}</td><td class="c">${levelOf(x.rate)}</td><td class="c">${x.rank}</td></tr>`).join('')}
+      <tr class="sum"><td colspan="2" class="r">ภาพรวม</td><td class="c">${teams.reduce((a,x)=>a+x.n,0)}</td><td class="c">${due.length}</td><td class="c">${d.sessions.length}</td><td class="c">${f2(all.rate)}</td><td class="c">${levelOf(all.rate)}</td><td class="c">-</td></tr></tbody></table>
+      <p class="para">${p3txt}</p>
+
+      <div class="sec">ตอนที่ 4 ผลการปฏิบัติหน้าที่รายบุคคล</div>
+      <table class="t"><thead><tr><th style="width:1cm">เลขที่</th><th>ชื่อ - สกุล</th><th style="width:1.15cm">ปฏิบัติ</th><th style="width:1.15cm">ไม่ ปฏิบัติ</th><th style="width:.95cm">ขาด</th><th style="width:.95cm">ลา</th><th style="width:1cm">อื่น ๆ</th><th style="width:.95cm">รวม</th><th style="width:1.4cm">ร้อยละ</th><th style="width:2cm">ระดับ</th></tr></thead>
+      <tbody>${groups.map(g => `<tr class="grp"><td colspan="10">ทีมเวร${g.day==='อื่น ๆ'?'อื่น ๆ (ไม่อยู่ในตารางเวรปัจจุบัน)':g.day}</td></tr>` + g.list.map(p=>`<tr><td class="c">${esc(p.no)}</td><td>${esc(p.name)}</td><td class="c">${p.c['ปฏิบัติ']||0}</td><td class="c">${p.c['ไม่ปฏิบัติ']||0}</td><td class="c">${p.c['ขาด']||0}</td><td class="c">${leaveOf(p.c)}</td><td class="c">${p.c['อื่น ๆ']||0}</td><td class="c">${p.total}</td><td class="c">${f2(p.rate)}</td><td class="c">${p.total?levelOf(p.rate):'-'}</td></tr>`).join('')).join('')}
+      <tr class="sum"><td colspan="2" class="r">ภาพรวม</td><td class="c">${all.c['ปฏิบัติ']}</td><td class="c">${all.c['ไม่ปฏิบัติ']}</td><td class="c">${all.c['ขาด']}</td><td class="c">${leaveOf(all.c)}</td><td class="c">${all.c['อื่น ๆ']}</td><td class="c">${all.total}</td><td class="c">${f2(all.rate)}</td><td class="c">${levelOf(all.rate)}</td></tr></tbody></table>
+      <p>หมายเหตุ: ลา หมายถึง ลากิจและลาป่วยรวมกัน ร้อยละคำนวณโดยไม่นำจำนวนครั้งที่ลามาคิด</p>
+
+      <div class="sec">ตอนที่ 5 การกระจายของระดับคุณภาพ</div>
+      <table class="t"><thead><tr><th>ระดับคุณภาพ</th><th>เกณฑ์</th><th style="width:3.4cm">จำนวนนักเรียน (คน)</th><th style="width:2.4cm">ร้อยละ</th></tr></thead>
+      <tbody>${dist.map(x=>`<tr><td class="c">${x.lv}</td><td class="c">${x.crit}</td><td class="c">${x.n}</td><td class="c">${f2(counted.length?x.n/counted.length*100:0)}</td></tr>`).join('')}
+      <tr class="sum"><td colspan="2" class="r">รวม</td><td class="c">${counted.length}</td><td class="c">${counted.length?'100.00':'0.00'}</td></tr></tbody></table>
+      ${p5txt ? `<p class="para">${p5txt}</p>` : ''}
+
+      <div class="sec">ตอนที่ 6 บันทึกการปฏิบัติหน้าที่รายวัน</div>
+      <table class="t"><thead><tr><th style="width:1cm">ที่</th><th style="width:3.6cm">วัน เดือน ปี</th><th>ผู้บันทึก</th><th style="width:2.1cm">ปฏิบัติ / สมาชิก</th><th style="width:1.1cm">ลา</th><th style="width:1.6cm">ร้อยละ</th><th style="width:2cm">ระดับ</th></tr></thead>
+      <tbody>${due.concat(d.sessions.map(s=>s.date)).filter((x,i,a)=>a.indexOf(x)===i).sort().map((x,i)=>{ const s = map[x];
+        return `<tr><td class="c">${i+1}</td><td>${dayName(x).replace('วัน','')} ${thDate(x,'short')}</td>${s?`<td>${esc(s.byName)}</td><td class="c">${s.counts['ปฏิบัติ']} / ${s.total}</td><td class="c">${leaveOf(s.counts)}</td><td class="c">${f2(rateOf(s.counts,s.total))}</td><td class="c">${levelOf(rateOf(s.counts,s.total))}</td>`:`<td colspan="5" class="c">ไม่มีการบันทึกผล</td>`}</tr>`; }).join('') || '<tr><td colspan="7" class="c">ไม่มีข้อมูล</td></tr>'}</tbody></table>
+
+      <div class="sec">ตอนที่ 7 สรุปผลและข้อเสนอแนะ</div>
+      <p class="sub">1. สรุปผล</p>
+      <p class="para">ผลการปฏิบัติหน้าที่เวรทำความสะอาดห้องเรียน${clsFull} ${school} ${termTxt} ${rangeTxt} มีวันทำการ ${due.length} วัน หัวหน้าเวรบันทึกผล ${d.sessions.length} วัน (ร้อยละ ${f2(due.length?d.sessions.length/due.length*100:0)}) นักเรียนปฏิบัติหน้าที่ ${all.c['ปฏิบัติ']} ครั้ง จาก ${all.total} ครั้ง ร้อยละการปฏิบัติหน้าที่ภาพรวม (ไม่นับการลา) เท่ากับ ${f2(all.rate)} อยู่ในระดับ${levelOf(all.rate)}</p>
+      <p class="sub">2. จุดเด่น</p><ul class="bl">${strengths.map(x=>`<li>${x}</li>`).join('') || '<li>-</li>'}</ul>
+      <p class="sub">3. ประเด็นที่ควรพัฒนา</p><ul class="bl">${issues.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <p class="sub">4. ข้อเสนอแนะเพื่อการพัฒนา</p><ul class="bl">${sugg.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <p class="sub">5. ข้อเสนอแนะเพิ่มเติมของครูที่ปรึกษา</p><div class="dots"></div><div class="dots"></div><div class="dots"></div>
+      <p class="asof">${asOf}</p>
+      ${signatures()}`);
+  }
+
+  /* ===== รายวันพร้อมภาพ ===== */
+  if(o.type === 'daily'){
+    if(!d.sessions.length) pages.push(`${head('บันทึกการปฏิบัติหน้าที่เวรทำความสะอาดห้องเรียน', [clsFull, `${school}${prov}`])}<p class="c">${rangeTxt}</p><p class="c" style="margin-top:20pt">ไม่มีข้อมูลการบันทึกในช่วงเวลาดังกล่าว</p>`);
+    d.sessions.forEach(s => {
+      const recs = recBy[s.sid] || [];
+      const r = rateOf(s.counts, s.total);
+      const byAdmin = String(s.byId).startsWith('admin:');
+      pages.push(`
+        ${head('บันทึกการปฏิบัติหน้าที่เวรทำความสะอาดห้องเรียน', [clsFull, `${school}${prov}`, `${thDate(s.date,'day')} ภาคเรียนที่ ${esc(s.sem)} ปีการศึกษา ${esc(s.year)}`])}
+        <div class="sec">ตอนที่ 1 ผลการปฏิบัติหน้าที่ของสมาชิกเวร</div>
+        <table class="t"><thead><tr><th style="width:1cm">ที่</th><th style="width:1.3cm">เลขที่</th><th>ชื่อ - สกุล</th><th style="width:2.7cm">หน้าที่</th><th style="width:2.2cm">ผลการปฏิบัติ</th><th style="width:3.3cm">หมายเหตุ</th></tr></thead>
+        <tbody>${recs.map((x,i)=>`<tr><td class="c">${i+1}</td><td class="c">${esc(x.no)}</td><td>${esc(x.name)}</td><td class="c">${esc(x.role||'สมาชิก')}</td><td class="c">${esc(x.status)}</td><td>${esc(x.remark)}</td></tr>`).join('')}
+        <tr class="sum"><td colspan="3" class="r">ร้อยละการปฏิบัติหน้าที่ (ไม่นับการลา)</td><td colspan="3" class="c">${f2(r)} (${levelOf(r)})</td></tr></tbody></table>
+        <p class="para">สรุป สมาชิกเวรทั้งหมด ${s.total} คน ปฏิบัติหน้าที่ ${s.counts['ปฏิบัติ']} คน ไม่ปฏิบัติ ${s.counts['ไม่ปฏิบัติ']} คน ขาด ${s.counts['ขาด']} คน ลากิจ ${s.counts['ลากิจ']} คน ลาป่วย ${s.counts['ลาป่วย']} คน และอื่น ๆ ${s.counts['อื่น ๆ']} คน${s.note?` หมายเหตุเพิ่มเติม: ${esc(s.note)}`:''}</p>
+        <div class="sec">ตอนที่ 2 ภาพถ่ายประกอบการปฏิบัติหน้าที่</div>
+        <div class="photo2">${[s.photo1,s.photo2].map((p,i)=>`<div>${p?`<img src="${esc(photoUrl(p,1000))}" data-id="${esc(p)}" onerror="photoFallback(this)" alt="">`:'<div style="height:5.8cm;border:.5pt solid #8EA2C0"></div>'}<p class="pc">ภาพที่ ${i+1}</p></div>`).join('')}</div>
+        <p class="asof">บันทึกเมื่อ ${thDate(String(s.updated).slice(0,10))} เวลา ${String(s.updated).slice(11,16)} น.</p>
+        <div class="sig ${o.sign?'three':'one'}">${sigBox(s.byName, byAdmin?'ผู้บันทึก':'หัวหน้าเวร', o.sign?26:45)}${o.sign?sigBox(set.advisor1,'ครูที่ปรึกษา',26)+sigBox(set.advisor2,'ครูที่ปรึกษา',26):''}</div>`);
+    });
+  }
+
+  /* ===== รายบุคคล ===== */
+  if(o.type === 'student'){
+    const st = students().find(s => s.id === o.sid) || {};
+    const recs = d.records.filter(r => r.id === o.sid).sort((a,b)=>a.date<b.date?-1:1);
+    const c = {}; STATUSES.forEach(s=>c[s]=0); recs.forEach(r=>c[r.status]++);
+    const r = rateOf(c, recs.length);
+    const myDue = due.filter(x => dayName(x) === st.day).length;
+    pages.push(`
+      ${head('รายงานผลการปฏิบัติหน้าที่เวรทำความสะอาดรายบุคคล', [clsFull, `${school}${prov} ${termTxt}`])}
+      ${isWholeTerm ? '' : `<p class="c">${rangeTxt}</p>`}
+      <div class="sec">ตอนที่ 1 ข้อมูลนักเรียน</div>
+      <p class="kv"><b>ชื่อ - สกุล</b> ${esc(st.name)}&emsp;<b>เลขที่</b> ${esc(st.no)}&emsp;<b>เลขประจำตัวนักเรียน</b> ${esc(st.id)}</p>
+      <p class="kv"><b>ทีมเวร</b> ${esc(st.day)}&emsp;<b>หน้าที่</b> ${esc(st.role)}&emsp;<b>วันเวรในช่วงเวลา</b> ${myDue} วัน&emsp;<b>มีผลบันทึก</b> ${recs.length} ครั้ง</p>
+      <div class="sec">ตอนที่ 2 สรุปผลการปฏิบัติหน้าที่</div>
+      <table class="t"><thead><tr>${STATUSES.map(s=>`<th>${s}</th>`).join('')}<th>รวม</th><th>ร้อยละ</th><th>ระดับ</th></tr></thead>
+      <tbody><tr>${STATUSES.map(s=>`<td class="c">${c[s]}</td>`).join('')}<td class="c">${recs.length}</td><td class="c">${f2(r)}</td><td class="c">${levelOf(r)}</td></tr></tbody></table>
+      <p class="para">${recs.length ? `จากตารางพบว่า ${esc(st.name)} ได้รับมอบหมายให้ปฏิบัติหน้าที่เวร ${recs.length} ครั้ง ปฏิบัติหน้าที่ ${c['ปฏิบัติ']} ครั้ง${c['ลากิจ']+c['ลาป่วย']?` ลา ${c['ลากิจ']+c['ลาป่วย']} ครั้ง`:''}${c['ขาด']+c['ไม่ปฏิบัติ']?` ขาดหรือไม่ปฏิบัติ ${c['ขาด']+c['ไม่ปฏิบัติ']} ครั้ง`:''} คิดเป็นร้อยละการปฏิบัติหน้าที่ ${f2(r)} อยู่ในระดับ${levelOf(r)}` : 'ยังไม่มีผลการบันทึกในช่วงเวลาดังกล่าว'}</p>
+      <div class="sec">ตอนที่ 3 รายละเอียดการปฏิบัติหน้าที่รายวัน</div>
+      <table class="t"><thead><tr><th style="width:1cm">ที่</th><th style="width:6cm">วัน เดือน ปี</th><th style="width:2.8cm">ผลการปฏิบัติ</th><th>หมายเหตุ</th></tr></thead>
+      <tbody>${recs.map((x,i)=>`<tr><td class="c">${i+1}</td><td>${dayName(x.date)}ที่ ${thDate(x.date)}</td><td class="c">${esc(x.status)}</td><td>${esc(x.remark)}</td></tr>`).join('') || '<tr><td colspan="4" class="c">ไม่มีข้อมูล</td></tr>'}</tbody></table>
+      <div class="sec">ตอนที่ 4 ความคิดเห็นของครูที่ปรึกษา</div>
+      <div class="dots"></div><div class="dots"></div><div class="dots"></div>
+      <p class="asof">${asOf}</p>
+      ${signatures()}`);
+  }
+  return pages.map((p,i) => `<div class="rp-page rp ${i?'pb':''}"><span class="scr-no">หน้าที่ ${i+1}</span>${p}</div>`).join('');
+}
+
+async function openReport(html, o){
+  const root = $('#print-root');
+  const set = S.boot.settings;
+  const footer = String(set.reportFooter || `ครูที่ปรึกษา${className()} ${set.schoolName||''}`).replace(/["\\]/g, '');
+  let ps = $('#pageStyle'); if(!ps){ ps = document.createElement('style'); ps.id = 'pageStyle'; document.head.appendChild(ps); }
+  const fontStack = `'SarabunIT9','TH SarabunIT๙','TH Sarabun New','SarabunAlt',sans-serif`;
+  ps.textContent = `@page{size:A4;margin:2.5cm 2cm 2cm 3cm;
+    @top-right{content:"หน้าที่ " counter(page${o.thai?', thai':''});font-family:${fontStack};font-size:16pt;vertical-align:bottom;padding-bottom:.4cm}
+    @bottom-center{content:"${o.thai?thNum(footer):footer}";font-family:${fontStack};font-size:14pt;color:#333;vertical-align:top;padding-top:.3cm}}`;
+  root.innerHTML = `<div class="pv-bar"><button class="btn btn-w btn-sm" id="pvClose">${ic('x')} ปิด</button><span class="t">ตัวอย่างรายงาน A4 <span class="pv-hint">(เลขหน้าและท้ายกระดาษแสดงเมื่อพิมพ์)</span></span>
+    <button class="btn btn-p btn-sm" id="pvPrint">${ic('printer')} พิมพ์ / บันทึก PDF</button></div><div class="rp-zoom">${html}</div>`;
+  if(o.thai){ const w = document.createTreeWalker($('.rp-zoom', root), NodeFilter.SHOW_TEXT); let n; while((n = w.nextNode())) n.nodeValue = thNum(n.nodeValue); }
+  const fit = () => root.style.setProperty('--z', Math.min(1, (innerWidth - 16) / 794));
+  fit(); addEventListener('resize', fit);
+  document.body.classList.add('preview');
+  $('#pvClose').onclick = () => { document.body.classList.remove('preview'); root.innerHTML = ''; removeEventListener('resize', fit); };
+  $('#pvPrint').onclick = async () => {
+    busy(true, 'กำลังเตรียมเอกสาร…');
+    await Promise.race([Promise.all([document.fonts.ready, ...$$('img', root).map(img => img.complete ? 0 : new Promise(r => { img.onload = img.onerror = r; }))]), new Promise(r=>setTimeout(r, 8000))]);
+    busy(false);
+    window.print();
+  };
+}
+
+/* ======================= GLOBAL ACTIONS ======================= */
+const ACT = {
+  account: () => {
+    const u = S.auth?.user; if(!u) return;
+    const me = students().find(s => s.id === u.id) || u;
+    const m = modal(`<div class="row" style="gap:14px;margin-bottom:14px">${avatar(me,'lg')}<div class="grow"><div class="ff-h" style="font-size:18px">${esc(me.name)}</div>
+      <div class="small muted">เลขที่ ${esc(me.no||'-')} · รหัส ${esc(me.id)}</div><div class="small muted">เวร${esc(String(me.day||'').replace('วัน',''))} · ${esc(me.role||'')}</div></div></div>
+      <div class="list"><button class="btn btn-g btn-block" data-act="chpw">${ic('key')} เปลี่ยนรหัสผ่าน</button>
+      <button class="btn btn-d btn-block" data-act="logout">${ic('logout')} ออกจากระบบ</button></div>`);
+    m.el.addEventListener('click', e => { if(e.target.closest('[data-act]')) m.close(); });
+  },
+  logout: () => logout(),
+  chpw: () => changePassword(),
+  editStudent: el => editStudent(el.dataset.id),
+  editTerm: el => editTerm(el.dataset.key),
+  editHoliday: el => editHoliday(el.dataset.date),
+  editAdmin: el => editAdmin(el.dataset.u),
+  copy: el => { const i = $('#'+el.dataset.target); navigator.clipboard?.writeText(i.value).then(()=>toast('คัดลอกแล้ว')).catch(()=>{ i.select(); document.execCommand('copy'); toast('คัดลอกแล้ว'); }); },
+  testLine: async () => { busy(true, 'กำลังส่งข้อความทดสอบ…'); try{ await api('testLine'); busy(false); toast('ส่งการ์ดทดสอบเข้ากลุ่มแล้ว'); }catch(e){ busy(false); toast(e.message,'err',6000); } },
+  importProfiles: async () => {
+    if(!await confirmBox('ดึงรูปโปรไฟล์จาก Google Drive', 'ระบบจะจับคู่ไฟล์ในโฟลเดอร์รูปโปรไฟล์ (ชื่อไฟล์ตามเลขที่ เช่น 1.png) กับเลขที่ของนักเรียน แล้วบันทึกลิงก์ลงชีตให้อัตโนมัติ', 'เริ่มดึงรูป', false)) return;
+    busy(true, 'กำลังดึงรูปโปรไฟล์…');
+    try{ const r = await api('importProfiles', {}, { timeout: 180000 }); await refreshAdmin(); busy(false);
+      toast(`จับคู่รูปได้ ${r.matched} คน จากไฟล์ ${r.files} ไฟล์${r.missing.length?` (ไม่พบรูปเลขที่ ${r.missing.join(', ')})`:''}`, r.missing.length?'info':'ok', 6000); router(); }
+    catch(e){ busy(false); toast(e.message,'err',6000); }
+  },
+  clearCache: async () => { busy(true); try{ await api('clearCache'); await loadBoot(true); S.rangeCache.clear(); busy(false); toast('ล้างแคชแล้ว'); }catch(e){ busy(false); toast(e.message,'err'); } },
+  resend: async el => { if(!await confirmBox('ส่งการ์ดเข้าไลน์อีกครั้ง', `ส่งการ์ดผลการทำเวรวันที่ ${thDate(el.dataset.date)} เข้ากลุ่ม (ใช้โควตาข้อความ)`, 'ส่ง', false)) return;
+    busy(true, 'กำลังส่ง…'); try{ await api('resendLine', { date: el.dataset.date }); busy(false); toast('ส่งการ์ดแล้ว'); S.rangeCache.clear(); }catch(e){ busy(false); toast(e.message,'err',6000); } },
+  delSession: async el => { if(!await confirmBox('ลบบันทึกเวร', `ลบบันทึกวันที่ <b>${thDate(el.dataset.date)}</b> พร้อมรูปภาพ? การลบไม่สามารถย้อนกลับได้`, 'ลบถาวร')) return;
+    busy(true); try{ await api('deleteSession', { date: el.dataset.date }); busy(false); S.rangeCache.clear(); toast('ลบแล้ว'); router(); }catch(e){ busy(false); toast(e.message,'err'); } }
+};
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if(el && ACT[el.dataset.act]){ e.preventDefault(); ACT[el.dataset.act](el, e); } });
+
+/* ======================= DEMO BACKEND (เมื่อยังไม่ตั้งค่า API_URL) ======================= */
+const Demo = (() => {
+  const CSV = `29,22751,เด็กหญิงอูมีย์อัยดา สาดีน,วันจันทร์|21,22743,เด็กหญิงนุรฮาน่า วาดี,วันจันทร์|15,22737,เด็กหญิงเขมินทรา แซ่เงา,วันจันทร์|16,22738,เด็กหญิงณดา กฤติยาสกุล,วันจันทร์|9,22731,เด็กชายนนทชา รัตนมนตรี,วันจันทร์|8,22730,เด็กชายณัฐรัฐ สงคง,วันจันทร์|19,22741,เด็กหญิงธัญรดา จุลวรรณา,วันอังคาร|14,22736,เด็กชายเรืองศักดิ์ พุ่มพฤกษา,วันอังคาร|5,22727,เด็กชายชนาวิทย์ ชูทอง,วันอังคาร|24,22746,เด็กหญิงพัชราพร สิริภัทรพล,วันอังคาร|17,22739,เด็กหญิงณัฐณิชา เจ๊ะง๊ะ,วันอังคาร|4,22726,เด็กชายกิตติกวิน แซะอามา,วันอังคาร|12,22734,เด็กชายภูดิศ หมาดโท่ง,วันพุธ|18,22740,เด็กหญิงณัฐวศา ปะจู,วันพุธ|30,22752,เด็กหญิงไอรินญดา กองบก,วันพุธ|6,22728,เด็กชายชลชาติ ดุกสุขแก้ว,วันพุธ|10,22732,เด็กชายพงศภัค ฟองศรี,วันพุธ|13,22735,เด็กชายภูติณห์ จันทสุวรรณ,วันพุธ|28,22750,เด็กหญิงอิซดิยาร์ หมันหมาด,วันพฤหัสบดี|23,22745,เด็กหญิงปริชญา อรรถสุผล,วันพฤหัสบดี|20,22742,เด็กหญิงนีลนารา คาวิจิตร,วันพฤหัสบดี|11,22733,เด็กชายฟาริส คุ้มบ้าน,วันพฤหัสบดี|2,22724,เด็กชายกฤตคุณ นาวิเศษ,วันพฤหัสบดี|7,22729,เด็กชายนัฐนันท์ พรมจันทร์,วันพฤหัสบดี|22,22744,เด็กหญิงปฐมา หลีกั้ง,วันศุกร์|26,22748,เด็กหญิงศศิภัทร เกษมสุข,วันศุกร์|25,22747,เด็กหญิงวาสิตา ทุ่งหว้า,วันศุกร์|3,22725,เด็กชายก้องกฤษ คณะแนม,วันศุกร์|27,22749,เด็กหญิงสุชาวดี ชาติรัญ,วันศุกร์|1,22723,เด็กชายกรวินทร์ธินันท์ ทองสีสัน,วันศุกร์`;
+  const cnt = {};
+  const db = {
+    students: CSV.split('|').map(l => { const [no,id,name,day] = l.split(','); cnt[day] = (cnt[day]||0)+1; return { profile:'', no, id, name, day, role: cnt[day]===1?'หัวหน้าเวร':cnt[day]===2?'รองหัวหน้าเวร':'สมาชิก', active:true, hasPassword:false }; }),
+    settings: { schoolName:'โรงเรียนพิมานพิทยาสรรค์', className:'ม.1/9', classFullName:'มัธยมศึกษาปีที่ 1/9', advisor1:'นายณัฐวุฒิ  โตะแปเราะ', advisor2:'นางสาวธนันณัฏฐ์  ชูหะรัญ', signer3Name:'', signer3Position:'ผู้อำนวยการโรงเรียนพิมานพิทยาสรรค์', province:'สตูล', reportFooter:'ครูที่ปรึกษาชั้นมัธยมศึกษาปีที่ 1/9 โรงเรียนพิมานพิทยาสรรค์', profileFolderId:'13gd3Jne2YqMGaVeITfAuW0ePobATc4zz',
+      notifyMode:'push', allowDeputy:'true', headBackdateDays:'0', requirePhotos:'2', webUrl:'', profileBase:'./profiles/', reminderEnabled:'false', reminderHour:'16', morningEnabled:'false', morningHour:'7' },
+    terms: [{ year:'2569', sem:'1', start:'2026-05-15', end:'2026-10-09', className:'ม.1/9', active:false }, { year:'2569', sem:'2', start:'2026-11-02', end:'2027-03-31', className:'ม.1/9', active:true }],
+    holidays: [{ date:'2026-12-07', name:'ชดเชยวันพ่อแห่งชาติ' }, { date:'2026-12-10', name:'วันรัฐธรรมนูญ' }],
+    admins: [{ username:'nattawut', fullName:'นายณัฐวุฒิ  โตะแปเราะ', position:'ครูที่ปรึกษา', active:true }, { username:'thanannat', fullName:'นางสาวธนันณัฏฐ์  ชูหะรัญ', position:'ครูที่ปรึกษา', active:true }],
+    sessions: [], records: [], tokens: {}
+  };
+  const svgPhoto = (n, hue) => 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hue},90%,70%)"/><stop offset="1" stop-color="hsl(${hue+25},85%,50%)"/></linearGradient></defs><rect width="800" height="600" fill="url(#g)"/><rect x="120" y="330" width="560" height="160" rx="18" fill="rgba(255,255,255,.35)"/><rect x="200" y="140" width="400" height="170" rx="14" fill="rgba(255,255,255,.5)"/><text x="400" y="560" font-size="34" text-anchor="middle" fill="#fff" font-family="sans-serif">ภาพตัวอย่าง ${n}</text></svg>`);
+  const T = bkkToday();
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const team = day => { const r={'หัวหน้าเวร':0,'รองหัวหน้าเวร':1,'สมาชิก':2}; return db.students.filter(s=>s.day===day&&s.active).sort((a,b)=>r[a.role]-r[b.role]); };
+  const save = (date, recs, by, p1, p2, note) => {
+    const sid = 'S'+date.replace(/-/g,''); const t = db.terms.find(x=>x.start<=date&&date<=x.end) || db.terms[1];
+    db.sessions = db.sessions.filter(s=>s.sid!==sid); db.records = db.records.filter(r=>r.sid!==sid);
+    const counts = {}; STATUSES.forEach(s=>counts[s]=0); recs.forEach(r=>counts[r.status]++);
+    const ses = { sid, date, day: dayName(date), year:t.year, sem:t.sem, className:t.className, byId:by.id, byName:by.name, photo1:p1, photo2:p2, note:note||'', counts, total:recs.length, line: db.settings.notifyMode==='push'?'ส่งแล้ว (สาธิต)':'', created: date+' 15:40:00', updated: (date===T? T+' '+new Date().toTimeString().slice(0,8) : date+' 15:40:00') };
+    db.sessions.push(ses); db.sessions.sort((a,b)=>a.date<b.date?-1:1);
+    recs.forEach(r => { const st = db.students.find(s=>s.id===r.id); db.records.push({ sid, date, year:t.year, sem:t.sem, no:st.no, id:st.id, name:st.name, role:st.role, status:r.status, remark:r.remark||'' }); });
+    return { ...ses, records: db.records.filter(r=>r.sid===sid) };
+  };
+  // ข้อมูลตัวอย่างย้อนหลัง
+  for(let d='2026-11-02'; d<T; d=addD(d,1)){
+    if(isWeekend(d) || db.holidays.some(h=>h.date===d) || rnd() < .08) continue;
+    const tm = team(dayName(d));
+    save(d, tm.map(s => { const x = rnd(); return { id:s.id, status: x<.84?'ปฏิบัติ':x<.9?'ลาป่วย':x<.94?'ลากิจ':x<.97?'ขาด':'ไม่ปฏิบัติ' }; }), tm[0], svgPhoto(1, 20+rnd()*20|0), svgPhoto(2, 25+rnd()*20|0), rnd()<.3?'ทำความสะอาดพื้นและกระดาน เช็ดหน้าต่าง':'');
+  }
+  const auth = t => db.tokens[t];
+  const need = (p, admin) => { const a = auth(p.token); if(!a) throw new Error('SESSION_EXPIRED: กรุณาเข้าสู่ระบบใหม่'); if(admin && a.type!=='admin') throw new Error('เฉพาะผู้ดูแลระบบ'); return a; };
+  const tok = u => { const k = Math.random().toString(36).slice(2); db.tokens[k] = u; return k; };
+  const H = {
+    bootstrap: () => ({ settings: db.settings, students: db.students, terms: db.terms, holidays: db.holidays, statuses: STATUSES, today: T, term: db.terms.find(x=>x.start<=T&&T<=x.end)||db.terms[1], serverTime: new Date().toISOString() }),
+    getRange: p => { const s = db.sessions.filter(x=>x.date>=p.from&&x.date<=p.to); const ids = new Set(s.map(x=>x.sid)); return { sessions: s, records: db.records.filter(r=>ids.has(r.sid)) }; },
+    studentLogin: p => { const s = db.students.find(x=>x.id===p.id); if(!s) throw new Error('ไม่พบรหัสประจำตัวนักเรียนนี้'); if(p.password!==s.id) throw new Error('รหัสผ่านไม่ถูกต้อง'); const u = { type:'student', id:s.id, name:s.name, day:s.day, role:s.role }; return { token: tok(u), user: u, mustChange: true }; },
+    adminLogin: p => { const a = db.admins.find(x=>x.username===p.username); if(!a || p.password!=='ps19@2569') throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'); const u = { type:'admin', id:a.username, name:a.fullName }; return { token: tok(u), user: u }; },
+    logout: () => true,
+    changePassword: p => { need(p); return true; },
+    submitDuty: p => { const a = need(p); const date = p.date||T; const tm = team(dayName(date)); const old = db.sessions.find(s=>s.date===date);
+      const ph = [0,1].map(i => p.photos[i]?.data || (p.photos[i]?.keep ? old?.['photo'+(i+1)] : ''));
+      const duty = save(date, p.records, a, ph[0], ph[1], p.note); return { duty, line: { mode: db.settings.notifyMode, sent: db.settings.notifyMode==='push' } }; },
+    adminData: p => { need(p, true); return { students: db.students, terms: db.terms, holidays: db.holidays, settings: db.settings, admins: db.admins, line: { hasToken:false, tokenHint:'', groupId:'', bindCode:'482913', webhook:'https://script.google.com/macros/s/…/exec' }, sheetUrl:'https://docs.google.com/spreadsheets/d/13DTihm_A1dzFNnCtJTQ8X0xyWy43yV4pcDJ8J30R0Q8/edit', driveFolder:'' }; },
+    saveStudent: p => { need(p,true); const s = p.student; const i = db.students.findIndex(x=>x.id===s.origId); const o = { ...s, hasPassword:false }; delete o.origId;
+      if(o.role!=='สมาชิก') db.students.forEach(x=>{ if(x.day===o.day && x.role===o.role && x.id!==s.origId) x.role='สมาชิก'; });
+      i>=0 ? db.students[i] = { ...db.students[i], ...o } : db.students.push(o); return true; },
+    deleteStudent: p => { need(p,true); db.students = db.students.filter(x=>x.id!==p.id); return true; },
+    resetStudentPassword: p => { need(p,true); return true; },
+    uploadProfile: p => { need(p,true); const s = db.students.find(x=>x.id===p.id); s.profile = p.data; return { url: p.data }; },
+    saveTerm: p => { need(p,true); const t = p.term; if(t.active) db.terms.forEach(x=>x.active=false); const i = db.terms.findIndex(x=>x.year+'/'+x.sem===t.origKey); const o={...t}; delete o.origKey; i>=0? db.terms[i]=o : db.terms.push(o); db.terms.sort((a,b)=>a.start<b.start?-1:1); return true; },
+    deleteTerm: p => { need(p,true); db.terms = db.terms.filter(x=>x.year+'/'+x.sem!==p.key); return true; },
+    saveHoliday: p => { need(p,true); db.holidays = db.holidays.filter(x=>x.date!==(p.holiday.origDate||p.holiday.date)); db.holidays.push({ date:p.holiday.date, name:p.holiday.name }); db.holidays.sort((a,b)=>a.date<b.date?-1:1); return true; },
+    deleteHoliday: p => { need(p,true); db.holidays = db.holidays.filter(x=>x.date!==p.date); return true; },
+    saveSettings: p => { need(p,true); Object.assign(db.settings, p.settings); return true; },
+    saveAdmin: p => { need(p,true); const a = p.admin; const i = db.admins.findIndex(x=>x.username===a.origUsername); const o = { username:a.username, fullName:a.fullName, position:a.position, active:a.active }; i>=0? db.admins[i]=o : db.admins.push(o); return true; },
+    deleteAdmin: p => { need(p,true); db.admins = db.admins.filter(x=>x.username!==p.username); return true; },
+    deleteSession: p => { need(p,true); const sid = 'S'+p.date.replace(/-/g,''); db.sessions = db.sessions.filter(s=>s.sid!==sid); db.records = db.records.filter(r=>r.sid!==sid); return true; },
+    resendLine: p => { need(p,true); return { sent:true }; },
+    testLine: p => { need(p,true); throw new Error('โหมดสาธิต: ยังไม่ได้เชื่อมต่อ LINE'); },
+    getLogs: p => { need(p,true); return [{ time: T+' 08:00:00', user:'nattawut', action:'adminLogin', detail:'(สาธิต)' }]; },
+    importProfiles: p => { need(p,true); return { matched: 0, files: 0, missing: [] }; },
+    clearCache: () => true
+  };
+  return { handle(action, p){ const f = H[action]; if(!f) throw new Error('ไม่รู้จักคำสั่ง '+action);
+    try{ return JSON.parse(JSON.stringify(f(p))); }catch(e){ if(/SESSION_EXPIRED/.test(e.message)){ setAuth(null); throw new Error('หมดเวลาการเข้าสู่ระบบ กรุณาเข้าสู่ระบบใหม่'); } throw e; } } };
+})();
+
+/* ======================= INIT ======================= */
+(async function init(){
+  hydrateIcons();
+  if(DEMO){ const f = document.createElement('div'); f.className='demo-flag'; f.textContent='โหมดสาธิต'; document.body.appendChild(f); setAuth(null); }
+  renderUser();
+  if(S.boot) applyBrand();
+  try{
+    if(S.boot && !DEMO){ loadBoot().catch(()=>{}); }
+    else { $('#app').innerHTML = `<div class="page">${skeleton()}</div>`; await loadBoot(); }
+  }catch(e){
+    $('#app').innerHTML = `<div class="glass card empty">${ic('alert')}<h3>เชื่อมต่อระบบไม่ได้</h3><p class="muted">${esc(e.message)}</p><button class="btn btn-p" onclick="location.reload()">${ic('refresh')} ลองใหม่</button></div>`;
+    return;
+  }
+  // ตรวจ token ที่ค้างไว้
+  if(S.auth && !DEMO) api('me', {}, { retry: 0 }).catch(() => setAuth(null));
+  addEventListener('hashchange', router);
+  router();
+  // รีเฟรชข้อมูลเมื่อกลับมาที่แท็บ
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && S.boot && S.boot.today !== bkkToday()){ loadBoot().then(()=>{ S.rangeCache.clear(); router(); }).catch(()=>{}); } });
+})();
+</script>
+</body>
+</html>
