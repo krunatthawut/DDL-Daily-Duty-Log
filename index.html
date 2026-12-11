@@ -84,7 +84,7 @@ svg[viewBox="0 0 24 24"]{width:20px;height:20px;flex:0 0 auto}
 .topbar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;border-radius:22px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;flex:1}
 .brand img{width:44px;height:48px;object-fit:contain;filter:drop-shadow(0 2px 4px rgba(90,25,0,.35))}
-.brand b{display:block;font-family:Prompt;font-size:16px;color:#fff;line-height:1.2;text-shadow:0 1px 2px rgba(120,30,0,.35)}
+.brand b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Prompt;font-size:16px;color:#fff;line-height:1.2;text-shadow:0 1px 2px rgba(120,30,0,.35)}
 .brand small{display:block;font-size:12px;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .userchip{display:flex;align-items:center;gap:8px;padding:5px 6px 5px 12px;border-radius:99px;font-size:13px;color:#fff;max-width:52vw}
 .userchip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -343,7 +343,111 @@ table.tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
 .empty svg{width:42px;height:42px;color:var(--o400);margin:0 auto 8px}
 .demo-flag{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:60;font-size:11px;padding:3px 9px;border-radius:99px;background:#7C2D12;color:#fff;opacity:.85;pointer-events:none}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bg i{animation:none}}
+
+/* ======================= v1.2: mascot / popup / effects ======================= */
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.ring{transition:--p 1.2s var(--ease)}
+.mascot{display:block;overflow:visible;flex:0 0 auto}
+.mascot .m-body{transform-origin:60px 130px;animation:mBob 2.8s ease-in-out infinite}
+.mascot .m-arm-r{transform-origin:92px 96px;animation:mWave 1.5s ease-in-out infinite}
+.mascot .m-arm-l{transform-origin:28px 96px}
+.mascot.m-happy .m-arm-l{animation:mWave2 1.5s ease-in-out infinite .2s}
+.mascot.m-sleep .m-arm-r,.mascot.m-sad .m-arm-r{animation:none}
+.mascot.m-sleep .m-body{animation-duration:4.5s}
+.mascot .m-eyes{transform-origin:60px 88px;animation:mBlink 4.2s infinite}
+.mascot .m-spark path{transform-box:fill-box;transform-origin:center;animation:mTw 2.2s ease-in-out infinite}
+.mascot .m-spark path:nth-child(2){animation-delay:.7s}.mascot .m-spark path:nth-child(3){animation-delay:1.4s}
+.mascot .m-z text{animation:mZ 2.4s ease-in-out infinite}.mascot .m-z text:nth-child(2){animation-delay:.8s}
+@keyframes mBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes mWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-24deg)}}
+@keyframes mWave2{0%,100%{transform:rotate(0)}50%{transform:rotate(20deg)}}
+@keyframes mBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes mTw{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1) rotate(20deg)}}
+@keyframes mZ{0%{opacity:0;transform:translate(0,0)}40%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
+.speech{position:relative;display:inline-block;background:#fff;color:var(--ink);border-radius:16px;padding:8px 12px;font-size:13.5px;font-weight:600;box-shadow:var(--sh-sm);line-height:1.35}
+.speech::after{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:#fff;border-left:0}
+.hero-row{display:flex;align-items:center;gap:8px}
+.hero-row .mascot{margin:-6px -6px -10px 0}
+.hero-say{font-size:13px;font-weight:600;color:var(--o700);margin-top:2px}
+/* soap bubbles */
+.bg .bub{position:absolute;bottom:-80px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.18) 18%,rgba(255,255,255,.06) 60%,rgba(255,255,255,.22) 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),inset -4px -6px 12px rgba(255,200,120,.25);animation:bubUp linear infinite;will-change:transform}
+@keyframes bubUp{0%{transform:translate(0,0) scale(.8);opacity:0}10%{opacity:1}50%{transform:translate(24px,-55vh) scale(1)}100%{transform:translate(-10px,-115vh) scale(1.05);opacity:0}}
+/* stagger entrance */
+.page .list>*,.page .team>*,.page .week>*,.page .kpis>*,.page .tbl tbody tr{animation:rise .55s var(--ease) both}
+.page .list>*:nth-child(2),.page .team>*:nth-child(2),.page .week>*:nth-child(2),.page .kpis>*:nth-child(2),.page .tbl tbody tr:nth-child(2){animation-delay:.04s}
+.page .list>*:nth-child(3),.page .team>*:nth-child(3),.page .week>*:nth-child(3),.page .kpis>*:nth-child(3),.page .tbl tbody tr:nth-child(3){animation-delay:.08s}
+.page .list>*:nth-child(4),.page .team>*:nth-child(4),.page .week>*:nth-child(4),.page .kpis>*:nth-child(4),.page .tbl tbody tr:nth-child(4){animation-delay:.12s}
+.page .list>*:nth-child(5),.page .team>*:nth-child(5),.page .week>*:nth-child(5),.page .tbl tbody tr:nth-child(5){animation-delay:.16s}
+.page .list>*:nth-child(n+6),.page .team>*:nth-child(n+6),.page .tbl tbody tr:nth-child(n+6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.glass.card,.hero{transition:transform .35s var(--ease),box-shadow .35s}
+@media(hover:hover){.li:hover .av{transform:scale(1.06) rotate(-3deg)}.av{transition:transform .3s var(--spring)}}
+/* popup */
+.pop-ov{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;background:rgba(60,20,0,.28);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);animation:fade .2s both}
+.pop-ov.out{animation:fadeOut .2s both}
+@keyframes fadeOut{to{opacity:0}}
+.pop{width:min(360px,100%);text-align:center;padding:22px 20px 18px;border-radius:28px;background:linear-gradient(170deg,#fff,#FFF6EE);box-shadow:var(--sh-lg);animation:popBounce .5s var(--spring) both;position:relative;overflow:hidden}
+.pop-ov.out .pop{animation:popOut .2s ease both}
+@keyframes popBounce{from{transform:scale(.7) translateY(20px);opacity:0}}
+@keyframes popOut{to{transform:scale(.9);opacity:0}}
+.pop::before{content:"";position:absolute;left:-30%;right:-30%;top:-60%;height:120%;background:radial-gradient(closest-side,rgba(255,170,80,.28),transparent);pointer-events:none}
+.pop-error::before{background:radial-gradient(closest-side,rgba(239,68,68,.18),transparent)}
+.pop-art{display:flex;justify-content:center;margin-bottom:6px;position:relative}
+.pop h3{font-size:19px;margin:4px 0 4px;position:relative}
+.pop p{margin:0 0 4px;color:var(--ink2);font-size:14.5px;position:relative;white-space:pre-line}
+.pop .btn{margin-top:12px}
+.pop-ic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#22C55E,#15803D)}
+.pop-error .pop-ic{background:linear-gradient(180deg,#F87171,#DC2626)}
+.pop-ic svg{width:38px;height:38px}
+.pop-timer{height:4px;border-radius:4px;background:rgba(255,106,0,.15);margin-top:14px;overflow:hidden}
+.pop-timer i{display:block;height:100%;background:linear-gradient(90deg,#FF5A00,#FFB347);animation:shrink linear forwards;transform-origin:left}
+@keyframes shrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.burst-b{position:fixed;z-index:131;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,#fff 0 10%,rgba(255,255,255,.25) 30%,rgba(255,180,90,.18) 70%,rgba(255,255,255,.55));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+/* login */
+.login-card{max-width:440px;margin:6px auto;padding:24px 22px 22px;text-align:center;overflow:visible}
+.login-top{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:6px}
+.login-logo{width:64px;height:auto;filter:drop-shadow(0 6px 12px rgba(150,50,0,.25))}
+.inp-ic{position:relative}.inp-ic>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--o600);pointer-events:none}
+.inp-ic .inp{padding-left:42px}.inp-ic .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;border-radius:10px;cursor:pointer;color:var(--ink3);display:grid;place-items:center}
+.login-card form{text-align:left;margin-top:14px}
+.role-tags{display:flex;gap:6px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+/* submit card (bottom of form) */
+.submit-card{margin-top:16px;padding:16px}
+.submit-card .prog{flex-direction:row;justify-content:center;gap:18px;margin-bottom:12px;padding:0}
+/* announcement */
+.ann{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;margin-bottom:14px;background:rgba(255,255,255,.9);box-shadow:var(--sh-md);border-left:5px solid #3B82F6}
+.ann.warn{border-left-color:#F59E0B}.ann.success{border-left-color:#16A34A}
+.ann .ann-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#60A5FA,#2563EB);flex:0 0 auto}
+.ann.warn .ann-ic{background:linear-gradient(180deg,#FBBF24,#D97706)}.ann.success .ann-ic{background:linear-gradient(180deg,#4ADE80,#16A34A)}
+.ann .ann-ic svg{width:20px;height:20px}
+/* missing table */
+.daychip{display:inline-block;min-width:54px;text-align:center;padding:3px 10px;border-radius:99px;font-weight:700;font-size:13px}
+.dc-1{background:#FEF9C3;color:#854D0E}.dc-2{background:#FCE7F3;color:#9D174D}.dc-3{background:#DCFCE7;color:#166534}.dc-4{background:#FFEDD5;color:#9A3412}.dc-5{background:#DBEAFE;color:#1E40AF}
+table.miss td{vertical-align:middle}
+.all-done{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.all-done h3{font-size:18px;color:var(--ok)}
+/* theme presets */
+body[data-theme="red"]{--hue:-25deg;--o300:#FCA5A5;--o400:#F87171;--o500:#EF4444;--o600:#DC2626;--o700:#B91C1C;--o100:#FEE2E2}
+body[data-theme="pink"]{--hue:-55deg;--o300:#F9A8D4;--o400:#F472B6;--o500:#EC4899;--o600:#DB2777;--o700:#BE185D;--o100:#FCE7F3}
+body[data-theme="purple"]{--hue:-115deg;--o300:#C4B5FD;--o400:#A78BFA;--o500:#8B5CF6;--o600:#7C3AED;--o700:#6D28D9;--o100:#EDE9FE}
+body[data-theme="blue"]{--hue:-168deg;--o300:#93C5FD;--o400:#60A5FA;--o500:#3B82F6;--o600:#2563EB;--o700:#1D4ED8;--o100:#DBEAFE}
+body[data-theme="teal"]{--hue:148deg;--o300:#5EEAD4;--o400:#2DD4BF;--o500:#14B8A6;--o600:#0D9488;--o700:#0F766E;--o100:#CCFBF1}
+body[data-theme="green"]{--hue:117deg;--o300:#86EFAC;--o400:#4ADE80;--o500:#22C55E;--o600:#16A34A;--o700:#15803D;--o100:#DCFCE7}
+body[data-theme]:not([data-theme="orange"]) :is(.bg i,.bg,.btn-p,.nav a.fab,.ring,.bar i,.slot .ph-ic,.st-pend .ic,.tabs.light .tab.on,.switch input:checked,.av:not(:has(img)),.pop-timer i,.mascot .m-band){filter:hue-rotate(var(--hue))}
+body[data-theme]:not([data-theme="orange"]) .bg i{filter:blur(60px) hue-rotate(var(--hue))}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches label{cursor:pointer}.swatches input{position:absolute;opacity:0}
+.swatches span{display:block;width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(0,0,0,.12);transition:transform .2s var(--spring)}
+.swatches input:checked+span{transform:scale(1.12);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--o500)}
+.tool{text-decoration:none;color:inherit;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.66);box-shadow:var(--sh-sm);width:100%;border:0;cursor:pointer;text-align:left;transition:transform .2s var(--spring),background .2s}
+.tool:hover{background:#fff}.tool:active{transform:scale(.98)}
+.tool .ti{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#FF9A3C,#FF5A00);flex:0 0 auto}
+.tool .ti svg{width:22px;height:22px}.tool b{display:block;font-family:Prompt;font-size:15px}.tool small{display:block;color:var(--ink2);font-size:12.5px}
+.tool.danger .ti{background:linear-gradient(180deg,#F87171,#DC2626)}.tool.blue .ti{background:linear-gradient(180deg,#60A5FA,#2563EB)}.tool.green .ti{background:linear-gradient(180deg,#4ADE80,#16A34A)}
+.maint{max-width:480px;margin:20px auto;text-align:center;padding:26px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.bg i,.bg .bub,.mascot *{animation:none!important}}
 
 /* ======================= REPORT / PRINT ======================= */
 #print-root{display:none}
@@ -400,7 +504,7 @@ body.preview #print-root{display:block;position:fixed;inset:0;z-index:120;overfl
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><span class="bub" style="left:8%;width:34px;height:34px;animation-duration:19s;animation-delay:-2s"></span><span class="bub" style="left:22%;width:18px;height:18px;animation-duration:14s;animation-delay:-9s"></span><span class="bub" style="left:46%;width:46px;height:46px;animation-duration:24s;animation-delay:-14s"></span><span class="bub" style="left:67%;width:22px;height:22px;animation-duration:16s;animation-delay:-5s"></span><span class="bub" style="left:84%;width:38px;height:38px;animation-duration:21s;animation-delay:-11s"></span><span class="bub" style="left:93%;width:14px;height:14px;animation-duration:12s;animation-delay:-3s"></span></div>
 
 <header class="topbar">
   <div class="in glass-dark">
@@ -419,7 +523,7 @@ body.preview #print-root{display:block;position:fixed;inset:0;z-index:120;overfl
   <a href="#/roster" data-r="roster"><svg data-i="users"></svg>ตารางเวร</a>
   <a href="#/record" data-r="record" class="fab" aria-label="บันทึกเวร"><svg data-i="pen"></svg>บันทึก</a>
   <a href="#/history" data-r="history"><svg data-i="calendar"></svg>ประวัติ</a>
-  <a href="#/admin" data-r="admin"><svg data-i="shield"></svg>ครู</a>
+  <a href="#/login" data-r="login" id="navSlot"><svg data-i="user"></svg>เข้าสู่ระบบ</a>
 </nav>
 
 <div class="toasts" id="toasts" role="status"></div>
@@ -470,7 +574,13 @@ const ICONS = {
   alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
   edit:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
-  download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'
+  download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+  eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  upload:'<path d="M12 21V9M7 14l5-5 5 5M5 3h14"/>',
+  database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  megaphone:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a5 5 0 0 1 0 8M18 5a9 9 0 0 1 0 14"/>',
+  wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+  shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'
 };
 const ic = (n, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||''}</svg>`;
 function hydrateIcons(root=document){ root.querySelectorAll('svg[data-i]').forEach(s=>{ s.outerHTML = ic(s.dataset.i); }); }
@@ -543,8 +653,87 @@ function roleBadge(role){
   return '';
 }
 
+
+/* ======================= MASCOT "น้องกวาด" (ออกแบบเอง) ======================= */
+function mascot(mood='happy', size=110, cls=''){
+  if(String(S.boot?.settings?.mascotEnabled) === 'false') return '';
+  const E = {
+    happy:`<g class="m-eyes"><ellipse cx="48" cy="88" rx="4.4" ry="5.4" fill="#3B1D06"/><ellipse cx="72" cy="88" rx="4.4" ry="5.4" fill="#3B1D06"/><circle cx="49.6" cy="86" r="1.6" fill="#fff"/><circle cx="73.6" cy="86" r="1.6" fill="#fff"/></g><path d="M52 98 Q60 107 68 98 Z" fill="#E2553B" stroke="#3B1D06" stroke-width="2.4" stroke-linejoin="round"/>`,
+    wink:`<path d="M43.5 88.5 q4.5 -4 9 0" stroke="#3B1D06" stroke-width="2.8" fill="none" stroke-linecap="round"/><g class="m-eyes"><ellipse cx="72" cy="88" rx="4.4" ry="5.4" fill="#3B1D06"/><circle cx="73.6" cy="86" r="1.6" fill="#fff"/></g><path d="M53 98 Q60 104 67 98" stroke="#3B1D06" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+    sad:`<g class="m-eyes"><ellipse cx="48" cy="89" rx="4" ry="4.8" fill="#3B1D06"/><ellipse cx="72" cy="89" rx="4" ry="4.8" fill="#3B1D06"/></g><path d="M43 80 l8 3M77 80 l-8 3" stroke="#3B1D06" stroke-width="2.4" stroke-linecap="round"/><path d="M53 103 Q60 97 67 103" stroke="#3B1D06" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M78 92 q3 6 0 8 q-3 -2 0 -8z" fill="#60A5FA"/>`,
+    wow:`<g class="m-eyes"><circle cx="48" cy="87" r="5.4" fill="#fff" stroke="#3B1D06" stroke-width="2"/><circle cx="72" cy="87" r="5.4" fill="#fff" stroke="#3B1D06" stroke-width="2"/><circle cx="48" cy="88" r="2.6" fill="#3B1D06"/><circle cx="72" cy="88" r="2.6" fill="#3B1D06"/></g><ellipse cx="60" cy="101" rx="4.2" ry="5" fill="#7A2E12"/>`,
+    sleep:`<path d="M43.5 88 q4.5 4 9 0M67.5 88 q4.5 4 9 0" stroke="#3B1D06" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M55 100 q5 3 10 0" stroke="#3B1D06" stroke-width="2.4" fill="none" stroke-linecap="round"/><g class="m-z" fill="#fff" font-family="Prompt,sans-serif" font-weight="700"><text x="88" y="56" font-size="14">z</text><text x="98" y="42" font-size="11">z</text></g>`
+  };
+  return `<svg class="mascot m-${mood} ${cls}" viewBox="0 0 120 140" width="${size}" height="${Math.round(size*140/120)}" aria-hidden="true">
+    <defs><linearGradient id="mgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE68A"/><stop offset="1" stop-color="#FFB52E"/></linearGradient>
+    <linearGradient id="mgS" x1="0" x2="1"><stop offset="0" stop-color="#E0A466"/><stop offset="1" stop-color="#B9773A"/></linearGradient></defs>
+    <ellipse cx="60" cy="135" rx="30" ry="4" fill="#5A2200" opacity=".14"/>
+    <g class="m-body">
+      <rect x="55" y="4" width="10" height="56" rx="5" fill="url(#mgS)"/><rect x="57" y="8" width="3" height="44" rx="1.5" fill="#F3C48C" opacity=".7"/>
+      <g class="m-band"><rect x="43" y="52" width="34" height="13" rx="6.5" fill="#FF6A00"/><rect x="45" y="53.5" width="30" height="4" rx="2" fill="#FFA45C"/></g>
+      <path d="M40 63 H80 Q96 92 100 124 Q60 133 20 124 Q24 92 40 63Z" fill="url(#mgB)" stroke="#E8961C" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M44 68 Q40 84 36 96" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45" fill="none"/>
+      <g stroke="#E8961C" stroke-width="1.8" stroke-linecap="round" opacity=".75"><path d="M33 112 L30 126"/><path d="M46 115 L45 129"/><path d="M60 116 V130"/><path d="M74 115 L75 129"/><path d="M87 112 L90 126"/></g>
+      <ellipse cx="39" cy="98" rx="6" ry="3.6" fill="#FF7E6B" opacity=".5"/><ellipse cx="81" cy="98" rx="6" ry="3.6" fill="#FF7E6B" opacity=".5"/>
+      ${E[mood] || E.happy}
+      <g class="m-arm-l"><path d="M29 97 Q15 95 12 82" stroke="#E8961C" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="12" cy="79" r="5.6" fill="#FFD45C" stroke="#E8961C" stroke-width="2"/></g>
+      <g class="m-arm-r"><path d="M91 97 Q105 95 108 82" stroke="#E8961C" stroke-width="4.5" fill="none" stroke-linecap="round"/><circle cx="108" cy="79" r="5.6" fill="#FFD45C" stroke="#E8961C" stroke-width="2"/></g>
+    </g>
+    <g class="m-spark" fill="#fff"><path d="M18 34 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/><path d="M100 26 l1.6 4 4 1.6 -4 1.6 -1.6 4 -1.6 -4 -4 -1.6 4 -1.6z"/><path d="M104 60 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2z"/></g>
+  </svg>`;
+}
+const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function bubbleBurst(){
+  if(reduceMotion()) return;
+  for(let i=0;i<16;i++){
+    const b = document.createElement('i'); b.className = 'burst-b';
+    const sz = 10 + Math.random()*26, a = Math.random()*Math.PI*2, d = 90 + Math.random()*170;
+    Object.assign(b.style, { width:sz+'px', height:sz+'px', left:'calc(50% - '+sz/2+'px)', top:'42%', transition:'transform 1.3s cubic-bezier(.22,1,.36,1), opacity 1.3s ease-in' });
+    document.body.appendChild(b);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{ b.style.transform = `translate(${Math.cos(a)*d}px, ${Math.sin(a)*d - 90}px) scale(${.6+Math.random()*.8})`; b.style.opacity = 0; }));
+    setTimeout(()=>b.remove(), 1400);
+  }
+}
+/** ป็อปอัปแจ้งผลการดำเนินการ: type = success | error | warn | info */
+function pop({ type='success', title='', text='', timer } = {}){
+  const mood = { success:'happy', error:'sad', warn:'wow', info:'wink' }[type] || 'happy';
+  const auto = timer ?? (type === 'success' ? 1800 : 0);
+  const el = document.createElement('div'); el.className = 'pop-ov';
+  const art = mascot(mood, 92) || `<div class="pop-ic">${ic(type==='error'?'x':type==='success'?'check':'alert')}</div>`;
+  el.innerHTML = `<div class="pop pop-${type}" role="alertdialog" aria-modal="true"><div class="pop-art">${art}</div>
+    <h3>${esc(title)}</h3>${text?`<p>${esc(text)}</p>`:''}
+    ${auto ? `<div class="pop-timer"><i style="animation-duration:${auto}ms"></i></div>` : `<button class="btn btn-p btn-block" type="button">ตกลง</button>`}</div>`;
+  let done = false;
+  const close = () => { if(done) return; done = true; el.classList.add('out'); setTimeout(()=>el.remove(), 210); document.removeEventListener('keydown', onKey); };
+  const onKey = e => { if(e.key === 'Escape' || e.key === 'Enter') close(); };
+  el.addEventListener('click', e => { if(e.target === el || e.target.closest('button')) close(); });
+  document.addEventListener('keydown', onKey);
+  document.body.appendChild(el);
+  const b = el.querySelector('button'); if(b) b.focus();
+  if(auto) setTimeout(close, auto);
+  if(type === 'success') bubbleBurst();
+  return close;
+}
+function animateNums(root){
+  if(reduceMotion()) return;
+  root.querySelectorAll('.ring').forEach(r => { const v = r.style.getPropertyValue('--p'); r.style.setProperty('--p', 0); requestAnimationFrame(()=>requestAnimationFrame(()=>r.style.setProperty('--p', v))); });
+  root.querySelectorAll('.kpi .v, .ringwrap .lbl > div, .count').forEach(el => {
+    const tn = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue)); if(!tn) return;
+    const m = tn.nodeValue.match(/^(\s*)(\d+(?:\.\d+)?)(.*)$/s); if(!m) return;
+    const target = parseFloat(m[2]), dec = (m[2].split('.')[1]||'').length, t0 = performance.now(), dur = 900;
+    const step = now => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      tn.nodeValue = m[1] + (target * e).toFixed(dec) + m[3]; if(k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
 /* ======================= TOAST / MODAL / BUSY ======================= */
-function toast(msg, type='ok', ms=3200){
+function toast(msg, type='ok', ms){
+  if(type === 'err') return pop({ type:'error', title:'ทำรายการไม่สำเร็จ', text: msg });
+  if(type === 'warn') return pop({ type:'warn', title:'โปรดตรวจสอบ', text: msg });
+  return pop({ type:'success', title: msg, timer: ms || 1700 });
+}
+function toastSmall(msg, type='ok', ms=3200){
   const el = document.createElement('div');
   el.className = 'toast ' + type;
   el.innerHTML = ic(type==='ok'?'check':type==='err'?'alert':'bell') + `<span>${esc(msg)}</span>`;
@@ -661,32 +850,30 @@ function schoolDays(from, to){
 }
 function applyBrand(){
   const s = S.boot?.settings || {};
-  $('#hdrTitle').textContent = 'บันทึกเวร ' + className();
-  $('#hdrSub').textContent = s.schoolName || 'โรงเรียนพิมานพิทยาสรรค์';
-  document.title = `ระบบบันทึกเวร ${className()} | ${s.schoolName||''}`;
+  $('#hdrTitle').textContent = (s.appName || 'ระบบบันทึกเวร') + ' ' + className();
+  $('#hdrSub').textContent = s.appSubtitle || s.schoolName || 'โรงเรียนพิมานพิทยาสรรค์';
+  document.title = `${s.appName || 'ระบบบันทึกเวร'} ${className()} | ${s.schoolName||''}`;
+  document.body.dataset.theme = s.themeColor || 'orange';
+  const tc = { orange:'#FF6A00', red:'#EF4444', pink:'#EC4899', purple:'#8B5CF6', blue:'#3B82F6', teal:'#14B8A6', green:'#22C55E' }[s.themeColor] || '#FF6A00';
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', tc);
 }
 function renderUser(){
   const a = S.auth;
-  // นักเรียนที่เข้าสู่ระบบจะไม่เห็นเมนู "ครู" (แทนที่ด้วยเมนู "บัญชี" เพื่อให้ปุ่มบันทึกอยู่กึ่งกลาง)
-  const isStu = a?.user?.type === 'student';
-  const navAdmin = $('.nav a[data-r="admin"]');
-  if(navAdmin) navAdmin.hidden = isStu;
-  let navAcc = $('.nav a[data-r="account"]');
-  if(!navAcc){
-    navAcc = document.createElement('a');
-    navAcc.href = '#'; navAcc.dataset.r = 'account'; navAcc.dataset.act = 'account';
-    navAcc.innerHTML = ic('user') + 'บัญชี';
-    $('.nav').appendChild(navAcc);
+  // ช่องเมนูขวาสุด: ผู้มาเยือน = เข้าสู่ระบบ, นักเรียน = บัญชี (ไม่เห็นเมนูครู), ครู = ครู
+  const ns = $('#navSlot'), type = a?.user?.type;
+  if(ns){
+    if(type === 'admin'){ ns.href = '#/admin'; ns.dataset.r = 'admin'; delete ns.dataset.act; ns.innerHTML = ic('shield') + 'ครู'; }
+    else if(type === 'student'){ ns.href = '#/'; ns.dataset.r = 'account'; ns.dataset.act = 'account'; ns.innerHTML = ic('user') + 'บัญชี'; }
+    else { ns.href = '#/login'; ns.dataset.r = 'login'; delete ns.dataset.act; ns.innerHTML = ic('user') + 'เข้าสู่ระบบ'; }
   }
-  navAcc.hidden = !isStu;
   $('#userSlot').innerHTML = a ? `<div class="userchip glass-dark" style="box-shadow:none;background:rgba(255,255,255,.2)">
       <span>${a.user.type==='admin'?'ครู ':''}${esc(shortName(a.user.name))}</span>
       <button class="btn btn-w btn-icon btn-sm" style="width:34px;min-height:34px;border-radius:50%" data-act="logout" aria-label="ออกจากระบบ">${ic('logout')}</button></div>`
-    : `<a class="btn btn-w btn-sm" href="#/record">${ic('user')} เข้าสู่ระบบ</a>`;
+    : `<a class="btn btn-w btn-sm" href="#/login">${ic('user')} เข้าสู่ระบบ</a>`;
 }
 
 /* ======================= ROUTER ======================= */
-const ROUTES = { home: pgHome, roster: pgRoster, history: pgHistory, day: pgDay, record: pgRecord, admin: pgAdmin };
+const ROUTES = { home: pgHome, roster: pgRoster, history: pgHistory, day: pgDay, record: pgRecord, admin: pgAdmin, login: pgLogin };
 function parseHash(){
   const h = location.hash.replace(/^#\/?/, '');
   const [path, qs] = h.split('?');
@@ -699,15 +886,61 @@ async function router(){
   const r = parseHash();
   S.route = r.name; S.params = r.params; S.arg = r.arg;
   $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.r === (r.name==='day'?'history':r.name)));
-  const fn = ROUTES[r.name] || pgHome;
+  let fn = ROUTES[r.name] || pgHome;
   const app = $('#app');
+  const set = S.boot?.settings || {};
+  if(String(set.maintenance) === 'true' && S.auth?.user?.type !== 'admin' && r.name !== 'login') fn = pgMaintenance;
   app.innerHTML = `<div class="page">${skeleton()}</div>`;
   window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   try{ await fn(app, r); }
   catch(e){ console.error(e); app.innerHTML = `<div class="page glass card empty">${ic('alert')}<h3>เกิดข้อผิดพลาด</h3><p class="muted">${esc(e.message)}</p><button class="btn btn-p" onclick="router()">${ic('refresh')} ลองใหม่</button></div>`; }
 }
 function skeleton(){ return `<div class="grid"><div class="skel" style="height:190px"></div><div class="skel" style="height:110px"></div><div class="skel" style="height:240px"></div></div>`; }
-function view(app, html){ app.innerHTML = `<div class="page">${html}</div>`; }
+function view(app, html){ app.innerHTML = `<div class="page">${html}</div>`; animateNums(app); }
+
+function pgMaintenance(app){
+  view(app, `<section class="glass card maint">${mascot('sleep',120) ? `<div style="display:flex;justify-content:center">${mascot('sleep',120)}</div>` : ic('wrench')}
+    <h2 style="font-size:22px;margin-top:6px">ปิดปรับปรุงระบบชั่วคราว</h2><p class="muted">${esc(S.boot.settings.maintenanceMsg || 'กรุณาลองใหม่ภายหลัง')}</p>
+    <a class="btn btn-g" href="#/login">${ic('shield')} ครูเข้าสู่ระบบ</a></section>`);
+}
+
+/* ======================= PAGE: LOGIN (ช่องเดียว ระบบตรวจบทบาทเอง) ======================= */
+function pgLogin(app){
+  if(S.auth){ location.hash = S.auth.user.type === 'admin' ? '#/admin' : '#/'; return; }
+  return renderLogin(app, S.params.next ? '#/' + S.params.next : '');
+}
+function renderLogin(app, next){
+  const s = S.boot?.settings || {};
+  view(app, `
+  <section class="glass card login-card">
+    <div class="login-top">${mascot('happy', 96)}<img class="login-logo" src="${CONFIG.LOGO}" alt="ตราโรงเรียน"></div>
+    <h2 style="font-size:22px">${esc(s.appName || 'ระบบบันทึกเวร')}</h2>
+    <p class="small muted" style="margin:2px 0 0">${esc(s.appSubtitle || s.schoolName || '')} · ${esc(className())}</p>
+    <form id="fLogin" class="fgrid" autocomplete="on">
+      <div><label class="f" for="lid">ชื่อผู้ใช้</label><div class="inp-ic">${ic('user')}<input class="inp" id="lid" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required placeholder="ชื่อผู้ใช้ หรือรหัสประจำตัวนักเรียน"></div></div>
+      <div><label class="f" for="lpw">รหัสผ่าน</label><div class="inp-ic">${ic('key')}<input class="inp" id="lpw" name="password" type="password" autocomplete="current-password" required placeholder="รหัสผ่าน"><button type="button" class="eye" id="lEye" aria-label="แสดงรหัสผ่าน">${ic('eye')}</button></div></div>
+      <button class="btn btn-p btn-lg btn-block" type="submit">${ic('check')} เข้าสู่ระบบ</button>
+    </form>
+    <div class="role-tags"><span class="badge b-o">${ic('users')} หัวหน้าเวร</span><span class="badge b-o">${ic('shield')} ครูที่ปรึกษา</span></div>
+    <p class="hint" style="text-align:center;margin-top:8px">ระบบตรวจสอบบทบาทให้อัตโนมัติ${s.passwordHint ? '<br>' + esc(s.passwordHint) : ''}</p>
+    ${DEMO ? '<p class="tiny muted" style="text-align:center">โหมดสาธิต · ครู: nattawut / ps19@2569 · นักเรียน: ใช้รหัสประจำตัวเป็นทั้งชื่อผู้ใช้และรหัสผ่าน</p>' : ''}
+  </section>`);
+  $('#lEye').onclick = () => { const i = $('#lpw'); i.type = i.type === 'password' ? 'text' : 'password'; };
+  $('#fLogin').onsubmit = async e => {
+    e.preventDefault();
+    busy(true, 'กำลังตรวจสอบบัญชี…');
+    try{
+      const r = await api('login', { username: $('#lid').value.trim(), password: $('#lpw').value });
+      setAuth({ token: r.token, user: r.user }); S.admin = null;
+      busy(false);
+      const isAdmin = r.user.type === 'admin';
+      pop({ type:'success', title:'ยินดีต้อนรับ', text: (isAdmin ? 'ครู' : '') + shortName(r.user.name) + '\n' + (isAdmin ? 'เข้าสู่ระบบในฐานะผู้ดูแลระบบ' : 'เข้าสู่ระบบในฐานะ' + (r.user.role || 'นักเรียน')), timer: 1700 });
+      if(r.mustChange) setTimeout(() => changePassword(true), 1900);
+      const dest = next || (isAdmin ? '#/admin' : '#/record');
+      if(location.hash === dest) router(); else location.hash = dest;
+    }catch(err){ busy(false); pop({ type:'error', title:'เข้าสู่ระบบไม่สำเร็จ', text: err.message }); }
+  };
+}
 
 /* ======================= PAGE: HOME ======================= */
 async function pgHome(app){
@@ -751,13 +984,17 @@ async function pgHome(app){
       <div class="row wrap" style="gap:6px;margin-top:12px">${STATUSES.filter(x=>mc[x]).map(x=>`<span class="badge ${sCls(x)}">${x} ${mc[x]}</span>`).join('') || '<span class="tiny muted">ยังไม่มีผลการทำเวรในภาคเรียนนี้</span>'}</div>
       ${isMyDay && canRec ? `<a class="btn btn-p btn-block" style="margin-top:12px" href="#/record">${ic('pen')} วันนี้เป็นเวรของคุณ บันทึกผลได้เลย</a>` : ''}</section>`;
   }
-  view(app, `
+  const SS = S.boot.settings || {};
+  const annHtml = SS.announcement ? `<div class="ann ${esc(SS.announcementType||'info')}"><div class="ann-ic">${ic('megaphone')}</div><div class="grow small" style="white-space:pre-line">${esc(SS.announcement)}</div></div>` : '';
+  const heroMood = st==='done' ? 'happy' : st==='pending' ? 'wink' : 'sleep';
+  const heroSay = st==='done' ? 'เยี่ยมมาก! ห้องเราสะอาดแล้ว' : st==='pending' ? 'วันนี้ช่วยกันทำเวรนะ' : st==='holiday' ? 'วันนี้หยุด พักผ่อนกันนะ' : 'พักผ่อนให้เต็มที่';
+  view(app, `${annHtml}
   <div class="grid g2">
     <section class="glass hero">
       <div class="glow"></div>
       <div class="row between wrap" style="gap:6px"><span class="tiny muted">เวรทำความสะอาดห้องเรียน ${esc(className())}</span>
         <span class="badge b-o">${ic('calendar')} ภาคเรียนที่ ${esc(term.sem||'-')}/${esc(term.year||'-')}</span></div>
-      <div class="date" style="margin-top:10px">${esc(thDate(t,'day'))}</div>
+      <div class="hero-row"><div class="grow"><div class="date" style="margin-top:10px">${esc(thDate(t,'day'))}</div><div class="hero-say">${heroSay}</div></div>${mascot(heroMood, 78)}</div>
       ${statusHtml}
     </section>
     <section class="glass card">
@@ -938,35 +1175,7 @@ async function pgRecord(app){
   return renderRecordForm(app, date, isAdmin);
 }
 
-function renderStudentLogin(app){
-  view(app, `
-  <section class="glass card" style="max-width:460px;margin:14px auto;padding:26px">
-    <div style="text-align:center;margin-bottom:16px">
-      <img src="${CONFIG.LOGO}" alt="" style="width:88px;height:auto;margin:0 auto 10px;filter:drop-shadow(0 6px 12px rgba(150,50,0,.25))">
-      <h2 style="font-size:22px">เข้าสู่ระบบหัวหน้าเวร</h2>
-      <p class="small muted" style="margin:4px 0 0">ใช้รหัสประจำตัวนักเรียน • รหัสผ่านเริ่มต้นคือรหัสประจำตัว</p>
-    </div>
-    <form id="fLogin" class="fgrid" autocomplete="on">
-      <div><label class="f" for="lid">รหัสประจำตัวนักเรียน</label><input class="inp" id="lid" name="username" inputmode="numeric" autocomplete="username" required placeholder="เช่น 22751"></div>
-      <div><label class="f" for="lpw">รหัสผ่าน</label><input class="inp" id="lpw" name="password" type="password" autocomplete="current-password" required></div>
-      <button class="btn btn-p btn-lg btn-block" type="submit">${ic('check')} เข้าสู่ระบบ</button>
-    </form>
-    <div class="hr"></div>
-    <a class="btn btn-g btn-block" href="#/admin">${ic('shield')} สำหรับครูที่ปรึกษา</a>
-  </section>`);
-  $('#fLogin').onsubmit = async e => {
-    e.preventDefault();
-    busy(true, 'กำลังเข้าสู่ระบบ…');
-    try{
-      const r = await api('studentLogin', { id: $('#lid').value.trim(), password: $('#lpw').value });
-      setAuth({ token: r.token, user: r.user });
-      busy(false);
-      toast('ยินดีต้อนรับ ' + shortName(r.user.name));
-      if(r.mustChange) setTimeout(()=>changePassword(true), 400);
-      router();
-    }catch(err){ busy(false); toast(err.message, 'err'); }
-  };
-}
+function renderStudentLogin(app){ return renderLogin(app, '#/record'); }
 
 async function renderRecordForm(app, date, isAdmin){
   const day = dayName(date);
@@ -1009,10 +1218,11 @@ async function renderRecordForm(app, date, isAdmin){
   <h2 class="sec-title">${ic('edit')} หมายเหตุเพิ่มเติม</h2>
   <section class="glass card"><textarea class="inp" id="rNote" maxlength="500" placeholder="(ไม่บังคับ) เช่น ทำความสะอาดพัดลม เช็ดกระจก">${esc(F.note)}</textarea></section>
 
-  <div class="sticky-submit glass submit-bar">
+  <section class="glass card submit-card">
     <div class="prog"><span id="pgS"></span><span id="pgP"></span></div>
-    <button class="btn btn-p btn-lg grow" id="btnSubmit">${ic('check')} ${ses?'บันทึกการแก้ไข':'บันทึกเวร'}</button>
-  </div>
+    <button class="btn btn-p btn-lg btn-block" id="btnSubmit">${ic('check')} ${ses?'บันทึกการแก้ไข':'บันทึกเวร'}</button>
+    <p class="tiny muted" style="text-align:center;margin:8px 0 0">ตรวจสอบสถานะสมาชิกและภาพประกอบให้ครบก่อนกดบันทึก</p>
+  </section>
   `}`);
 
   if(isAdmin) $('#rDate').onchange = e => { location.hash = '#/record?date=' + e.target.value; };
@@ -1090,9 +1300,9 @@ async function renderRecordForm(app, date, isAdmin){
       card.classList.toggle('err', !ok);
       if(!ok && !bad) bad = card;
     });
-    if(bad){ bad.scrollIntoView({behavior:'smooth', block:'center'}); return toast('กรุณาเลือกสถานะให้ครบทุกคน (และระบุรายละเอียดเมื่อเลือก “อื่น ๆ”)', 'err', 4500); }
+    if(bad){ bad.scrollIntoView({behavior:'smooth', block:'center'}); return pop({ type:'warn', title:'ข้อมูลยังไม่ครบ', text:'กรุณาเลือกสถานะให้ครบทุกคน และระบุรายละเอียดเมื่อเลือก “อื่น ๆ”' }); }
     const have = [0,1].filter(i => F.photos[i] || F.keep[i]).length;
-    if(have < needPhotos){ $('.photos', app).scrollIntoView({behavior:'smooth', block:'center'}); return toast(`กรุณาแนบรูปภาพให้ครบ ${needPhotos} ภาพ`, 'err'); }
+    if(have < needPhotos){ $('.photos', app).scrollIntoView({behavior:'smooth', block:'center'}); return pop({ type:'warn', title:'ยังขาดภาพประกอบ', text:`กรุณาแนบรูปภาพให้ครบ ${needPhotos} ภาพ` }); }
     busy(true, 'กำลังอัปโหลดภาพและบันทึกข้อมูล…');
     try{
       const res = await api('submitDuty', {
@@ -1104,7 +1314,7 @@ async function renderRecordForm(app, date, isAdmin){
       busy(false);
       S.rangeCache.clear();
       showSuccess(res);
-    }catch(e){ busy(false); toast(e.message, 'err', 6000); }
+    }catch(e){ busy(false); pop({ type:'error', title:'บันทึกไม่สำเร็จ', text: e.message }); }
   };
 }
 
@@ -1120,7 +1330,8 @@ function showSuccess(res){
   else if(mode==='reply') lineHtml = `<div class="steps"><div class="ff-h" style="font-size:15px;margin-bottom:8px">ขั้นตอนสุดท้าย: แจ้งผลในกลุ่มไลน์ห้องเรียน</div>
       <ol><li>กดปุ่ม <b>แจ้งเตือนเข้ากลุ่มไลน์</b></li><li>เลือกกลุ่มห้อง ${esc(className())} แล้วกดส่ง</li><li>บอทจะตอบกลับเป็นการ์ดผลการทำเวรพร้อมภาพ</li></ol></div>
       <a class="btn btn-line btn-lg btn-block" href="${shareUrl}" target="_blank" rel="noopener">${ic('send')} แจ้งเตือนเข้ากลุ่มไลน์</a>`;
-  const m = modal(`<div style="text-align:center"><div class="success-ic">${ic('check')}</div>
+  bubbleBurst();
+  const m = modal(`<div style="text-align:center">${mascot('happy',100) ? `<div style="display:flex;justify-content:center">${mascot('happy',100)}</div>` : `<div class="success-ic">${ic('check')}</div>`}
     <h3 style="margin-bottom:4px">บันทึกเวรเรียบร้อยแล้ว</h3>
     <p class="muted small" style="margin:0 0 14px">${esc(thDate(duty.date,'day'))} • ปฏิบัติ ${duty.counts['ปฏิบัติ']}/${duty.total} คน</p></div>
     ${lineHtml}
@@ -1151,7 +1362,7 @@ function changePassword(first=false){
   const m = modal(`<h3>${ic('key').replace('<svg','<svg style="width:20px;height:20px;vertical-align:-3px"')} ${first?'ตั้งรหัสผ่านใหม่ (แนะนำ)':'เปลี่ยนรหัสผ่าน'}</h3>
     ${first?'<p class="small muted" style="margin-top:-6px">ตอนนี้ใช้รหัสผ่านเริ่มต้นอยู่ เพื่อความปลอดภัยควรเปลี่ยน</p>':''}
     <form class="fgrid" id="fPw"><div><label class="f">รหัสผ่านเดิม</label><input class="inp" type="password" id="pwOld" required autocomplete="current-password"></div>
-    <div><label class="f">รหัสผ่านใหม่ (อย่างน้อย 4 ตัว)</label><input class="inp" type="password" id="pwNew" minlength="4" required autocomplete="new-password"></div>
+    <div><label class="f">รหัสผ่านใหม่ (อย่างน้อย ${Math.max(4, +S.boot?.settings?.minPasswordLength || 4)} ตัว)</label><input class="inp" type="password" id="pwNew" minlength="${Math.max(4, +S.boot?.settings?.minPasswordLength || 4)}" required autocomplete="new-password"></div>
     <div class="foot"><button type="button" class="btn btn-g" data-close>${first?'ไว้ภายหลัง':'ยกเลิก'}</button><button class="btn btn-p">บันทึก</button></div></form>`);
   $('#fPw', m.el).onsubmit = async e => {
     e.preventDefault(); busy(true);
@@ -1163,7 +1374,7 @@ function changePassword(first=false){
 /* ======================= PAGE: ADMIN ======================= */
 const ADMIN_TABS = [
   ['overview','chart','ภาพรวม'], ['records','list','บันทึกเวร'], ['students','users','นักเรียน'],
-  ['terms','calendar','ภาคเรียน/วันหยุด'], ['report','printer','รายงาน PDF'], ['settings','sliders','ตั้งค่า & ไลน์'], ['logs','clock','ประวัติใช้งาน']
+  ['terms','calendar','ภาคเรียน/วันหยุด'], ['report','printer','รายงาน PDF'], ['settings','sliders','ตั้งค่า & ไลน์'], ['tools','wrench','เครื่องมือ'], ['logs','clock','ประวัติใช้งาน']
 ];
 async function pgAdmin(app, r){
   if(S.auth?.user?.type === 'student') return view(app, `<section class="glass card empty" style="max-width:480px;margin:14px auto">${ic('shield')}<h3>หน้านี้สำหรับครูที่ปรึกษาเท่านั้น</h3>
@@ -1173,23 +1384,10 @@ async function pgAdmin(app, r){
   view(app, `<div class="tabs glass-dark" role="tablist">${ADMIN_TABS.map(([k,i,l])=>`<a class="tab ${k===tab?'on':''}" href="#/admin/${k}" role="tab" style="text-decoration:none">${ic(i)} ${l}</a>`).join('')}</div><div id="adm">${skeleton()}</div>`);
   const on = $('.tab.on', app); on && on.scrollIntoView({ inline:'center', block:'nearest' });
   const box = $('#adm', app);
-  if(!S.admin || tab==='students' || tab==='terms' || tab==='settings') S.admin = await api('adminData');
-  await ({ overview: admOverview, records: admRecords, students: admStudents, terms: admTerms, report: admReport, settings: admSettings, logs: admLogs }[tab] || admOverview)(box);
+  if(!S.admin || tab==='students' || tab==='terms' || tab==='settings' || tab==='tools') S.admin = await api('adminData');
+  await ({ overview: admOverview, records: admRecords, students: admStudents, terms: admTerms, report: admReport, settings: admSettings, tools: admTools, logs: admLogs }[tab] || admOverview)(box);
 }
-function renderAdminLogin(app){
-  view(app, `<section class="glass card" style="max-width:440px;margin:14px auto;padding:26px">
-    <div style="text-align:center;margin-bottom:14px"><div class="success-ic" style="background:linear-gradient(180deg,#FF9A3C,#FF5A00);box-shadow:0 0 0 8px rgba(255,106,0,.15),0 18px 30px -12px rgba(255,80,0,.8);width:74px;height:74px">${ic('shield').replace('<svg','<svg style="stroke-dasharray:none;stroke-dashoffset:0;width:38px;height:38px"')}</div>
-      <h2 style="font-size:22px">ผู้ดูแลระบบ</h2><p class="small muted" style="margin:4px 0 0">สำหรับครูที่ปรึกษาเท่านั้น</p></div>
-    <form id="fAd" class="fgrid"><div><label class="f" for="au">ชื่อผู้ใช้</label><input class="inp" id="au" autocomplete="username" autocapitalize="off" required></div>
-    <div><label class="f" for="ap">รหัสผ่าน</label><input class="inp" id="ap" type="password" autocomplete="current-password" required></div>
-    <button class="btn btn-p btn-lg btn-block">${ic('check')} เข้าสู่ระบบ</button></form>
-    ${DEMO?'<p class="tiny muted" style="text-align:center;margin-top:10px">โหมดสาธิต: nattawut / ps19@2569</p>':''}</section>`);
-  $('#fAd').onsubmit = async e => {
-    e.preventDefault(); busy(true, 'กำลังเข้าสู่ระบบ…');
-    try{ const r = await api('adminLogin', { username: $('#au').value.trim(), password: $('#ap').value }); setAuth({ token: r.token, user: r.user }); busy(false); S.admin = null; toast('ยินดีต้อนรับ ' + r.user.name); router(); }
-    catch(err){ busy(false); toast(err.message, 'err'); }
-  };
-}
+function renderAdminLogin(app){ return renderLogin(app, '#/admin'); }
 function termSelect(id, val){
   const terms = (S.admin?.terms || S.boot.terms || []).slice().reverse();
   return `<select class="inp" id="${id}">${terms.map(t => `<option value="${t.year}/${t.sem}" ${val===t.year+'/'+t.sem?'selected':''}>ภาคเรียนที่ ${t.sem}/${t.year} (${thDate(t.start,'short')} – ${thDate(t.end,'short')})</option>`).join('')}</select>`;
@@ -1219,8 +1417,16 @@ async function admOverview(box){
         <div class="kpi glass"><div class="v" style="color:var(--bad)">${missing.length}</div><div class="l">วันที่ยังไม่บันทึก</div></div>
         <div class="kpi glass"><div class="v">${students().length}</div><div class="l">นักเรียนในตารางเวร</div></div>
       </div>
-      ${missing.length ? `<section class="glass card" style="margin-bottom:14px"><div class="card-h"><h3>${ic('alert')} วันที่ยังไม่ได้บันทึก</h3><span class="tiny muted">แตะเพื่อบันทึกแทน</span></div>
-        <div class="row wrap" style="gap:6px">${missing.map(x=>`<a class="badge s-ไม่ปฏิบัติ" style="text-decoration:none;padding:6px 10px" href="#/record?date=${x}">${DAYS_S[pd(x).getDay()]} ${thDate(x,'short')}</a>`).join('')}</div></section>` : ''}
+      ${missing.length ? `<section class="glass card" style="margin-bottom:14px"><div class="card-h"><h3>${ic('alert')} วันที่ยังไม่ได้บันทึก <span class="badge s-ไม่ปฏิบัติ">${missing.length} วัน</span></h3><span class="tiny muted">เรียงจากล่าสุด</span></div>
+        <div class="tbl-wrap"><table class="tbl miss"><thead><tr><th class="c">ลำดับ</th><th>วัน</th><th>วันที่</th><th>หัวหน้าเวร</th><th class="c">สมาชิก</th><th class="c">สถานะ</th><th class="c">จัดการ</th></tr></thead><tbody>
+        ${missing.slice().reverse().map((x,i) => { const tm = teamOf(dayName(x)), h = tm[0], ago = Math.round((pd(today()) - pd(x)) / 864e5);
+          return `<tr><td class="c">${i+1}</td><td><span class="daychip dc-${pd(x).getDay()}">${dayName(x).replace('วัน','')}</span></td>
+          <td><b>${thDate(x)}</b><div class="tiny muted">${ago === 0 ? 'วันนี้' : ago + ' วันที่แล้ว'}</div></td>
+          <td><div class="row" style="gap:8px">${h ? avatar(h,'sm') : ''}<span>${h ? esc(shortName(h.name)) : '-'}</span></div></td>
+          <td class="c">${tm.length} คน</td><td class="c"><span class="badge s-ไม่ปฏิบัติ">${ic('clock')} ยังไม่บันทึก</span></td>
+          <td class="c"><a class="btn btn-p btn-sm" href="#/record?date=${x}">${ic('pen')} บันทึกแทน</a></td></tr>`; }).join('')}
+        </tbody></table></div></section>`
+      : `<section class="glass card all-done">${mascot('happy',76)}<div><h3>บันทึกครบทุกวัน</h3><p class="small muted" style="margin:2px 0 0">ไม่มีวันที่ค้างบันทึกในภาคเรียนนี้</p></div></section>`}
       <section class="glass card"><div class="card-h"><h3>${ic('users')} สรุปรายบุคคล</h3></div>
         <div class="tbl-wrap"><table class="tbl"><thead><tr><th>เลขที่</th><th>ชื่อ-นามสกุล</th><th>วันเวร</th>${STATUSES.map(s=>`<th class="c">${s}</th>`).join('')}<th class="c">รวม</th><th style="min-width:120px">อัตราปฏิบัติ</th><th>ระดับ</th></tr></thead>
         <tbody>${per.map(p=>`<tr><td class="c">${esc(p.no)}</td><td>${esc(p.name)}</td><td>${esc(p.day.replace('วัน',''))}</td>${STATUSES.map(s=>`<td class="c">${p.c[s]||'-'}</td>`).join('')}<td class="c"><b>${p.total}</b></td>
@@ -1365,6 +1571,19 @@ async function admSettings(box){
   box.innerHTML = `<div class="grid g2">
   <section class="glass card"><div class="card-h"><h3>${ic('sliders')} ข้อมูลทั่วไป</h3></div>
     <form class="fgrid" id="fS">
+      <div class="ff-h" style="color:var(--o700)">${ic('sparkle').replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px"')} ระบบและการแสดงผล</div>
+      <div class="fgrid c2">${fld('appName','ชื่อระบบ','แสดงที่หัวเว็บ หน้าเข้าสู่ระบบ และแท็บเบราว์เซอร์')}${fld('appSubtitle','คำบรรยายใต้ชื่อระบบ','เว้นว่าง = ใช้ชื่อโรงเรียน')}</div>
+      <div><label class="f">โทนสีระบบ</label><div class="swatches">${[['orange','#FF6A00','แสด'],['red','#EF4444','แดง'],['pink','#EC4899','ชมพู'],['purple','#8B5CF6','ม่วง'],['blue','#3B82F6','ฟ้า'],['teal','#14B8A6','เขียวน้ำทะเล'],['green','#22C55E','เขียว']].map(([k,c,n])=>`<label title="${n}"><input type="radio" name="themeColor" value="${k}" ${(s.themeColor||'orange')===k?'checked':''}><span style="background:linear-gradient(140deg,${c},${c}CC)"></span></label>`).join('')}</div></div>
+      <label class="switch"><input type="checkbox" name="mascotEnabled" ${String(s.mascotEnabled)!=='false'?'checked':''}> แสดงตัวการ์ตูน “น้องกวาด” และแอนิเมชัน</label>
+      <div><label class="f">ประกาศบนหน้าแรก</label><textarea class="inp" name="announcement" maxlength="500" placeholder="เว้นว่าง = ไม่แสดงประกาศ">${esc(s.announcement||'')}</textarea></div>
+      <div><label class="f">ประเภทประกาศ</label><select class="inp" name="announcementType">${[['info','ข่าวสาร (ฟ้า)'],['warn','เตือน (เหลือง)'],['success','ชื่นชม (เขียว)']].map(([k,n])=>`<option value="${k}" ${s.announcementType===k?'selected':''}>${n}</option>`).join('')}</select></div>
+      <div class="ff-h" style="color:var(--o700);margin-top:6px">${ic('key').replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px"')} การเข้าสู่ระบบและความปลอดภัย</div>
+      <label class="switch"><input type="checkbox" name="studentLoginEnabled" ${String(s.studentLoginEnabled)!=='false'?'checked':''}> เปิดให้นักเรียนเข้าสู่ระบบ</label>
+      <div class="fgrid c2">${fld('minPasswordLength','ความยาวรหัสผ่านขั้นต่ำ','','number')}${fld('passwordHint','ข้อความช่วยเหลือหน้าเข้าสู่ระบบ')}</div>
+      <label class="switch"><input type="checkbox" name="maintenance" ${String(s.maintenance)==='true'?'checked':''}> ปิดปรับปรุงระบบ (เฉพาะครูใช้งานได้)</label>
+      ${fld('maintenanceMsg','ข้อความเมื่อปิดปรับปรุง')}
+      <div class="hr"></div>
+      <div class="ff-h" style="color:var(--o700)">${ic('home').replace('<svg','<svg style="width:18px;height:18px;vertical-align:-3px"')} ข้อมูลโรงเรียนและรายงาน</div>
       ${fld('schoolName','ชื่อโรงเรียน')}
       <div class="fgrid c2">${fld('className','ชั้น (ย่อ)')}${fld('classFullName','ชั้น (เต็ม ใช้ในรายงาน)')}</div>
       <div class="fgrid c2">${fld('advisor1','ครูที่ปรึกษาคนที่ 1')}${fld('advisor2','ครูที่ปรึกษาคนที่ 2')}</div>
@@ -1410,7 +1629,7 @@ async function admSettings(box){
   f.onsubmit = async e => {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(f));
-    ['allowDeputy','reminderEnabled','morningEnabled'].forEach(k => fd[k] = f[k].checked ? 'true' : 'false');
+    ['allowDeputy','reminderEnabled','morningEnabled','mascotEnabled','studentLoginEnabled','maintenance'].forEach(k => fd[k] = f[k].checked ? 'true' : 'false');
     const lineToken = fd.lineToken; const lineGroupId = fd.lineGroupId; delete fd.lineToken; delete fd.lineGroupId;
     busy(true);
     try{ await api('saveSettings', { settings: fd, lineToken, lineGroupId }); await refreshAdmin(); busy(false); toast('บันทึกการตั้งค่าแล้ว'); router(); }
@@ -1432,6 +1651,74 @@ function editAdmin(u){
     try{ await api('saveAdmin', { admin: { ...Object.fromEntries(new FormData(f)), active: f.active.checked, origUsername: u||'' } }); await refreshAdmin(); busy(false); m.close(); toast('บันทึกแล้ว'); router(); }catch(err){ busy(false); toast(err.message,'err'); } };
   if(u) $('#aDel', m.el).onclick = async () => { if(!await confirmBox('ลบผู้ดูแล', `ลบ ${esc(a.fullName)}?`, 'ลบ')) return; busy(true);
     try{ await api('deleteAdmin', { username: u }); await refreshAdmin(); busy(false); m.close(); router(); }catch(err){ busy(false); toast(err.message,'err'); } };
+}
+
+/* ---- tools ---- */
+async function admTools(box){
+  const T = (act, icn, title, desc, cls='') => `<button class="tool ${cls}" data-act="${act}"><span class="ti">${ic(icn)}</span><span class="grow"><b>${title}</b><small>${desc}</small></span>${ic('chevR')}</button>`;
+  box.innerHTML = `<div class="grid g2">
+    <section class="glass card"><div class="card-h"><h3>${ic('database')} ข้อมูลและการสำรอง</h3></div><div class="list">
+      ${T('backupNow','database','สำรองฐานข้อมูลตอนนี้','คัดลอกสเปรดชีตทั้งไฟล์เก็บใน Google Drive','green')}
+      ${T('exportCsv','download','ส่งออกบันทึกเวรเป็น CSV','เปิดด้วย Excel หรือ Google Sheets ได้ทันที','blue')}
+      <a class="tool" href="${esc(S.admin.sheetUrl)}" target="_blank" rel="noopener"><span class="ti">${ic('link')}</span><span class="grow"><b>เปิด Google Sheets</b><small>ฐานข้อมูลหลักของระบบ</small></span>${ic('chevR')}</a>
+      ${S.admin.driveFolder ? `<a class="tool" href="${esc(S.admin.driveFolder)}" target="_blank" rel="noopener"><span class="ti">${ic('folder')}</span><span class="grow"><b>เปิดโฟลเดอร์ภาพเวร</b><small>ภาพประกอบ รูปโปรไฟล์ และไฟล์สำรอง</small></span>${ic('chevR')}</a>` : ''}
+    </div></section>
+    <section class="glass card"><div class="card-h"><h3>${ic('users')} จัดการนักเรียนแบบกลุ่ม</h3></div><div class="list">
+      ${T('bulkImport','upload','นำเข้ารายชื่อนักเรียน','วางข้อมูลจาก Excel/Sheets ใช้ตอนขึ้นปีการศึกษาใหม่')}
+      ${T('importProfiles','image','ดึงรูปโปรไฟล์จาก Drive','ไฟล์ตั้งชื่อตามเลขที่ เช่น 1.png')}
+      ${T('recalcRoles','shuffle','จัดหัวหน้า/รองหัวหน้าเวรใหม่','คนแรกของแต่ละวัน = หัวหน้า คนที่สอง = รองหัวหน้า')}
+      ${T('resetAllPw','key','รีเซ็ตรหัสผ่านนักเรียนทั้งหมด','กลับเป็นรหัสประจำตัว (ใช้ต้นภาคเรียน)','danger')}
+    </div></section>
+    <section class="glass card"><div class="card-h"><h3>${ic('wrench')} ระบบ</h3></div><div class="list">
+      ${T('clearCache','refresh','ล้างแคชระบบ','ใช้เมื่อแก้ข้อมูลในชีตโดยตรงแล้วหน้าเว็บยังไม่อัปเดต')}
+      ${T('testLine','send','ทดสอบส่งการ์ดเข้ากลุ่มไลน์','ใช้โควตาข้อความ 1 ครั้ง','green')}
+      <a class="tool" href="#/admin/settings"><span class="ti">${ic('sliders')}</span><span class="grow"><b>ตั้งค่าระบบ</b><small>ชื่อระบบ โทนสี ประกาศ การเข้าสู่ระบบ ปิดปรับปรุง</small></span>${ic('chevR')}</a>
+    </div></section>
+    <section class="glass card" style="display:flex;align-items:center;gap:14px">${mascot('wink',90)}<div><h3 style="font-size:17px">เคล็ดลับ</h3><p class="small muted" style="margin:4px 0 0">สำรองฐานข้อมูลทุกปลายภาคเรียน และก่อนนำเข้ารายชื่อนักเรียนชุดใหม่ทุกครั้ง</p></div></section>
+  </div>`;
+}
+function exportCsvDialog(){
+  const ct = curTerm(), t = today();
+  const m = modal(`<h3>ส่งออกบันทึกเวรเป็น CSV</h3><form class="fgrid" id="fX">
+    <div class="fgrid c2"><div><label class="f">ตั้งแต่</label><input type="date" class="inp" name="from" value="${ct.start||t}" required></div>
+    <div><label class="f">ถึง</label><input type="date" class="inp" name="to" value="${ct.end && ct.end<t?ct.end:t}" required></div></div>
+    <div class="foot"><button type="button" class="btn btn-g" data-close>ยกเลิก</button><button class="btn btn-p">${ic('download')} ดาวน์โหลด</button></div></form>`);
+  $('#fX', m.el).onsubmit = async e => {
+    e.preventDefault(); const f = e.target;
+    busy(true, 'กำลังเตรียมไฟล์…');
+    try{
+      const d = await getRange(f.from.value, f.to.value, true);
+      const ses = Object.fromEntries(d.sessions.map(x => [x.sid, x]));
+      const q = v => '"' + String(v ?? '').replace(/"/g,'""') + '"';
+      const rows = [['วันที่','วัน','ปีการศึกษา','ภาคเรียน','เลขที่','รหัสประจำตัว','ชื่อ-นามสกุล','บทบาท','สถานะ','หมายเหตุ','ผู้บันทึก']];
+      d.records.slice().sort((a,b)=> a.date<b.date?-1:a.date>b.date?1:(+a.no)-(+b.no)).forEach(r => rows.push([r.date, dayName(r.date), r.year, r.sem, r.no, r.id, r.name, r.role, r.status, r.remark, ses[r.sid]?.byName || '']));
+      const csv = '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type:'text/csv;charset=utf-8' }));
+      a.download = `บันทึกเวร_${f.from.value}_ถึง_${f.to.value}.csv`; document.body.appendChild(a); a.click(); a.remove();
+      busy(false); m.close(); pop({ type:'success', title:'ส่งออกไฟล์แล้ว', text:`${d.records.length} รายการ จาก ${d.sessions.length} วัน`, timer: 2200 });
+    }catch(err){ busy(false); pop({ type:'error', title:'ส่งออกไม่สำเร็จ', text: err.message }); }
+  };
+}
+function bulkImportDialog(){
+  const m = modal(`<h3>นำเข้ารายชื่อนักเรียน</h3>
+    <p class="small muted" style="margin-top:-6px">คัดลอกจาก Excel/Google Sheets มาวาง 1 บรรทัดต่อ 1 คน เรียงคอลัมน์:<br><b>เลขที่ · รหัสประจำตัว · ชื่อ-นามสกุล · วันเวร · บทบาท (ไม่บังคับ)</b></p>
+    <form class="fgrid" id="fB"><textarea class="inp" name="data" style="min-height:180px;font-size:14px" placeholder="1	รหัสประจำตัว	ชื่อ-นามสกุล	จันทร์	หัวหน้าเวร" required></textarea>
+    <div><label class="f">วิธีนำเข้า</label><select class="inp" name="mode"><option value="append">เพิ่ม/อัปเดต (คนที่มีรหัสเดิมจะถูกอัปเดต)</option><option value="replace">แทนที่ทั้งหมด (ลบรายชื่อเดิมในตารางเวร)</option></select></div>
+    <div id="bPrev" class="small muted"></div>
+    <div class="foot"><button type="button" class="btn btn-g" data-close>ยกเลิก</button><button class="btn btn-p">${ic('upload')} นำเข้า</button></div></form>`, { wide:true });
+  const f = $('#fB', m.el);
+  const parse = () => f.data.value.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => l.split(/\t|,/).map(x => x.trim()))
+    .filter(c => c.length >= 4 && /\d/.test(c[1])).map(c => ({ no:c[0], id:c[1], name:c[2], day: c[3].startsWith('วัน') ? c[3] : 'วัน' + c[3], role: c[4] || 'สมาชิก' }));
+  f.data.oninput = () => { const r = parse(); $('#bPrev', m.el).textContent = r.length ? `พบข้อมูล ${r.length} คน` : 'ยังไม่พบข้อมูลที่ถูกต้อง'; };
+  f.onsubmit = async e => {
+    e.preventDefault(); const rows = parse();
+    if(!rows.length) return pop({ type:'warn', title:'ไม่พบข้อมูล', text:'ตรวจสอบว่าแต่ละบรรทัดมีอย่างน้อย 4 คอลัมน์' });
+    if(f.mode.value === 'replace' && !await confirmBox('แทนที่รายชื่อทั้งหมด', `รายชื่อเดิมในตารางเวรจะถูกแทนที่ด้วย ${rows.length} คนใหม่ (ประวัติการทำเวรไม่หาย) ควรสำรองข้อมูลก่อน`, 'แทนที่')) return;
+    busy(true, 'กำลังนำเข้า…');
+    try{ const r = await api('bulkImportStudents', { rows, mode: f.mode.value }); await refreshAdmin(); busy(false); m.close();
+      pop({ type:'success', title:'นำเข้าเรียบร้อย', text:`เพิ่มใหม่ ${r.added} คน · อัปเดต ${r.updated} คน`, timer: 2400 }); }
+    catch(err){ busy(false); pop({ type:'error', title:'นำเข้าไม่สำเร็จ', text: err.message }); }
+  };
 }
 
 /* ---- logs ---- */
@@ -1698,6 +1985,24 @@ async function openReport(html, o){
 
 /* ======================= GLOBAL ACTIONS ======================= */
 const ACT = {
+  backupNow: async () => {
+    if(!await confirmBox('สำรองฐานข้อมูล', 'คัดลอกสเปรดชีตทั้งไฟล์ไปเก็บในโฟลเดอร์ “สำรองข้อมูล” ใน Google Drive', 'สำรองตอนนี้', false)) return;
+    busy(true, 'กำลังสำรองข้อมูล…');
+    try{ const r = await api('backupNow', {}, { timeout: 180000 }); busy(false);
+      modal(`<div style="text-align:center">${mascot('happy',90) ? `<div style="display:flex;justify-content:center">${mascot('happy',90)}</div>` : ''}<h3>สำรองข้อมูลเรียบร้อย</h3><p class="small muted">${esc(r.name)}</p></div>
+        <div class="foot" style="justify-content:center"><a class="btn btn-g" href="${esc(r.folder)}" target="_blank" rel="noopener">${ic('folder')} เปิดโฟลเดอร์</a><a class="btn btn-p" href="${esc(r.url)}" target="_blank" rel="noopener">${ic('link')} เปิดไฟล์สำรอง</a></div>`); bubbleBurst(); }
+    catch(e){ busy(false); pop({ type:'error', title:'สำรองข้อมูลไม่สำเร็จ', text: e.message }); }
+  },
+  exportCsv: () => exportCsvDialog(),
+  bulkImport: () => bulkImportDialog(),
+  recalcRoles: async () => {
+    if(!await confirmBox('จัดหัวหน้า/รองหัวหน้าเวรใหม่', 'ระบบจะตั้งคนแรกของแต่ละวัน (ตามลำดับในชีต) เป็นหัวหน้าเวร และคนที่สองเป็นรองหัวหน้าเวร', 'ดำเนินการ', false)) return;
+    busy(true); try{ await api('recalcRoles'); await refreshAdmin(); busy(false); pop({ type:'success', title:'จัดบทบาทใหม่แล้ว' }); }catch(e){ busy(false); pop({ type:'error', title:'ไม่สำเร็จ', text: e.message }); }
+  },
+  resetAllPw: async () => {
+    if(!await confirmBox('รีเซ็ตรหัสผ่านนักเรียนทั้งหมด', 'รหัสผ่านของนักเรียนทุกคนจะกลับเป็น “รหัสประจำตัว” นักเรียนต้องตั้งรหัสใหม่เอง', 'รีเซ็ตทั้งหมด')) return;
+    busy(true); try{ const r = await api('resetAllPasswords'); await refreshAdmin(); busy(false); pop({ type:'success', title:'รีเซ็ตรหัสผ่านแล้ว', text:`จำนวน ${r.reset} บัญชี`, timer: 2200 }); }catch(e){ busy(false); pop({ type:'error', title:'ไม่สำเร็จ', text: e.message }); }
+  },
   account: () => {
     const u = S.auth?.user; if(!u) return;
     const me = students().find(s => s.id === u.id) || u;
@@ -1737,7 +2042,9 @@ const Demo = (() => {
   const db = {
     students: CSV.split('|').map(l => { const [no,id,name,day] = l.split(','); cnt[day] = (cnt[day]||0)+1; return { profile:'', no, id, name, day, role: cnt[day]===1?'หัวหน้าเวร':cnt[day]===2?'รองหัวหน้าเวร':'สมาชิก', active:true, hasPassword:false }; }),
     settings: { schoolName:'โรงเรียนพิมานพิทยาสรรค์', className:'ม.1/9', classFullName:'มัธยมศึกษาปีที่ 1/9', advisor1:'นายณัฐวุฒิ  โตะแปเราะ', advisor2:'นางสาวธนันณัฏฐ์  ชูหะรัญ', signer3Name:'', signer3Position:'ผู้อำนวยการโรงเรียนพิมานพิทยาสรรค์', province:'สตูล', reportFooter:'ครูที่ปรึกษาชั้นมัธยมศึกษาปีที่ 1/9 โรงเรียนพิมานพิทยาสรรค์', profileFolderId:'13gd3Jne2YqMGaVeITfAuW0ePobATc4zz',
-      notifyMode:'push', allowDeputy:'true', headBackdateDays:'0', requirePhotos:'2', webUrl:'', profileBase:'./profiles/', reminderEnabled:'false', reminderHour:'16', morningEnabled:'false', morningHour:'7' },
+      notifyMode:'push', allowDeputy:'true', headBackdateDays:'0', requirePhotos:'2', webUrl:'', profileBase:'./profiles/', reminderEnabled:'false', reminderHour:'16', morningEnabled:'false', morningHour:'7',
+      appName:'ระบบบันทึกเวรทำความสะอาด', appSubtitle:'', themeColor:'orange', mascotEnabled:'true', announcement:'ทดลองใช้งานระบบในโหมดสาธิต ข้อมูลจะไม่ถูกบันทึกจริง', announcementType:'info',
+      studentLoginEnabled:'true', maintenance:'false', maintenanceMsg:'ระบบปิดปรับปรุงชั่วคราว กรุณาลองใหม่ภายหลัง', minPasswordLength:'4', passwordHint:'รหัสผ่านครั้งแรกของนักเรียนคือรหัสประจำตัว' },
     terms: [{ year:'2569', sem:'1', start:'2026-05-15', end:'2026-10-09', className:'ม.1/9', active:false }, { year:'2569', sem:'2', start:'2026-11-02', end:'2027-03-31', className:'ม.1/9', active:true }],
     holidays: [{ date:'2026-12-07', name:'ชดเชยวันพ่อแห่งชาติ' }, { date:'2026-12-10', name:'วันรัฐธรรมนูญ' }],
     admins: [{ username:'nattawut', fullName:'นายณัฐวุฒิ  โตะแปเราะ', position:'ครูที่ปรึกษา', active:true }, { username:'thanannat', fullName:'นางสาวธนันณัฏฐ์  ชูหะรัญ', position:'ครูที่ปรึกษา', active:true }],
@@ -1770,6 +2077,13 @@ const Demo = (() => {
     getRange: p => { const s = db.sessions.filter(x=>x.date>=p.from&&x.date<=p.to); const ids = new Set(s.map(x=>x.sid)); return { sessions: s, records: db.records.filter(r=>ids.has(r.sid)) }; },
     studentLogin: p => { const s = db.students.find(x=>x.id===p.id); if(!s) throw new Error('ไม่พบรหัสประจำตัวนักเรียนนี้'); if(p.password!==s.id) throw new Error('รหัสผ่านไม่ถูกต้อง'); const u = { type:'student', id:s.id, name:s.name, day:s.day, role:s.role }; return { token: tok(u), user: u, mustChange: true }; },
     adminLogin: p => { const a = db.admins.find(x=>x.username===p.username); if(!a || p.password!=='ps19@2569') throw new Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง'); const u = { type:'admin', id:a.username, name:a.fullName }; return { token: tok(u), user: u }; },
+    login: p => { if(db.admins.some(a => a.username === p.username)){ const r = H.adminLogin(p); r.role = 'admin'; return r; }
+      const r = H.studentLogin({ id: p.username, password: p.password }); r.role = 'student'; return r; },
+    bulkImportStudents: p => { need(p,true); let added=0, updated=0; if(p.mode==='replace') db.students = [];
+      p.rows.forEach(r => { const o = db.students.find(x=>x.id===r.id); if(o){ Object.assign(o, r); updated++; } else { db.students.push({ profile:'', active:true, hasPassword:false, ...r }); added++; } }); return { added, updated }; },
+    resetAllPasswords: p => { need(p,true); return { reset: 0 }; },
+    recalcRoles: p => { need(p,true); const c = {}; db.students.forEach(x => { c[x.day]=(c[x.day]||0)+1; x.role = c[x.day]===1?'หัวหน้าเวร':c[x.day]===2?'รองหัวหน้าเวร':'สมาชิก'; }); return true; },
+    backupNow: p => { need(p,true); return { name:'สำรอง ระบบเวร (สาธิต)', url:'https://docs.google.com/', folder:'https://drive.google.com/' }; },
     logout: () => true,
     changePassword: p => { need(p); return true; },
     submitDuty: p => { const a = need(p); const date = p.date||T; const tm = team(dayName(date)); const old = db.sessions.find(s=>s.date===date);
